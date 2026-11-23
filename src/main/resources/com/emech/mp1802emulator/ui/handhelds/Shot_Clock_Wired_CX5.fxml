@@ -17,7 +17,7 @@
 
 <Pane style="-fx-background-color: #414042;" 
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
-	  stylesheets="@TwoThousands.css"
+	  stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
       prefWidth="170"
       prefHeight="270"	  >
     <children>
@@ -32,7 +32,7 @@
 		<Rectangle width="85.5" height="61.0" arcHeight="3.0" arcWidth="3.0" layoutX="42.25" layoutY="179.0" fill="#54565a" />
 		<Label prefWidth="85.5" prefHeight="16.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
 			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 12px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="42.25" layoutY="182.0" text="PERIOD CLOCK" />
+			layoutX="42.25" layoutY="182.0" text="SHOT CLOCK" />
 		<Label prefWidth="85.5" prefHeight="40.0" alignment="CENTER" wrapText="true"
 			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ffffff;"
 			layoutX="42.25" layoutY="199.0" text="WIRED&#10;HANDHELD&#10;SWITCH ASSEMBLY" />
@@ -85,27 +85,35 @@
 			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 8.5px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ffffff;"
 			layoutX="46.0" layoutY="56.5" text="RUNNING" />
 		
-		<!-- Top Button = RUN -->		
+		<!-- Top Button = RESET 1 -->		
 		<Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="46.75" layoutY="76.5" fill="#54565a" />
 		<Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="47.75" layoutY="77.5" fill="#d9d8d6" />
 		<Circle layoutX="108.0" layoutY="88.0" radius="16.0" fill="54565a" />
 		<Circle layoutX="108.0" layoutY="88.0" radius="13.25" fill="ffffff" />
 		<Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
-			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 12px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #222222;"
-			layoutX="52.0" layoutY="76.0" text="RUN" />
-		<Button fx:id="btnRun" userData="7,4" id="button-handheld-round-white" layoutX="95.0" layoutY="75.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
+			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 10px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #222222;"
+			layoutX="52.0" layoutY="76.0" text="RESET&#10;1" />
+		<Button userData="1,4" id="button-handheld-round-white" layoutX="95.0" layoutY="75.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 				
-		<!-- Middle Button = STOP -->
+		<!-- Middle Button = RESET 2 -->
 		<Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="46.75" layoutY="110.5" fill="#54565a" />
 		<Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="47.75" layoutY="111.5" fill="#d9d8d6" />
 		<Circle layoutX="108.0" layoutY="122.0" radius="16.0" fill="54565a" />
 		<Circle layoutX="108.0" layoutY="122.0" radius="13.25" fill="ffffff" />
 		<Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
-			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 12px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #222222;"
-			layoutX="52.0" layoutY="110.0" text="STOP" />
-		<Button fx:id="btnStop" userData="7,4" id="button-handheld-round-white" layoutX="95.0" layoutY="109.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
+			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 10px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #222222;"
+			layoutX="52.0" layoutY="110.0" text="RESET&#10;2" />
+		<Button userData="3,4" id="button-handheld-round-white" layoutX="95.0" layoutY="109.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		
-		<!-- Bottom Button (not implemented) -->
+		<!-- Bottom Button = BLANK -->
+		<Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="54.75" layoutY="144.5" fill="#54565a" />
+		<Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="55.75" layoutY="145.5" fill="#d9d8d6" />
+		<Rectangle width="32.0" height="32.0" arcHeight="5.5" arcWidth="5.5" layoutX="48.0" layoutY="140.0" fill="#54565a" />
+		<Rectangle width="26.5" height="26.5" arcHeight="3.5" arcWidth="3.5" layoutX="50.75" layoutY="142.75" fill="#ffffff" />
+		<Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
+			style="-fx-font-family: 'Franklin Gothic Demi'; -fx-font-size: 10px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #222222;"
+			layoutX="79.0" layoutY="144.0" text="BLANK" />
+		<Button userData="5,4" id="button-handheld-square-white" layoutX="51.0" layoutY="143.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		
 	</children>
 </Pane>

@@ -35,10 +35,15 @@ and open the template in the editor.
 }
 
 #button-config {
-	-fx-pref-width: 286;
-	-fx-pref-height: 20;
-	-fx-font-size: 4px;
+	-fx-pref-width: 48;
+	-fx-pref-height: 22;
 	-fx-background-color: #636466;
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 10px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
 }
 
 #button-config:hover {
@@ -66,6 +71,28 @@ and open the template in the editor.
 
 #button-handheld-round-black:pressed {
 	-fx-background-color: #4aa500;
+}
+
+#button-reboot {
+	-fx-pref-width: 90;
+	-fx-pref-height: 24;
+	-fx-background-color: #be1e2d;
+	-fx-font-family: 'Franklin Gothic Demi Cond';
+	-fx-font-size: 12px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+
+#button-refresh {
+	-fx-pref-width: 90;
+	-fx-pref-height: 24;
+	-fx-background-color: #009444;
+	-fx-font-family: 'Franklin Gothic Demi Cond';
+	-fx-font-size: 12px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
 }
 
 #lcd-rectangle {

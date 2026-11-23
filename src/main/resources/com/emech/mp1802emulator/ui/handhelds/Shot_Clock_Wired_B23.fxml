@@ -17,7 +17,7 @@
 
 <Pane style="-fx-background-color: #dcddde;" 
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
-	  stylesheets="@Nineties.css"
+	  stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
       prefWidth="170"
       prefHeight="270"	  >
     <children>
@@ -26,7 +26,7 @@
 		<Rectangle width="152.0" height="254.0" arcHeight="7.0" arcWidth="6.0" layoutX="9.0" layoutY="7.0" fill="#e6e7e8" />
 		<Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
 			style="--fx-font-family: 'Arial'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #2e3192;"
-			layoutX="10.0" layoutY="224.0" text="DELAY OF GAME" />
+			layoutX="10.0" layoutY="224.0" text="SHOT TIMER" />
 		<Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
 			style="--fx-font-family: 'Arial'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #2e3192;"
 			layoutX="10.0" layoutY="235.5" text="WIRED CONTROLLER" />
@@ -43,27 +43,27 @@
 		<Rectangle width="130.0" height="48.0" layoutX="20.0" layoutY="54.0" fill="#e6e7e8" />
 		<Label prefWidth="130.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
 			style="--fx-font-family: 'Arial'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #2e3192;"
-			layoutX="20.0" layoutY="54.0" text="RESET 1" />
+			layoutX="20.0" layoutY="54.0" text="RESET" />
 		<Circle layoutX="85.0" layoutY="84.0" radius="15.5" fill="54565a" />
 		<Circle layoutX="85.0" layoutY="84.0" radius="13.5" fill="414042" />
 		<Button userData="1,4" id="button-handheld-round-black" layoutX="72.0" layoutY="71.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		
-		<!-- Middle Button = RESET 2 -->
+		<!-- Middle Button = RESET-OB / BLANK -->
 		<Rectangle width="134.0" height="52.0" layoutX="18.0" layoutY="110.0" fill="#2e3192" />
 		<Rectangle width="130.0" height="48.0" layoutX="20.0" layoutY="112.0" fill="#e6e7e8" />
 		<Label prefWidth="130.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
 			style="--fx-font-family: 'Arial'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #2e3192;"
-			layoutX="20.0" layoutY="112.0" text="RESET 2" />
+			layoutX="20.0" layoutY="112.0" text="RESET-OB / BLANK" />
 		<Circle layoutX="85.0" layoutY="142.0" radius="15.5" fill="54565a" />
 		<Circle layoutX="85.0" layoutY="142.0" radius="13.5" fill="414042" />
 		<Button userData="3,4" id="button-handheld-round-black" layoutX="72.0" layoutY="129.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		
-		<!-- Bottom Button = BLANK / UNBLANK -->
+		<!-- Bottom Button = PAUSE -->
 		<Rectangle width="134.0" height="52.0" layoutX="18.0" layoutY="168.0" fill="#ed1c24" />
 		<Rectangle width="130.0" height="48.0" layoutX="20.0" layoutY="170.0" fill="#e6e7e8" />
 		<Label prefWidth="130.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
 			style="--fx-font-family: 'Arial'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ed1c24;"
-			layoutX="20.0" layoutY="170.0" text="BLANK / UNBLANK" />
+			layoutX="20.0" layoutY="170.0" text="PAUSE" />
 		<Circle layoutX="85.0" layoutY="200.0" radius="15.5" fill="54565a" />
 		<Circle layoutX="85.0" layoutY="200.0" radius="13.5" fill="414042" />
 		<Button userData="5,4" id="button-handheld-round-black" layoutX="72.0" layoutY="187.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />

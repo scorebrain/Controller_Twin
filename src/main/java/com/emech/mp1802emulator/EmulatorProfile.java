@@ -21,6 +21,9 @@ public class EmulatorProfile {
     public String handheldAux;
     public String protocolProfile;
     public List<String> scoreboardModels = new ArrayList<>();
+    public int selectSwitchJ6Pins = 0;
+    public boolean selectSwitchClosed = false; // true = UP/ON, false = DOWN/OFF
+    public String[] jumperText = new String[8];
 
     @Override
     public String toString() {

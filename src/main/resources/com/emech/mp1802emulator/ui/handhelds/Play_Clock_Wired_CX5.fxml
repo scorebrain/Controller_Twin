@@ -17,7 +17,7 @@
 
 <Pane style="-fx-background-color: #414042;" 
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
-	  stylesheets="@TwoThousands.css"
+	  stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
       prefWidth="170"
       prefHeight="270"	  >
     <children>

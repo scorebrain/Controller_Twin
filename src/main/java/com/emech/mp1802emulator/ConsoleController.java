@@ -55,16 +55,20 @@ public class ConsoleController {
     
     // --- PROFILE & WINDOW MANAGEMENT ---
     private List<EmulatorProfile> availableProfiles = new ArrayList<>();
+    private List<String> allKeypads = new ArrayList<>();
+    private List<String> allMainTimers = new ArrayList<>();
+    private List<String> allAuxTimers = new ArrayList<>();
     private EmulatorProfile activeProfile;
     
-    private HBox masterLayout;
-    private VBox configDrawer;
-    private javafx.scene.control.ComboBox<EmulatorProfile> profileCombo;
+    private VBox masterLayout;
+    private javafx.scene.layout.Pane keypadContainer;
+    private javafx.scene.layout.Pane configDrawer; // Changed to Pane to hold your FXML
     private javafx.scene.control.CheckBox coldBootCheck;
-    private javafx.scene.control.CheckBox[] jumperChecks = new javafx.scene.control.CheckBox[8];
+    // private javafx.scene.control.CheckBox[] jumperChecks = new javafx.scene.control.CheckBox[8];
     
     private Stage gcStage;
     private Stage pcStage;
+    private Stage logStage; // Promote to class variable so we can show/hide it
     
     // --- SERIAL LOGGER & FILTER TRACKING ---
     public boolean showChangesOnly = true; // Configurable default state
@@ -92,7 +96,12 @@ public class ConsoleController {
     // Handheld LED References
     public Circle gameClockLed;
     public Circle shotClockLed;
-    
+    // --- HANDHELD LED COLORS & STATE ---
+    private String mainLedColor = "red";
+    private String auxLedColor = "red";
+    private boolean isGameClockOn = false;
+    private boolean isShotClockOn = false;
+
     // Handheld FXML Injections
     @FXML public Circle runningLight; // For both F16 and B23
     @FXML private Button btnRun;      // For 2000s Game Clock
@@ -103,10 +112,51 @@ public class ConsoleController {
 
     @FXML
     private Label line2LCD;
-    /*
-    @FXML
-    private javafx.scene.control.CheckBox jumperCheckBox;
-*/
+    
+    // --- KEYPAD FXML INJECTIONS ---
+    @FXML private Label lblProfileName;
+    @FXML private Button btnConfig;
+    @FXML private Circle powerLight;
+    @FXML private Circle mainTimerRunning;
+    
+    // --- CONFIG DRAWER FXML INJECTIONS ---
+    @FXML private javafx.scene.control.CheckBox cbxColdReboot;
+    @FXML private javafx.scene.control.ComboBox<EmulatorProfile> cboSoftwareProfile;
+    @FXML private Button btnConfirmReboot;
+    
+    @FXML private javafx.scene.control.CheckBox cbxShowSerialData;
+    @FXML private javafx.scene.control.ComboBox<String> cbxKeypad;
+    @FXML private javafx.scene.control.ComboBox<String> cbxMainTimerHandheld;
+    @FXML private javafx.scene.control.ComboBox<String> cbxAuxHandheld;
+    @FXML private Button btnUpdateUI;
+    
+    @FXML private javafx.scene.control.ComboBox<String> cbxComSetting;
+    @FXML private Button btnUpdatePorts;
+    
+    @FXML private javafx.scene.Group grpSwitchContainer; // Holds the entire switch assembly
+    @FXML private javafx.scene.Group grpSwitchOn;
+    @FXML private javafx.scene.Group grpSwitchOff;
+    
+    // The clickable areas (holds both the pins and the covers)
+    @FXML private javafx.scene.Group jmpHitbox1, jmpHitbox2, jmpHitbox3, jmpHitbox4, jmpHitbox5, jmpHitbox6, jmpHitbox7, jmpHitbox8;
+    // The togglable orange covers
+    @FXML private javafx.scene.Group jmpCover1, jmpCover2, jmpCover3, jmpCover4, jmpCover5, jmpCover6, jmpCover7, jmpCover8;
+    
+    @FXML private Label lblDescriptionJ6_1, lblDescriptionJ6_2, lblDescriptionJ6_3, lblDescriptionJ6_4, lblDescriptionJ6_5, lblDescriptionJ6_6, lblDescriptionJ6_7, lblDescriptionJ6_8;
+    
+    // @FXML private javafx.scene.Group grpJumperJ6_1, grpJumperJ6_2, grpJumperJ6_3, grpJumperJ6_4, grpJumperJ6_5, grpJumperJ6_6, grpJumperJ6_7, grpJumperJ6_8;
+    // @FXML private Label lblDescriptionJ6_1, lblDescriptionJ6_2, lblDescriptionJ6_3, lblDescriptionJ6_4, lblDescriptionJ6_5, lblDescriptionJ6_6, lblDescriptionJ6_7, lblDescriptionJ6_8;
+    
+    private boolean[] currentJumperStates = new boolean[8];
+    private boolean currentSwitchState = false;
+    
+    private javafx.scene.Group[] jumperHitboxes;
+    private javafx.scene.Group[] jumperCovers;
+    private Label[] jumperLabels;
+    
+    //private javafx.scene.Group[] jumperGroups;
+    //private Label[] jumperLabels;
+    
     public javafx.scene.layout.Pane buildMasterShell() {
         cpu = new Cosmac1802();
         cpu.controller = this;
@@ -197,26 +247,42 @@ public class ConsoleController {
         VBox logRoot = new VBox(logHeader, serialLog, buttonBar);
         VBox.setVgrow(serialLog, Priority.ALWAYS);
 
-        Stage logStage = new Stage();
+        logStage = new Stage();
         logStage.setTitle("Controller Output Serial Data Trace");
         logStage.setScene(new Scene(logRoot, 650, 300));
         logStage.setX(100); 
         logStage.setY(100);
-        logStage.show();
+        // DO NOT call logStage.show() here anymore.
         // ----------------------------------------------
-        spawnHandheldWindows();
+        // spawnHandheldWindows();
         
-        loadManifest("Manifest.ini");
+        loadManifest("src/main/resources/com/emech/mp1802emulator/config/Manifest.ini");
         buildConfigDrawer();
 
-        masterLayout = new HBox();
+        keypadContainer = new javafx.scene.layout.Pane();
+        javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle();
+        clip.widthProperty().bind(keypadContainer.widthProperty());
+        clip.heightProperty().bind(keypadContainer.heightProperty());
+        keypadContainer.setClip(clip);
+
+        masterLayout = new VBox();
         masterLayout.setStyle("-fx-background-color: #2b2b2b;");
+        masterLayout.getChildren().add(keypadContainer); // Index 0 is now our clipped container
 
         // Boot the first profile found in the manifest
         if (!availableProfiles.isEmpty()) {
-            activeProfile = availableProfiles.get(0);
-            profileCombo.getSelectionModel().select(activeProfile);
-            applyProfile(activeProfile);
+            // Grab the pristine template, but DO NOT assign it to activeProfile directly!
+            EmulatorProfile firstTemplate = availableProfiles.get(0);
+            
+            if (cboSoftwareProfile != null) {
+                cboSoftwareProfile.getSelectionModel().select(firstTemplate);
+            }
+            
+            // Stage the graphics to match the Manifest
+            loadProfileVisualsToDrawer(firstTemplate);
+            
+            // Let applyProfile handle the cloning process so the template remains untouched
+            applyProfile(firstTemplate);
         }
 
         // Start the CPU in a background daemon thread
@@ -269,19 +335,46 @@ public class ConsoleController {
 
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             String line;
+            boolean isUiAssets = false; // Tracks if we are in the [UI_ASSETS] block
             while ((line = br.readLine()) != null) {
                 line = line.trim();
                 if (line.isEmpty() || line.startsWith("#")) continue;
 
-                // New Section [PROFILE_ID]
+                // New Section Header
                 if (line.startsWith("[") && line.endsWith("]")) {
+                    String section = line.substring(1, line.length() - 1);
+                    
+                    // Save previous profile if we were building one
                     if (currentProfile != null) availableProfiles.add(currentProfile);
-                    currentProfile = new EmulatorProfile();
-                    currentProfile.sectionId = line.substring(1, line.length() - 1);
+                    currentProfile = null;
+                    
+                    if (section.equals("UI_ASSETS")) {
+                        isUiAssets = true;
+                    } else {
+                        isUiAssets = false;
+                        currentProfile = new EmulatorProfile();
+                        currentProfile.sectionId = section;
+                    }
+                    continue;
+                }
+                
+                // Parse Global UI Assets
+                if (isUiAssets && line.contains("=")) {
+                    String[] parts = line.split("=", 2);
+                    String key = parts[0].trim();
+                    String val = parts[1].trim().replace("[", "").replace("]", "");
+                    
+                    String[] assets = val.split(",");
+                    for (String a : assets) {
+                        String cleanAsset = a.trim().replace("\"", "");
+                        if (key.equals("Keypads")) allKeypads.add(cleanAsset);
+                        else if (key.equals("MainTimers")) allMainTimers.add(cleanAsset);
+                        else if (key.equals("AuxTimers")) allAuxTimers.add(cleanAsset);
+                    }
                     continue;
                 }
 
-                // Key=Value parsing
+                // Key=Value parsing for standard profiles
                 if (currentProfile != null && line.contains("=")) {
                     String[] parts = line.split("=", 2);
                     String key = parts[0].trim();
@@ -303,6 +396,8 @@ public class ConsoleController {
                         case "HandheldMainTimer": currentProfile.handheldMainTimer = val; break;
                         case "HandheldAux": currentProfile.handheldAux = val; break;
                         case "ProtocolProfile": currentProfile.protocolProfile = val; break;
+                        case "SelectSwitchJ6Pins": currentProfile.selectSwitchJ6Pins = Integer.parseInt(val); break;
+                        case "SelectSwitchClosed": currentProfile.selectSwitchClosed = Boolean.parseBoolean(val); break;
                         case "OptionJumpers":
                             if (val.startsWith("0b")) {
                                 currentProfile.optionJumpers = Integer.parseInt(val.substring(2), 2);
@@ -316,6 +411,13 @@ public class ConsoleController {
                             String[] models = val.split(",");
                             for (String m : models) {
                                 currentProfile.scoreboardModels.add(m.trim().replace("\"", ""));
+                            }
+                            break;
+                        default:
+                            // Dynamically catch JumperJ6_1_Text through JumperJ6_8_Text
+                            if (key.startsWith("JumperJ6_") && key.endsWith("_Text")) {
+                                int pinIndex = Integer.parseInt(key.substring(9, 10)) - 1;
+                                currentProfile.jumperText[pinIndex] = val;
                             }
                             break;
                     }
@@ -335,51 +437,170 @@ public class ConsoleController {
         }
     }
     
+    private EmulatorProfile cloneProfile(EmulatorProfile p) {
+        if (p == null) return null;
+        EmulatorProfile copy = new EmulatorProfile();
+        copy.sectionId = p.sectionId;
+        copy.name = p.name;
+        copy.hardwarePlatform = p.hardwarePlatform;
+        copy.hexFile = p.hexFile;
+        copy.releaseDate = p.releaseDate;
+        copy.retireDate = p.retireDate;
+        copy.sportType = p.sportType;
+        copy.keypadLayout = p.keypadLayout;
+        copy.handheldMainTimer = p.handheldMainTimer;
+        copy.handheldAux = p.handheldAux;
+        copy.protocolProfile = p.protocolProfile;
+        copy.selectSwitchJ6Pins = p.selectSwitchJ6Pins;
+        copy.selectSwitchClosed = p.selectSwitchClosed;
+        copy.optionJumpers = p.optionJumpers;
+        copy.scoreboardModels = new ArrayList<>(p.scoreboardModels);
+        System.arraycopy(p.jumperText, 0, copy.jumperText, 0, 8);
+        return copy;
+    }
+    
     private void buildConfigDrawer() {
-        configDrawer = new VBox(15);
-        configDrawer.setPadding(new Insets(20));
-        configDrawer.setStyle("-fx-background-color: #2b2b2b; -fx-font-family: 'Arial';");
-        configDrawer.setPrefWidth(260);
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("ui/components/MM_Emulator_Config.fxml"));
+            loader.setController(this);
+            configDrawer = loader.load();
+            
+            // Populate the Dropdowns
+            if (cboSoftwareProfile != null) {
+                cboSoftwareProfile.getItems().clear();
+                cboSoftwareProfile.getItems().addAll(availableProfiles);
+            }
+            populateUIDropdowns();
+            
+            // Stage the Combobox selections to match the active profile when the drawer opens
+            if (cboSoftwareProfile != null) {
+                cboSoftwareProfile.setOnAction(e -> {
+                    EmulatorProfile p = cboSoftwareProfile.getValue();
+                    if (p != null) {
+                        loadProfileVisualsToDrawer(p);
+                        if (cbxKeypad != null) cbxKeypad.getSelectionModel().select(p.keypadLayout);
+                        if (cbxMainTimerHandheld != null) cbxMainTimerHandheld.getSelectionModel().select(p.handheldMainTimer);
+                        if (cbxAuxHandheld != null) cbxAuxHandheld.getSelectionModel().select(p.handheldAux);
+                    }
+                });
+            }
+            
+            // Wire the Update UI Button
+            if (btnUpdateUI != null) {
+                btnUpdateUI.setOnAction(e -> {
+                    if (masterLayout.getChildren().contains(configDrawer)) {
+                        toggleDrawer(); // Close the drawer first
+                    }
+                    applyLiveUIDesign();
+                });
+            }
+            
+            // Map the injected FXML elements into arrays for easy looping
+            jumperHitboxes = new javafx.scene.Group[]{jmpHitbox1, jmpHitbox2, jmpHitbox3, jmpHitbox4, jmpHitbox5, jmpHitbox6, jmpHitbox7, jmpHitbox8};
+            jumperCovers = new javafx.scene.Group[]{jmpCover1, jmpCover2, jmpCover3, jmpCover4, jmpCover5, jmpCover6, jmpCover7, jmpCover8};
+            jumperLabels = new Label[]{lblDescriptionJ6_1, lblDescriptionJ6_2, lblDescriptionJ6_3, lblDescriptionJ6_4, lblDescriptionJ6_5, lblDescriptionJ6_6, lblDescriptionJ6_7, lblDescriptionJ6_8};
 
-        Label title = new Label("EMULATOR CONFIG");
-        title.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;");
-
-        profileCombo = new javafx.scene.control.ComboBox<>();
-        profileCombo.getItems().addAll(availableProfiles);
-        profileCombo.setMaxWidth(Double.MAX_VALUE);
-        
-        // Auto-update checkboxes when a new profile is selected in the dropdown
-        profileCombo.setOnAction(e -> {
-            EmulatorProfile p = profileCombo.getValue();
-            if (p != null) {
-                for (int i = 0; i < 8; i++) {
-                    // Check if the specific bit is a 1 in the TOML binary literal
-                    jumperChecks[i].setSelected((p.optionJumpers & (1 << i)) != 0);
+            // --- FIX: LET CLICKS PASS THROUGH THE COVERS TO THE HITBOXES BELOW ---
+            for (int i = 0; i < 8; i++) {
+                if (jumperCovers[i] != null) jumperCovers[i].setMouseTransparent(true);
+            }
+            if (grpSwitchOn != null) grpSwitchOn.setMouseTransparent(true);
+            if (grpSwitchOff != null) grpSwitchOff.setMouseTransparent(true);
+            // ---------------------------------------------------------------------
+            
+            // Bind click events to the Hitboxes
+            for (int i = 0; i < 8; i++) {
+                final int pin = i;
+                if (jumperHitboxes[pin] != null) {
+                    jumperHitboxes[pin].setOnMouseClicked(e -> {
+                        currentJumperStates[pin] = !currentJumperStates[pin];
+                        if (jumperCovers[pin] != null) jumperCovers[pin].setVisible(currentJumperStates[pin]);
+                    });
+                    jumperHitboxes[pin].setCursor(javafx.scene.Cursor.HAND);
                 }
             }
-        });
 
-        VBox jumperBox = new VBox(8);
-        Label jumperLabel = new Label("J6 Option Jumpers (Pins 1-8):");
-        jumperLabel.setStyle("-fx-text-fill: #aaaaaa; -fx-font-size: 11px;");
-        jumperBox.getChildren().add(jumperLabel);
+            // Bind click events for the MM-136 toggle switch
+            if (grpSwitchContainer != null) {
+                grpSwitchContainer.setOnMouseClicked(e -> {
+                    currentSwitchState = !currentSwitchState;
+                    if (grpSwitchOn != null) grpSwitchOn.setVisible(currentSwitchState);
+                    if (grpSwitchOff != null) grpSwitchOff.setVisible(!currentSwitchState);
+                });
+                grpSwitchContainer.setCursor(javafx.scene.Cursor.HAND);
+            }
+
+            // Staging: Update graphics when dropdown changes, but DO NOT reboot
+            if (cboSoftwareProfile != null) {
+                cboSoftwareProfile.setOnAction(e -> loadProfileVisualsToDrawer(cboSoftwareProfile.getValue()));
+            }
+            
+            // Committing: The Button reads the staged graphics and Reboots
+            if (btnConfirmReboot != null) {
+                btnConfirmReboot.setOnAction(e -> {
+                    if (masterLayout.getChildren().contains(configDrawer)) {
+                        toggleDrawer(); // Close the drawer first
+                    }
+                    applyProfile(cboSoftwareProfile.getValue());
+                });
+            }
+            
+            // --- NEW CONTROLS HOOKUP ---
+            if (btnUpdatePorts != null) {
+                btnUpdatePorts.setOnAction(e -> scanComPorts());
+            }
+            scanComPorts(); // Run initial scan
+            
+            if (cbxComSetting != null) {
+                cbxComSetting.setOnAction(e -> applyComPort());
+            }
+            
+            if (cbxShowSerialData != null) {
+                cbxShowSerialData.setSelected(false);
+                cbxShowSerialData.setOnAction(e -> {
+                    if (logStage != null) {
+                        if (cbxShowSerialData.isSelected()) logStage.show();
+                        else logStage.hide();
+                    }
+                });
+            }
+            // ---------------------------
+            
+        } catch (Exception e) {
+            System.err.println("Failed to load MM_Emulator_Config.fxml: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    private void toggleSwitchGraphic() {
+        currentSwitchState = !currentSwitchState;
+        if (grpSwitchOn != null) grpSwitchOn.setVisible(currentSwitchState);
+        if (grpSwitchOff != null) grpSwitchOff.setVisible(!currentSwitchState);
+    }
+
+    private void loadProfileVisualsToDrawer(EmulatorProfile p) {
+        if (p == null) return;
         
+        // 1. Stage the Jumpers
         for (int i = 0; i < 8; i++) {
-            jumperChecks[i] = new javafx.scene.control.CheckBox("Jumper Pin " + (i + 1));
-            jumperChecks[i].setStyle("-fx-text-fill: white;");
-            jumperBox.getChildren().add(jumperChecks[i]);
+            int bitPosition = 7 - i; // Inverts so J6-1 is Bit 7, J6-8 is Bit 0
+            currentJumperStates[i] = (p.optionJumpers & (1 << bitPosition)) != 0;
+            
+            if (jumperCovers[i] != null) jumperCovers[i].setVisible(currentJumperStates[i]);
+            if (jumperLabels[i] != null) {
+                jumperLabels[i].setText(p.jumperText[i] != null ? p.jumperText[i] : "J6-" + (i+1) + " Unused");
+            }
         }
         
-        coldBootCheck = new javafx.scene.control.CheckBox("Force Cold Boot (Wipe RAM)");
-        coldBootCheck.setStyle("-fx-text-fill: #ffaa00; -fx-padding: 10 0 0 0;");
-
-        Button btnApply = new Button("REBOOT HARDWARE");
-        btnApply.setMaxWidth(Double.MAX_VALUE);
-        btnApply.setStyle("-fx-background-color: #a32035; -fx-text-fill: white; -fx-font-weight: bold;");
-        btnApply.setOnAction(e -> applyProfile(profileCombo.getValue()));
-
-        configDrawer.getChildren().addAll(title, profileCombo, jumperBox, coldBootCheck, new Region(), btnApply);
-        VBox.setVgrow(configDrawer.getChildren().get(4), Priority.ALWAYS); // Push button to bottom
+        // 2. Stage the Switch
+        currentSwitchState = p.selectSwitchClosed;
+        boolean hasSwitch = (p.selectSwitchJ6Pins > 0);
+        
+        if (grpSwitchContainer != null) grpSwitchContainer.setVisible(hasSwitch);
+        if (hasSwitch) {
+            if (grpSwitchOn != null) grpSwitchOn.setVisible(currentSwitchState);
+            if (grpSwitchOff != null) grpSwitchOff.setVisible(!currentSwitchState);
+        }
     }
     
     private void applyProfile(EmulatorProfile p) {
@@ -388,69 +609,106 @@ public class ConsoleController {
         // 1. Halt the CPU thread immediately
         isCpuPaused = true; 
 
-        // 2. Save NVRAM to the subfolder using the ProtocolProfile name
-        if (activeProfile != null && cpu != null && activeProfile != p) {
+        // 2. Save NVRAM of the outgoing profile
+        if (activeProfile != null && cpu != null) {
             ensureNvramDir();
             cpu.saveNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
         }
-        activeProfile = p;
+        //activeProfile = p;
+        
+        // 3. Template vs. Instance Routing
+        if (activeProfile == null || !activeProfile.sectionId.equals(p.sectionId)) {
+            // Switching to a NEW OS: Clone from template to get fresh Manifest defaults
+            activeProfile = cloneProfile(p);
+        }
+        // Else: Rebooting the SAME OS. We skip the clone so activeProfile retains any hot-swapped Keypads/Handhelds.
+
+        
 
         // 3. Parse manual jumper overrides
+        // --- CHUNK 2: INJECT CUSTOM JUMPERS AND SWITCH TO CPU ---
         int customJumpers = 0;
         for (int i = 0; i < 8; i++) {
-            if (jumperChecks[i].isSelected()) customJumpers |= (1 << i);
+            int bitPosition = 7 - i; 
+            if (currentJumperStates[i]) customJumpers |= (1 << bitPosition);
         }
-        if (cpu != null) cpu.jumperState = ~customJumpers & 0xFF; 
+        
+        // If this profile has the MM-136 toggle switch, let it override the jumper bit
+        if (activeProfile.selectSwitchJ6Pins > 0) {
+            int switchBitIdx = 7 - (activeProfile.selectSwitchJ6Pins - 1); 
+            activeProfile.selectSwitchClosed = currentSwitchState; // Save to clone
+            if (currentSwitchState) customJumpers |= (1 << switchBitIdx);
+            else customJumpers &= ~(1 << switchBitIdx);
+        }
+        
+        activeProfile.optionJumpers = customJumpers; // Save to clone
+        
+        if (cpu != null) cpu.jumperState = ~customJumpers & 0xFF;
+        // --------------------------------------------------------
 
         // --- GHOST UI FIX ---
         // Explicitly clear FXML bindings so detached UI elements don't survive the swap
         line1LCD = null;
         line2LCD = null;
+        lblProfileName = null;
+        btnConfig = null;
+        powerLight = null;
+        mainTimerRunning = null;
         if (gameClockLed != null) gameClockLed = null;
         if (shotClockLed != null) shotClockLed = null;
         // --------------------
 
         try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource(p.keypadLayout));
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("ui/keypads/" + activeProfile.keypadLayout));
             loader.setController(this); // Safely injects the FXML elements into THIS active controller
+            
             Pane newKeypad = loader.load();
             
-            // Inject the invisible gear trigger button
-            Button gearBtn = new Button("⚙");
-            gearBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #555555; -fx-font-size: 20px; -fx-cursor: hand;");
-            gearBtn.setLayoutX(5); gearBtn.setLayoutY(5);
-            gearBtn.setOnAction(e -> toggleDrawer());
-            newKeypad.getChildren().add(gearBtn);
+            // Replace the old keypad with the new one inside the clipping container
+            keypadContainer.getChildren().clear();
+            keypadContainer.getChildren().add(newKeypad);
+            
+            double kHeight = newKeypad.getPrefHeight();
+            double kWidth = newKeypad.getPrefWidth();
+            keypadContainer.setPrefSize(kWidth, kHeight);
 
-            // Replace the old keypad with the new one
-            masterLayout.getChildren().clear();
-            masterLayout.getChildren().add(newKeypad);
+            // If the drawer is currently open, instantly slide the new keypad up 75%
+            if (masterLayout.getChildren().contains(configDrawer)) {
+                keypadContainer.setPrefHeight(kHeight * 0.25);
+                newKeypad.setTranslateY(-(kHeight * 0.75));
+            } else {
+                newKeypad.setTranslateY(0);
+            }
+
+            // Bind your custom Keypad UI elements
+            if (lblProfileName != null) lblProfileName.setText(activeProfile.name);
+            if (btnConfig != null) btnConfig.setOnAction(e -> toggleDrawer());
 
             if (masterLayout.getScene() != null) {
-                masterLayout.getScene().getWindow().sizeToScene(); // Snap OS window to new dimensions
+                masterLayout.getScene().getWindow().sizeToScene(); 
             }
 
         } catch (Exception e) {
-            System.err.println("Failed to load keypad layout: " + p.keypadLayout);
+            System.err.println("Failed to load keypad layout: " + activeProfile.keypadLayout);
             e.printStackTrace();
         }
 
-        loadProtocolDictionary("Protocol.ini", p.protocolProfile);
+        loadProtocolDictionary("src/main/resources/com/emech/mp1802emulator/config/Protocol.ini", activeProfile.protocolProfile);
         
         if (cpu != null) {
             cpu.reset();
             java.util.Arrays.fill(cpu.memory, 0); 
             
             // Check if the user requested a destructive cold boot
-            if (coldBootCheck != null && coldBootCheck.isSelected()) {
+            if (cbxColdReboot != null && cbxColdReboot.isSelected()) {
                 System.out.println("Forcing Cold Boot (Bypassing NVRAM).");
-                coldBootCheck.setSelected(false); // Reset the toggle for next time
+                cbxColdReboot.setSelected(false);
             } else {
-                cpu.loadNVRAM("nvram/" + p.protocolProfile + ".nvram");
+                cpu.loadNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
             }
             
             try {
-                IntelHexLoader.load(p.hexFile, cpu.memory);
+                IntelHexLoader.load(activeProfile.hexFile, cpu.memory);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -458,18 +716,155 @@ public class ConsoleController {
         
         spawnHandheldWindows();
         
+        // --- FIX: Sync the Keypad / Handheld UI dropdowns to match the newly booted layout ---
+        if (cbxKeypad != null) {
+            cbxKeypad.getSelectionModel().select(activeProfile.keypadLayout);
+        }
+        if (cbxMainTimerHandheld != null) {
+            cbxMainTimerHandheld.getSelectionModel().select(activeProfile.handheldMainTimer);
+        }
+        if (cbxAuxHandheld != null) {
+            cbxAuxHandheld.getSelectionModel().select(activeProfile.handheldAux);
+        }
+        // -------------------------------------------------------------------------------------
+        
         // 4. Release the RESET line and let the OS boot!
         isCpuPaused = false;
     }
     
-    private void toggleDrawer() {
-        if (masterLayout.getChildren().contains(configDrawer)) {
-            masterLayout.getChildren().remove(configDrawer);
-        } else {
-            masterLayout.getChildren().add(0, configDrawer); 
+    private void populateUIDropdowns() {
+        if (cbxKeypad != null) {
+            cbxKeypad.getItems().clear();
+            cbxKeypad.getItems().addAll(allKeypads);
         }
         
-        // Use masterLayout to resize, avoiding the NPE on MM boards
+        if (cbxMainTimerHandheld != null) {
+            cbxMainTimerHandheld.getItems().clear();
+            cbxMainTimerHandheld.getItems().addAll(allMainTimers);
+            // Ensure "None" is an option
+            if (!cbxMainTimerHandheld.getItems().contains("None")) {
+                cbxMainTimerHandheld.getItems().add(0, "None");
+            }
+        }
+        
+        if (cbxAuxHandheld != null) {
+            cbxAuxHandheld.getItems().clear();
+            cbxAuxHandheld.getItems().addAll(allAuxTimers);
+            if (!cbxAuxHandheld.getItems().contains("None")) {
+                cbxAuxHandheld.getItems().add(0, "None");
+            }
+        }
+    }
+    
+    private void applyLiveUIDesign() {
+        if (activeProfile == null) return;
+        
+        // Safely extract dropdown values, falling back to safe defaults if null
+        String selectedKeypad = cbxKeypad != null && cbxKeypad.getValue() != null ? cbxKeypad.getValue() : "";
+        String selectedMain = cbxMainTimerHandheld != null && cbxMainTimerHandheld.getValue() != null ? cbxMainTimerHandheld.getValue() : "None";
+        String selectedAux = cbxAuxHandheld != null && cbxAuxHandheld.getValue() != null ? cbxAuxHandheld.getValue() : "None";
+        
+        // 1. Hot-Swap the Main Keypad FXML
+        if (selectedKeypad != null && !selectedKeypad.isEmpty()) {
+            activeProfile.keypadLayout = selectedKeypad; // FIX: Save keypad choice back to profile!
+            try {
+                // Clear ghost hooks
+                line1LCD = null; line2LCD = null; lblProfileName = null; btnConfig = null;
+                powerLight = null; mainTimerRunning = null;
+                if (gameClockLed != null) gameClockLed = null;
+                if (shotClockLed != null) shotClockLed = null;
+                
+                javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("ui/keypads/" + selectedKeypad));
+                loader.setController(this);
+                javafx.scene.layout.Pane newKeypad = loader.load();
+                
+                // Replace the old keypad with the new one inside the clipping container
+                keypadContainer.getChildren().clear();
+                keypadContainer.getChildren().add(newKeypad);
+
+                double kHeight = newKeypad.getPrefHeight();
+                double kWidth = newKeypad.getPrefWidth();
+                keypadContainer.setPrefSize(kWidth, kHeight);
+
+                // If the drawer is currently open, instantly slide the new keypad up 75%
+                if (masterLayout.getChildren().contains(configDrawer)) {
+                    keypadContainer.setPrefHeight(kHeight * 0.25);
+                    newKeypad.setTranslateY(-(kHeight * 0.75));
+                } else {
+                    newKeypad.setTranslateY(0);
+                }
+
+                // Bind your custom Keypad UI elements
+                if (lblProfileName != null) lblProfileName.setText(activeProfile.name);
+                if (btnConfig != null) btnConfig.setOnAction(e -> toggleDrawer());
+
+                if (masterLayout.getScene() != null) {
+                    masterLayout.getScene().getWindow().sizeToScene(); 
+                }
+                
+                // Rebind the standard layout hooks
+                if (lblProfileName != null) lblProfileName.setText(activeProfile.name);
+                if (btnConfig != null) btnConfig.setOnAction(e -> toggleDrawer());
+                
+            } catch (Exception e) {
+                System.err.println("Failed to hot-swap keypad: " + selectedKeypad);
+                e.printStackTrace();
+            }
+        }
+        
+        // 2. Override the active profile's paths and respawn windows
+        activeProfile.handheldMainTimer = selectedMain;
+        activeProfile.handheldAux = selectedAux;
+        spawnHandheldWindows();
+        
+        if (masterLayout.getScene() != null) {
+            masterLayout.getScene().getWindow().sizeToScene();
+        }
+    }
+    
+    private void toggleDrawer() {
+        if (configDrawer == null || keypadContainer.getChildren().isEmpty()) return;
+        
+        javafx.scene.layout.Pane keypad = (javafx.scene.layout.Pane) keypadContainer.getChildren().get(0);
+        double kHeight = keypad.getPrefHeight();
+        
+        if (masterLayout.getChildren().contains(configDrawer)) {
+            // Close Drawer: Remove drawer, restore keypad height, push keypad back down
+            masterLayout.getChildren().remove(configDrawer);
+            keypadContainer.setPrefHeight(kHeight);
+            keypad.setTranslateY(0);
+        } else {
+            // Open Drawer: Force drawer visuals to match the COMMITTED OS state
+            if (activeProfile != null) {
+                
+                // Find the pristine template to select in the combobox
+                EmulatorProfile template = null;
+                for (EmulatorProfile prof : availableProfiles) {
+                    if (prof.sectionId.equals(activeProfile.sectionId)) {
+                        template = prof;
+                        break;
+                    }
+                }
+                
+                if (cboSoftwareProfile != null && template != null) {
+                    cboSoftwareProfile.getSelectionModel().select(template);
+                }
+                
+                // Stage the graphics to match the ACTIVE (mutated) state, NOT the template!
+                loadProfileVisualsToDrawer(activeProfile);
+                
+                // Reset Keypad / Handheld dropdowns to match what is actually running
+                if (cbxKeypad != null) cbxKeypad.getSelectionModel().select(activeProfile.keypadLayout);
+                if (cbxMainTimerHandheld != null) cbxMainTimerHandheld.getSelectionModel().select(activeProfile.handheldMainTimer);
+                if (cbxAuxHandheld != null) cbxAuxHandheld.getSelectionModel().select(activeProfile.handheldAux);
+            }
+            
+            // Add drawer, crush container to 25%, and push keypad up by 75%
+            masterLayout.getChildren().add(configDrawer);
+            keypadContainer.setPrefHeight(kHeight * 0.25);
+            keypad.setTranslateY(-(kHeight * 0.75));
+        }
+        
         if (masterLayout.getScene() != null) {
             masterLayout.getScene().getWindow().sizeToScene();
         }
@@ -660,15 +1055,26 @@ public class ConsoleController {
     
     // --- LED HARDWARE BINDINGS ---
     public void updateHandheldLEDs(boolean gcOn, boolean scOn) {
+        // Cache the exact hardware state for future hot-swaps
+        isGameClockOn = gcOn;
+        isShotClockOn = scOn;
+        
         Platform.runLater(() -> {
+            
+            // Handheld LEDs (Dynamic CSS Styles applied here!)
             if (gameClockLed != null) {
-                gameClockLed.setFill(gcOn ? Color.RED : Color.DARKRED);
+                gameClockLed.setId(gcOn ? mainLedColor + "-led-on" : mainLedColor + "-led-off");
             }
             if (shotClockLed != null) {
-                shotClockLed.setFill(scOn ? Color.RED : Color.DARKRED);
+                shotClockLed.setId(scOn ? auxLedColor + "-led-on" : auxLedColor + "-led-off");
             }
             
-            // Mimic hardware circuit restriction: Disable the invalid button state
+            // Console Keypad LEDs (Always Red)
+            if (powerLight != null) powerLight.setId("red-led-on");
+            if (mainTimerRunning != null) {
+                mainTimerRunning.setId(gcOn ? "red-led-on" : "red-led-off");
+            }
+            
             if (btnRun != null) btnRun.setDisable(gcOn);
             if (btnStop != null) btnStop.setDisable(!gcOn);
         });
@@ -679,53 +1085,116 @@ public class ConsoleController {
             // Close existing handhelds
             if (gcStage != null && gcStage.isShowing()) gcStage.close();
             if (pcStage != null && pcStage.isShowing()) pcStage.close();
-
+            
             // --- MAIN TIMER (GAME CLOCK) HANDHELD ---
             if (activeProfile != null && !activeProfile.handheldMainTimer.equalsIgnoreCase("None")) {
-                javafx.fxml.FXMLLoader gcLoader = new javafx.fxml.FXMLLoader(getClass().getResource(activeProfile.handheldMainTimer));
-                gcLoader.setController(this); 
-                Pane gcRoot = gcLoader.load();
-                
-                if (runningLight != null) {
-                    gameClockLed = runningLight; 
-                    runningLight = null; 
-                }
+                java.net.URL mainUrl = getClass().getResource("ui/handhelds/" + activeProfile.handheldMainTimer);
+                if (mainUrl == null) {
+                    System.err.println("UI ERROR: Could not find Main Timer FXML at path: '" + activeProfile.handheldMainTimer + "'");
+                } else {
+                    javafx.fxml.FXMLLoader gcLoader = new javafx.fxml.FXMLLoader(mainUrl);
+                    gcLoader.setController(this); 
+                    javafx.scene.layout.Pane gcRoot = gcLoader.load();
+                    
+                    if (runningLight != null) {
+                        // Extract the base color from the FXML's CSS id (e.g., "green-led-on" -> "green")
+                        String cssId = runningLight.getId();
+                        if (cssId != null && cssId.contains("-led-")) {
+                            mainLedColor = cssId.split("-led-")[0];
+                        } else {
+                            mainLedColor = "red"; // Fallback
+                        }
+                        gameClockLed = runningLight; 
+                        runningLight = null; 
+                    }
 
-                gcStage = new Stage();
-                gcStage.setTitle("Game Clock");
-                gcStage.setScene(new Scene(gcRoot));
-                gcStage.setX(100); gcStage.setY(450);
-                gcStage.show();
+                    gcStage = new Stage();
+                    gcStage.setTitle("Game Clock");
+                    gcStage.setScene(new Scene(gcRoot));
+                    gcStage.setX(100); gcStage.setY(450);
+                    gcStage.show();
+                }
             }
 
             // --- SECONDARY (SHOT / PLAY CLOCK) HANDHELD ---
             if (activeProfile != null && !activeProfile.handheldAux.equalsIgnoreCase("None")) {
-                javafx.fxml.FXMLLoader pcLoader = new javafx.fxml.FXMLLoader(getClass().getResource(activeProfile.handheldAux));
-                pcLoader.setController(this);
-                Pane pcRoot = pcLoader.load();
-                
-                if (runningLight != null) {
-                    shotClockLed = runningLight;
-                    runningLight = null;
-                }
+                java.net.URL auxUrl = getClass().getResource("ui/handhelds/" + activeProfile.handheldAux);
+                if (auxUrl == null) {
+                    System.err.println("UI ERROR: Could not find Aux Timer FXML at path: '" + activeProfile.handheldAux + "'");
+                } else {
+                    javafx.fxml.FXMLLoader pcLoader = new javafx.fxml.FXMLLoader(auxUrl);
+                    pcLoader.setController(this);
+                    javafx.scene.layout.Pane pcRoot = pcLoader.load();
+                    
+                    if (runningLight != null) {
+                        // Extract the base color from the FXML's CSS id
+                        String cssId = runningLight.getId();
+                        if (cssId != null && cssId.contains("-led-")) {
+                            auxLedColor = cssId.split("-led-")[0];
+                        } else {
+                            auxLedColor = "red"; // Fallback
+                        }
+                        shotClockLed = runningLight;
+                        runningLight = null;
+                    }
 
-                pcStage = new Stage();
-                pcStage.setTitle("Aux Clock");
-                pcStage.setScene(new Scene(pcRoot));
-                pcStage.setX(320); pcStage.setY(450);
-                pcStage.show();
+                    pcStage = new Stage();
+                    pcStage.setTitle("Aux Clock");
+                    pcStage.setScene(new Scene(pcRoot));
+                    pcStage.setX(320); pcStage.setY(450);
+                    pcStage.show();
+                }
             }
 
         } catch (Exception e) {
             System.err.println("Failed to spawn handhelds.");
             e.printStackTrace();
         }
+        
+        // --- FIX: Instantly sync the freshly loaded FXML to the current hardware state ---
+        updateHandheldLEDs(isGameClockOn, isShotClockOn);
     }
     
     private void ensureNvramDir() {
         java.io.File dir = new java.io.File("nvram");
         if (!dir.exists()) {
             dir.mkdir();
+        }
+    }
+    
+    private void scanComPorts() {
+        if (cbxComSetting == null) return;
+        cbxComSetting.getItems().clear();
+        cbxComSetting.getItems().add("(None)");
+        
+        for (SerialPort port : SerialPort.getCommPorts()) {
+            cbxComSetting.getItems().add(port.getSystemPortName());
+        }
+        cbxComSetting.getSelectionModel().select(0); // Default to (None)
+    }
+    
+    private void applyComPort() {
+        if (cbxComSetting == null) return;
+        String selected = cbxComSetting.getValue();
+        
+        // Safely close the existing port if one is open
+        if (comPort != null && comPort.isOpen()) {
+            comPort.closePort();
+        }
+        
+        if (selected == null || selected.equals("(None)")) {
+            comPort = null;
+            System.out.println("PHYSICAL HARDWARE: RS-232 Output Disabled.");
+            return;
+        }
+        
+        comPort = SerialPort.getCommPort(selected);
+        comPort.setComPortParameters(2400, 8, SerialPort.ONE_STOP_BIT, SerialPort.NO_PARITY);
+        if (comPort.openPort()) {
+            System.out.println("PHYSICAL HARDWARE: Successfully locked onto " + selected);
+        } else {
+            System.err.println("PHYSICAL HARDWARE: Failed to open " + selected + ". Ensure no other apps are using it.");
+            cbxComSetting.getSelectionModel().select(0); // Revert to None on failure
         }
     }
 }

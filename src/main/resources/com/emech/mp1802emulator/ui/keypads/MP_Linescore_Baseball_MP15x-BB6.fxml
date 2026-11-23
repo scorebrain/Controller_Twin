@@ -15,7 +15,7 @@
 
 <Pane style="-fx-background-color: #d2d9d9;" 
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
-	  stylesheets="@Nineties.css"
+      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
       prefWidth="696"
       prefHeight="526"	  >
     <children>
@@ -35,7 +35,7 @@
 			layoutX="44.0" layoutY="66.0" text="(912) 864-3366" />
 		<Label prefWidth="316.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="290.0" layoutY="118.0" text="BASKETBALL/WRESTLING/VOLLEYBALL" />
+			layoutX="290.0" layoutY="118.0" text="BASEBALL • SOFTBALL" />
 			
 		<!--  LCD Area  -->
 		<Rectangle width="212.0" height="66.0" layoutX="342.0" layoutY="43.0" fill="#023f88" />
@@ -72,12 +72,14 @@
 			layoutX="223.0" layoutY="99.0" text="CLOCK&#10;UP /&#10;DOWN" />
 		
 		<!-- Left Columngs (0 - 3), Second Row (1) a.k.a. Secondary Timer Buttons -->
-		<!-- SET SHOT TIMER -->
+		<!-- Unassigned Button -->
 		<Rectangle width="56.0" height="56.0" layoutX="48.0" layoutY="156.0" fill="#d2d9d9" />
+		<!--
 		<Button userData="0,1" id="button-gray" layoutX="49.0" layoutY="157.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="49.0" layoutY="157.0" text="SET&#10;SHOT&#10;TIMER" />
+			layoutX="49.0" layoutY="157.0" text="SET&#10;SC /&#10;DGT" />
+		-->
 		<!-- AUTO HORN -->
 		<Rectangle width="56.0" height="56.0" layoutX="106.0" layoutY="156.0" fill="#d2d9d9" />
 		<Button userData="1,1" id="button-gray" layoutX="107.0" layoutY="157.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
@@ -97,72 +99,59 @@
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
 			layoutX="223.0" layoutY="157.0" text="TIME&#10;OUT&#10;TIMER" />
 		
-		<!-- Left Columngs (0 - 3), Third Row (2) a.k.a. Set Scores + Player Foul -->
+		<!-- Left Columngs (0 - 3), Third Row (2) a.k.a. Set Batter, Runs, Hits, Errors -->
 		<Rectangle width="234.0" height="60.0" layoutX="46.0" layoutY="238.0" fill="#023f88" />
-		<!-- SET GUEST SCORE -->
+		<!-- SET BATTER -->
 		<Rectangle width="56.0" height="56.0" layoutX="48.0" layoutY="240.0" fill="#d2d9d9" />
 		<Button userData="0,2" id="button-gray" layoutX="49.0" layoutY="241.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="49.0" layoutY="241.0" text="SET&#10;GUEST&#10;SCORE" />
-		<!-- SET HOME SCORE -->
+			layoutX="49.0" layoutY="241.0" text="SET&#10;BATTER" />
+		<!-- SET TOTAL RUNS -->
 		<Rectangle width="56.0" height="56.0" layoutX="106.0" layoutY="240.0" fill="#d2d9d9" />
 		<Button userData="1,2" id="button-gray" layoutX="107.0" layoutY="241.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="107.0" layoutY="241.0" text="SET&#10;HOME&#10;SCORE" />
-		<!-- PLAYER MATCH GAME -->
+			layoutX="107.0" layoutY="241.0" text="SET&#10;TOTAL&#10;RUNS" />
+		<!-- SET TOTAL HITS -->
 		<Rectangle width="56.0" height="56.0" layoutX="164.0" layoutY="240.0" fill="#d2d9d9" />
 		<Button userData="2,2" id="button-gray" layoutX="165.0" layoutY="241.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="165.0" layoutY="241.0" text="PLAYER&#10;MATCH&#10;GAME" />
-		<!-- PLAYER FOUL -->
+			layoutX="165.0" layoutY="241.0" text="SET&#10;TOTAL&#10;HITS" />
+		<!-- SET TOTAL ERRORS -->
 		<Rectangle width="56.0" height="56.0" layoutX="222.0" layoutY="240.0" fill="#d2d9d9" />
 		<Button userData="3,2" id="button-gray" layoutX="223.0" layoutY="241.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="223.0" layoutY="241.0" text="PLAYER&#10;FOUL" />
+			layoutX="223.0" layoutY="241.0" text="SET&#10;TOTAL&#10;ERRORS" />
 		
-		<!-- Left Columngs (0 - 3), Fourth Row (3) a.k.a. Team Fouls + Bonus -->
+		<!-- Left Columngs (0 - 3), Fourth Row (3) a.k.a. Increment Inning, Runs, Hits, Errors -->
 		<Rectangle width="234.0" height="60.0" layoutX="46.0" layoutY="322.0" fill="#023f88" />
-		<!-- GUEST FOULS -->
+		<!-- INC. INNING TOP/BOT -->
 		<Rectangle width="56.0" height="56.0" layoutX="48.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="0,3" id="button-gray" layoutX="49.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="46.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: right; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="53.0" layoutY="325.0" text="TEAM&#10;MATCH&#10;GAMES" />
-		<Label prefWidth="9.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: left; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="49.0" layoutY="325.0" text="(&#10;(&#10;(" />
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="51.0" layoutY="382.0" text="GUEST" />
-		<Rectangle width="4.0" height="42.0" layoutX="103.0" layoutY="331.0" fill="#d2d9d9" />
-		<!-- HOME FOULS -->
+			layoutX="49.0" layoutY="325.0" text="INC.&#10;INNING&#10;TOP/BOT" />
+		<!-- RUNS +1 -->
 		<Rectangle width="56.0" height="56.0" layoutX="106.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="1,3" id="button-gray" layoutX="107.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: left; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="110.0" layoutY="325.0" text="FOULS&#10;POINTS&#10;WON" />
-		<Label prefWidth="9.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: right; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="151.0" layoutY="325.0" text=")&#10;)&#10;)" />
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="107.0" layoutY="382.0" text="HOME" />
-		<!-- GUEST BONUS -->
+			layoutX="107.0" layoutY="325.0" text="RUNS&#10;+1" />
+		<!-- HITS +1 -->
 		<Rectangle width="56.0" height="56.0" layoutX="164.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="2,3" id="button-gray" layoutX="165.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="165.0" layoutY="325.0" text="GUEST&#10;BONUS" />
-		<!-- HOME BONUS -->
+			layoutX="165.0" layoutY="325.0" text="HITS&#10;+1" />
+		<!-- ERRORS +1 -->
 		<Rectangle width="56.0" height="56.0" layoutX="222.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="3,3" id="button-gray" layoutX="223.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="223.0" layoutY="325.0" text="HOME&#10;BONUS" />
+			layoutX="223.0" layoutY="325.0" text="ERRORS&#10;+1" />
 				
 		<!-- Middle Columngs (4 - 6) a.k.a. Numeric Keypad -->
 		<Rectangle width="176.0" height="234.0" layoutX="360.0" layoutY="148.0" fill="#023f88" />
@@ -217,9 +206,13 @@
 		<!-- Fourth Row (3) = CLEAR, 0, ENTER -->
 		<Rectangle width="56.0" height="56.0" layoutX="362.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="4,3" id="button-gray" layoutX="363.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+		<Label prefWidth="54.0" prefHeight="24.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
 			layoutX="363.0" layoutY="325.0" text="CLEAR" />
+		<Rectangle width="46" height="1.5" layoutX="367.5" layoutY="346.0" fill="#023f88" mouseTransparent="true" />
+		<Label prefWidth="54.0" prefHeight="40.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
+			layoutX="363.0" layoutY="343.0" text="FLASH&#10;HIT" />
 		<Rectangle width="56.0" height="56.0" layoutX="420.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="5,3" id="button-gray" layoutX="421.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
@@ -227,59 +220,63 @@
 			layoutX="421.0" layoutY="325.0" text="0" />
 		<Rectangle width="56.0" height="56.0" layoutX="478.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="6,3" id="button-gray" layoutX="479.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+		<Label prefWidth="54.0" prefHeight="24.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
 			layoutX="479.0" layoutY="325.0" text="ENTER" />
+		<Rectangle width="46" height="1.5" layoutX="483.0" layoutY="347.5" fill="#023f88" mouseTransparent="true" />
+		<Label prefWidth="54.0" prefHeight="40.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
+			layoutX="479.0" layoutY="343.0" text="FLASH&#10;ERROR" />
 		
 		<!-- Right Columngs (7) a.k.a. Random Things (such as NEW GAME) -->
 		<Rectangle width="60.0" height="234.0" layoutX="592.0" layoutY="148.0" fill="#023f88" />
-		<!-- SET HOME FOULS -->
+		<!-- DIMMER -->
 		<Rectangle width="56.0" height="56.0" layoutX="594.0" layoutY="150.0" fill="#d2d9d9" />
 		<Button userData="7,0" id="button-gray" layoutX="595.0" layoutY="151.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="595.0" layoutY="151.0" text="SET&#10;HOME&#10;FOULS" />
+			layoutX="595.0" layoutY="151.0" text="DIMMER" />
 		<!-- NEW GAME -->
 		<Rectangle width="56.0" height="56.0" layoutX="594.0" layoutY="208.0" fill="#d2d9d9" />
 		<Button userData="7,1" id="button-gray" layoutX="595.0" layoutY="209.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
 			layoutX="595.0" layoutY="209.0" text="NEW&#10;GAME" />
-		<!-- SET GUEST FOULS -->
+		<!-- SET RUNS / INNING -->
 		<Rectangle width="56.0" height="56.0" layoutX="594.0" layoutY="266.0" fill="#d2d9d9" />
 		<Button userData="7,2" id="button-gray" layoutX="595.0" layoutY="267.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="595.0" layoutY="267.0" text="SET&#10;GUEST&#10;FOULS" />
-		<!-- QTR. -->
+			layoutX="595.0" layoutY="267.0" text="SET&#10;RUNS /&#10;INNING" />
+		<!-- SET INNING TOP/BOT -->
 		<Rectangle width="56.0" height="56.0" layoutX="594.0" layoutY="324.0" fill="#d2d9d9" />
 		<Button userData="7,3" id="button-gray" layoutX="595.0" layoutY="325.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="595.0" layoutY="325.0" text="QTR" />
-		
+			layoutX="595.0" layoutY="325.0" text="SET&#10;INNING&#10;TOP/BOT" />
+				
 		<!-- Bottom Row (4) -->
-		<!-- GUEST SCORE +1 -->
+		<!-- BALL +1 -->
 		<Rectangle width="60.0" height="60.0" layoutX="46.0" layoutY="406.0" fill="#023f88" />
 		<Rectangle width="56.0" height="56.0" layoutX="48.0" layoutY="408.0" fill="#d2d9d9" />
 		<Button userData="0,4" id="button-gray" layoutX="49.0" layoutY="409.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="49.0" layoutY="409.0" text="GUEST&#10;SCORE&#10;+1" />
-		<!-- HOME SCORE +1 -->
+			layoutX="49.0" layoutY="409.0" text="BALL&#10;+1" />
+		<!-- STRIKE +1 -->
 		<Rectangle width="60.0" height="60.0" layoutX="162.0" layoutY="406.0" fill="#023f88" />
 		<Rectangle width="56.0" height="56.0" layoutX="164.0" layoutY="408.0" fill="#d2d9d9" />
 		<Button userData="2,4" id="button-gray" layoutX="165.0" layoutY="409.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="165.0" layoutY="409.0" text="HOME&#10;SCORE&#10;+1" />
-		<!-- NEXT POSS -->
+			layoutX="165.0" layoutY="409.0" text="STRIKE&#10;+1" />
+		<!-- OUT +1 -->
 		<Rectangle width="60.0" height="60.0" layoutX="319.0" layoutY="406.0" fill="#023f88" />
 		<Rectangle width="56.0" height="56.0" layoutX="321.0" layoutY="408.0" fill="#d2d9d9" />
 		<Button userData="4,4" id="button-gray" layoutX="322.0" layoutY="409.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			style="-fx-font-family: 'Arial'; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #023f88;"
-			layoutX="322.0" layoutY="409.0" text="NEXT&#10;POSS" />
+			layoutX="322.0" layoutY="409.0" text="OUT&#10;+1" />
 		<!-- HORN ON / OFF -->
 		<Rectangle width="60.0" height="60.0" layoutX="476.0" layoutY="406.0" fill="#023f88" />
 		<Rectangle width="56.0" height="56.0" layoutX="478.0" layoutY="408.0" fill="#d2d9d9" />
@@ -298,13 +295,12 @@
 		<!-- Configuration Drawer Button -->
 		<Rectangle width="160.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="36.0" layoutY="506.0" fill="#023f88" />
 		<Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="156.0" layoutY="513.0" fill="#023f88" />
-		<Rectangle width="290.0" height="24.0" arcHeight="8.0" arcWidth="8.0" layoutX="203.0" layoutY="498.0" fill="#636466" />
 		<Rectangle width="160.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="500.0" layoutY="506.0" fill="#023f88" />
 		<Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="500.0" layoutY="513.0" fill="#023f88" />
-		<Button fx:id="btnConfig" id="button-config" layoutX="205.0" layoutY="500.0" />
-		<Label fx:id="lblConfig" prefWidth="280.0" prefHeight="22.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			style="-fx-font-family: 'Arial'; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-padding: 3; -fx-text-fill: #ffffff;"
-			layoutX="208.0" layoutY="499.0" text="▶   {Name} from the manifest.ini file" />
+		<Button fx:id="btnConfig" id="button-config" layoutX="444.0" layoutY="500.0" text="Config"/>
+		<Label fx:id="lblProfileName" prefWidth="240.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
+			style="-fx-font-family: 'Arial'; -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-alignment: left; -fx-padding: 3; -fx-text-fill: #023f88;"
+			layoutX="200.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
 
 	</children>
 </Pane>
