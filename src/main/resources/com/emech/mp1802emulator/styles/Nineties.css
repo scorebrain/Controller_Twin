@@ -1,59 +1,151 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
-/* 
-    Created on : Nov 12, 2020, 9:04:22 PM
-    Author     : CMcMichael
-*/
+@import "Base.css";
 
-/* No point in setting a color/fill here
-/* You can control most font details and background color at the container level
-/*    but you control font color at the Label/Text level
-*/
-
-#keypad-gray {
-    -fx-background-color: 
-        #d2d9d9;
+.keypad-basic-gray {
+    -fx-background-color: #d2d9d9;
 }
 
-#button-gray {
-	-fx-pref-width: 54;
-	-fx-pref-height: 54;
-	-fx-background-color: #d2d9d9;
+.handheld-basic-gray {
+	-fx-background-color: #dcddde;
 }
 
-#button-gray:hover {
-    -fx-background-color: 
-        #c9ccde;
-}
-
-#button-gray:pressed {
--fx-background-color: 
-        #c0aeca;
-}
-
-#button-config {
-	-fx-pref-width: 48;
-	-fx-pref-height: 22;
-	-fx-background-color: #636466;
+.keypad-text-header {
 	-fx-font-family: 'Arial';
+	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-font-size: 10px;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
+}
+
+.keypad-text-smaller {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 9px;
+	-fx-font-weight: bold;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-text-16i {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 16px;
+	-fx-font-weight: bold;
+	-fx-font-style: italic;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-text-14i {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 14px;
+	-fx-font-weight: bold;
+	-fx-font-style: italic;
+	-fx-text-alignment: center;
+	-fx-padding: 3; 
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-text-12b {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 12px;
+	-fx-font-weight: bold;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-button-text {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 10.5px;
+	-fx-font-weight: bold;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
-	-fx-text-fill: #ffffff;
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-text-10b {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 10px;
+	-fx-font-weight: bold;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-text-9b {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 9px;
+	-fx-font-weight: bold;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
+}
+.keypd-mm-text-sport {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 20px;
+	-fx-font-weight: bold;
+	-fx-font-style: italic;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+	-fx-text-fill: #023f88;
 }
 
-#button-config:hover {
-    -fx-background-color: 
-        #808285;
+/* 60x60 Square Key: 2px #023f88 border + #d2d9d9 cell + 54x54 hover/press inset */
+.key-btn {
+    -fx-pref-width: 60;
+    -fx-pref-height: 60;
+    -fx-background-color: #023f88, #d2d9d9;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 0;
+    -fx-font-family: "Arial"; /* Swap to "Arimo" when bundled */
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #023f88;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-padding: 6;
+}
+.key-btn:hover {
+    -fx-background-color: #023f88, #d2d9d9, #c9ccde;
+    -fx-background-insets: 0, 2, 3;
+}
+.key-btn:pressed {
+    -fx-background-color: #023f88, #d2d9d9, #c0aeca;
+    -fx-background-insets: 0, 2, 3;
 }
 
-#button-config:pressed {
--fx-background-color: 
-        #333333;
+/* Stacked Modifiers */
+.key-btn-red {
+    -fx-background-color: #cc2200, #d2d9d9;
+    -fx-text-fill: #cc2200;
+}
+.key-btn-red:hover   { -fx-background-color: #cc2200, #d2d9d9, #c9ccde; }
+.key-btn-red:pressed { -fx-background-color: #cc2200, #d2d9d9, #c0aeca; }
+
+.key-btn-number {
+    -fx-font-size: 22px;
+    -fx-padding: 3;
+}
+
+/* Overlay Labels (for split keys like GUEST/HOME FOULS) */
+.button-text, .button-text-left, .button-text-right {
+    -fx-font-family: "Arial";
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #023f88;
+    -fx-padding: 3;
+}
+.button-text       { -fx-text-alignment: center; }
+.button-text-left  { -fx-text-alignment: left; }
+.button-text-right { -fx-text-alignment: right; }
+
+.button-config {
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+}
+.keypad-text-description {
+    -fx-font-family: "Arial";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #023f88;
+    -fx-text-alignment: left;
+    -fx-padding: 3;
 }
 
 #button-handheld-round-black {
@@ -67,32 +159,6 @@ and open the template in the editor.
 
 #button-handheld-round-black:hover {
 	-fx-background-color: #005243;
-}
-
-#button-handheld-round-black:pressed {
-	-fx-background-color: #4aa500;
-}
-
-#button-reboot {
-	-fx-pref-width: 90;
-	-fx-pref-height: 24;
-	-fx-background-color: #be1e2d;
-	-fx-font-family: 'Franklin Gothic Demi Cond';
-	-fx-font-size: 12px;
-	-fx-text-alignment: center;
-	-fx-padding: 1;
-	-fx-text-fill: #ffffff;
-}
-
-#button-refresh {
-	-fx-pref-width: 90;
-	-fx-pref-height: 24;
-	-fx-background-color: #009444;
-	-fx-font-family: 'Franklin Gothic Demi Cond';
-	-fx-font-size: 12px;
-	-fx-text-alignment: center;
-	-fx-padding: 1;
-	-fx-text-fill: #ffffff;
 }
 
 #lcd-rectangle {
@@ -138,4 +204,39 @@ and open the template in the editor.
     -fx-stroke-width: 3;
     -fx-stroke-type: centered;
     -fx-stroke: linear-gradient(#999999, #666666);
+}
+.hh-text-red {
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 10px; 
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ed1c24;
+}
+.hh-text-blue {
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 10px; 
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #2e3192;
+}
+.hh-text-blue-smaller {
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 8px; 
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #2e3192;
+}
+
+.button-hh-black { -fx-background-color: #414042; }
+.button-hh-black:hover { -fx-background-color: #005243; }
+.button-hh-black:pressed { -fx-background-color: #4aa500; }
+.button-hh-round {
+    -fx-background-radius: 26px;
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
 }

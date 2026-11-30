@@ -1,0 +1,141 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Nov 12, 2020, 9:04:22 PM
+    Author     : CMcMichael
+*/
+
+/* No point in setting a color/fill here
+/* You can control most font details and background color at the container level
+/*    but you control font color at the Label/Text level
+*/
+
+#keypad-gray {
+    -fx-background-color: 
+        #d2d9d9;
+}
+
+#button-gray {
+	-fx-pref-width: 54;
+	-fx-pref-height: 54;
+	-fx-background-color: #d2d9d9;
+}
+
+#button-gray:hover {
+    -fx-background-color: 
+        #c9ccde;
+}
+
+#button-gray:pressed {
+-fx-background-color: 
+        #c0aeca;
+}
+
+#button-config {
+	-fx-pref-width: 48;
+	-fx-pref-height: 22;
+	-fx-background-color: #636466;
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 10px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+
+#button-config:hover {
+    -fx-background-color: 
+        #808285;
+}
+
+#button-config:pressed {
+-fx-background-color: 
+        #333333;
+}
+
+#button-handheld-round-black {
+	-fx-background-color: #414042;
+	-fx-background-radius: 26px;
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
+}
+
+#button-handheld-round-black:hover {
+	-fx-background-color: #005243;
+}
+
+#button-handheld-round-black:pressed {
+	-fx-background-color: #4aa500;
+}
+
+#button-reboot {
+	-fx-pref-width: 90;
+	-fx-pref-height: 24;
+	-fx-background-color: #be1e2d;
+	-fx-font-family: 'Franklin Gothic Demi Cond';
+	-fx-font-size: 12px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+
+#button-refresh {
+	-fx-pref-width: 90;
+	-fx-pref-height: 24;
+	-fx-background-color: #009444;
+	-fx-font-family: 'Franklin Gothic Demi Cond';
+	-fx-font-size: 12px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+
+#lcd-rectangle {
+
+    -fx-arc-height: 5;
+    -fx-arc-width: 5;
+    -fx-fill: 
+        linear-gradient(#8dc63f, #9de64f);
+    -fx-stroke-width: 3;
+    -fx-stroke-type: centered;
+    -fx-stroke: linear-gradient(#999999, #666666);
+}
+
+#lcd-text {
+    -fx-font-family: "Courier New";
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3d1f4d;
+	-fx-text-alignment: center;
+}
+
+#red-led-off {
+    -fx-fill: 
+        radial-gradient(center 50% 50%, radius 50%, darkred, black);
+}
+
+#red-led-on {
+    -fx-fill: 
+        radial-gradient(center 50% 50%, radius 50%, salmon, firebrick);
+}
+
+#green-power-light-off {
+    -fx-fill: 
+        radial-gradient(center 50% 50%, radius 50%, darkgreen, black);
+    -fx-stroke-width: 3;
+    -fx-stroke-type: centered;
+    -fx-stroke: linear-gradient(#999999, #666666);
+}
+
+#green-power-light-on {
+    -fx-fill: 
+        radial-gradient(center 50% 50%, radius 50%, greenyellow, forestgreen);
+    -fx-stroke-width: 3;
+    -fx-stroke-type: centered;
+    -fx-stroke: linear-gradient(#999999, #666666);
+}

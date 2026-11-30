@@ -1,0 +1,77 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Nov 12, 2020, 9:04:22 PM
+    Author     : CMcMichael
+*/
+
+/* No point in setting a color/fill here
+/* You can control most font details and background color at the container level
+/*    but you control font color at the Label/Text level
+*/
+@import "Base.css";
+
+.keypad-basic-gray {
+    -fx-background-color: #d2d9d9;
+}
+
+.handheld-basic-gray {
+	-fx-background-color: #dcddde;
+}
+
+.hh-text-pause {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 10px;
+	-fx-font-weight: bold;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #2e3192;
+}
+
+.hh-text-id {
+	-fx-font-family: 'Arial';
+	-fx-font-size: 10px; 
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #2e3192;
+}
+.hh-text-id-bold {
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 10px; 
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #2e3192;
+}
+.hh-text-id-smaller {
+	-fx-font-family: 'Arial';
+	-fx-font-weight: bold;
+	-fx-font-size: 8px; 
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #2e3192;
+}
+
+.button-hh-black { -fx-background-color: #414042; }
+.button-hh-black:hover { -fx-background-color: #005243; }
+.button-hh-black:pressed { -fx-background-color: #4aa500; }
+.button-hh-round {
+    -fx-background-radius: 26px;
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
+}
+
+#red-led-off {
+    -fx-fill: 
+        radial-gradient(center 50% 50%, radius 50%, darkred, black);
+}
+
+#red-led-on {
+    -fx-fill: 
+        radial-gradient(center 50% 50%, radius 50%, salmon, firebrick);
+}

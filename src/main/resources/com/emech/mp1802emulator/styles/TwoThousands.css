@@ -1,164 +1,275 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
-/* 
-    Created on : Nov 12, 2020, 9:04:22 PM
-    Author     : CMcMichael
-*/
+@import "Base.css";
 
-/* No point in setting a color/fill here
-/* You can control most font details and background color at the container level
-/*    but you control font color at the Label/Text level
-*/
-
-#keypad-gray {
-    -fx-background-color: 
-        #bbbbbb;
+.keypad-basic-gray {
+    -fx-background-color: #bbbbbb;
 }
 
-#button-white {
-	-fx-pref-width: 54;
-	-fx-pref-height: 54;
-	-fx-background-color: #ffffff;
+.handheld-basic-gray {
+	-fx-background-color: #414042;
 }
 
-#button-white:hover {
-    -fx-background-color: 
-        #c9ccde;
+/* Standard 2000s Key: draws the #011e41 outer border + #ffffff inner key + text all in one node */
+.key-btn {
+    -fx-pref-width: 58.5;
+    -fx-pref-height: 58.5;
+    -fx-background-color: #011e41, #ffffff;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 7.5, 6;
+    -fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 12px;
+    -fx-text-fill: #011e41;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-padding: 1;
+}
+.key-btn:hover   { -fx-background-color: #011e41, #c9ccde; }
+.key-btn:pressed { -fx-background-color: #011e41, #c0aeca; }
+
+/* Modifiers you can stack onto .key-btn */
+.key-btn-red {
+    -fx-background-color: #a32035, #ffffff;
+    -fx-text-fill: #a32035;
+}
+.key-btn-red:hover   { -fx-background-color: #a32035, #c9ccde; }
+.key-btn-red:pressed { -fx-background-color: #a32035, #c0aeca; }
+
+.button-config {
+    -fx-font-family: "Franklin Gothic Demi";
+    -fx-font-size: 12px;
 }
 
-#button-white:pressed {
--fx-background-color: 
-        #c0aeca;
-}
-
-#button-config {
-	-fx-pref-width: 48;
-	-fx-pref-height: 22;
-	-fx-background-color: #636466;
-	-fx-font-family: 'Franklin Gothic Demi';
-	-fx-font-size: 12px;
-	-fx-text-alignment: center;
-	-fx-padding: 1;
-	-fx-text-fill: #ffffff;
-}
-
-#button-config:hover {
-    -fx-background-color: 
-        #808285;
-}
-
-#button-config:pressed {
--fx-background-color: 
-        #333333;
-}
-
-#button-handheld-round-white {
-	-fx-background-color: #ffffff;
+.button-hh-white { -fx-background-color: #ffffff; }
+.button-hh-white:hover { -fx-background-color: #c9ccde; }
+.button-hh-white:pressed { -fx-background-color: #c0aeca; }
+.button-hh-square {
+	-fx-pref-width: 26; 
+	-fx-pref-height: 26; }
+.button-hh-round {
 	-fx-background-radius: 26px;
     -fx-min-width: 26px;
     -fx-min-height: 26px;
     -fx-max-width: 26px;
     -fx-max-height: 26px;
 }
-
-#button-handheld-round-white:hover {
-	-fx-background-color: #c9ccde;
+.button-text {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 12px;
+    -fx-text-fill: #011e41;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
 }
-
-#button-handheld-round-white:pressed {
-	-fx-background-color: #c0aeca;
+.button-text-red {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 12px;
+    -fx-text-fill: #a32035;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
 }
-
-#button-handheld-square-white {
-	-fx-background-color: #ffffff;
-	-fx-pref-width: 26;
-	-fx-pref-height: 26;
+.button-text-smaller {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 11px;
+    -fx-line-spacing: -2;
+    -fx-text-fill: #011e41;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
 }
-
-#button-handheld-square-white:hover {
-	-fx-background-color: #c9ccde;
+.button-text-even-smaller {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #011e41;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
 }
-
-#button-handheld-square-white:pressed {
-	-fx-background-color: #c0aeca;
+.button-text-green {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 12px;
+    -fx-text-fill: #4a8b2c;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
 }
-
-#button-reboot {
-	-fx-pref-width: 90;
-	-fx-pref-height: 24;
-	-fx-background-color: #be1e2d;
-	-fx-font-family: 'Franklin Gothic Demi Cond';
+.button-text-green-eleven {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 11px;
+    -fx-text-fill: #4a8b2c;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.button-text-green-half {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 10px;
+    -fx-text-fill: #4a8b2c;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
+}
+.button-text-green-smaller {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 9px;
+    -fx-line-spacing: -2;
+    -fx-text-fill: #4a8b2c;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.button-text-red {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 12px;
+    -fx-text-fill: #a32035;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
+}
+.button-text-red-half {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 10px;
+    -fx-text-fill: #a32035;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
+}
+.button-text-number {
+    -fx-font-family: "Franklin Gothic Demi Cond";
+    -fx-font-size: 24px;
+    -fx-text-fill: #011e41;
+	-fx-alignment: center;
+	-fx-padding: 1;
+}
+.button-text-ETN-character {
+    -fx-font-family: "Franklin Gothic Demi Cond";
+    -fx-font-size: 13px;
+    -fx-text-fill: #011e41;
+    -fx-alignment: center;
+	-fx-padding: 1;
+}
+.button-text-gray-smaller {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 10px;
+    -fx-text-fill: #54565a;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.button-text-gray-even-smaller {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 9px;
+    -fx-text-fill: #54565a;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.button-text-white {
+	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+    -fx-font-size: 10px;
+    -fx-text-fill: #ffffff;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.keypad-text-id {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 14px;
+	-fx-text-fill: #222222;
+	-fx-text-alignment: right;
+	-fx-padding: 3;
+}
+.keypad-text-id-mm {
+	-fx-font-family: "Franklin Gothic Book";
+	-fx-font-size: 10px;
+	-fx-text-fill: #011e41;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+}
+.keypad-text-sport {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 14px;
+	-fx-text-fill: #011e41;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-sport-green {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 14px;
+	-fx-text-fill: #4a8b2c;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-sport-red {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 14px;
+	-fx-text-fill: #a32035;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-sport-mm {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 16px;
+	-fx-text-fill: #011e41;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+}
+.keypad-text-sport-smaller {
+	-fx-font-family: "Franklin Gothic Medium";
+	-fx-font-size: 10px;
+	-fx-text-fill: #222222;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-contact {
+	-fx-font-family: "Franklin Gothic Book";
+	-fx-font-size: 11px;
+	-fx-text-fill: #222222;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-contact-mm10 {
+	-fx-font-family: "Franklin Gothic Book";
+	-fx-font-size: 10px;
+	-fx-text-fill: #222222;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-contact-mm9 {
+	-fx-font-family: "Franklin Gothic Book";
+	-fx-font-size: 9px;
+	-fx-text-fill: #222222;
+	-fx-text-alignment: center;
+	-fx-padding: 3;
+}
+.keypad-text-description {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 12px;
+	-fx-text-fill: #222222;
+	-fx-text-alignment: left;
+	-fx-padding: 3;
+}
+.hh-text-id {
+	-fx-font-family: "Franklin Gothic Demi";
 	-fx-font-size: 12px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #ffffff;
 }
-
-#button-refresh {
-	-fx-pref-width: 90;
-	-fx-pref-height: 24;
-	-fx-background-color: #009444;
-	-fx-font-family: 'Franklin Gothic Demi Cond';
-	-fx-font-size: 12px;
+.hh-text-id-smaller {
+	-fx-font-family: "Franklin Gothic Demi Cond";
+	-fx-font-size: 10px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #ffffff;
 }
-
-#lcd-rectangle {
-
-    -fx-arc-height: 5;
-    -fx-arc-width: 5;
-    -fx-fill: 
-        linear-gradient(#8dc63f, #9de64f);
-    -fx-stroke-width: 3;
-    -fx-stroke-type: centered;
-    -fx-stroke: linear-gradient(#999999, #666666);
-}
-
-#lcd-text {
-    -fx-font-family: "Courier New";
-    -fx-font-size: 17px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #3d1f4d;
+.hh-text-LED-label {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 8.5px;
 	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.hh-button-text {
+	-fx-font-family: "Franklin Gothic Demi";
+	-fx-font-size: 12px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #222222;
 }
 
-#red-led-off {
-    -fx-fill: 
-        radial-gradient(center 50% 50%, radius 50%, darkred, black);
+.hh-button-text-smaller {
+	-fx-font-family: 'Franklin Gothic Demi';
+	-fx-font-size: 10px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #222222;
 }
 
-#red-led-on {
-    -fx-fill: 
-        radial-gradient(center 50% 50%, radius 50%, salmon, firebrick);
-}
 
-#green-led-off {
-    -fx-fill: 
-        radial-gradient(center 50% 50%, radius 50%, darkgreen, black);
-}
-
-#green-led-on {
-    -fx-fill: 
-        radial-gradient(center 50% 50%, radius 50%, greenyellow, forestgreen);
-}
-
-#green-power-light-off {
-    -fx-fill: 
-        radial-gradient(center 50% 50%, radius 50%, darkgreen, black);
-    -fx-stroke-width: 3;
-    -fx-stroke-type: centered;
-    -fx-stroke: linear-gradient(#999999, #666666);
-}
-
-#green-power-light-on {
-    -fx-fill: 
-        radial-gradient(center 50% 50%, radius 50%, greenyellow, forestgreen);
-    -fx-stroke-width: 3;
-    -fx-stroke-type: centered;
-    -fx-stroke: linear-gradient(#999999, #666666);
-}

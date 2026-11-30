@@ -1109,7 +1109,7 @@ public class ConsoleController {
                     }
 
                     gcStage = new Stage();
-                    gcStage.setTitle("Game Clock");
+                    gcStage.setTitle("Main Timer Handheld");
                     gcStage.setScene(new Scene(gcRoot));
                     gcStage.setX(100); gcStage.setY(450);
                     gcStage.show();
@@ -1139,7 +1139,7 @@ public class ConsoleController {
                     }
 
                     pcStage = new Stage();
-                    pcStage.setTitle("Aux Clock");
+                    pcStage.setTitle("Aux Handheld");
                     pcStage.setScene(new Scene(pcRoot));
                     pcStage.setX(320); pcStage.setY(450);
                     pcStage.show();

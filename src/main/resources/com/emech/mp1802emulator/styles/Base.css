@@ -1,0 +1,59 @@
+/* Base.css */
+#lcd-rectangle {
+    -fx-arc-height: 5;
+    -fx-arc-width: 5;
+    -fx-fill: linear-gradient(#8dc63f, #9de64f);
+    -fx-stroke-width: 3;
+    -fx-stroke-type: centered;
+    -fx-stroke: linear-gradient(#999999, #666666);
+}
+
+.lcd-text {
+    -fx-font-family: "Courier New";
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3d1f4d;
+    -fx-text-alignment: center;
+}
+
+#red-led-off   { -fx-fill: radial-gradient(center 50% 50%, radius 50%, darkred, black); }
+#red-led-on    { -fx-fill: radial-gradient(center 50% 50%, radius 50%, salmon, firebrick); }
+#green-led-off { -fx-fill: radial-gradient(center 50% 50%, radius 50%, darkgreen, black); }
+#green-led-on  { -fx-fill: radial-gradient(center 50% 50%, radius 50%, greenyellow, forestgreen); }
+
+#green-power-light-off {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, darkgreen, black);
+    -fx-stroke-width: 3;
+    -fx-stroke-type: centered;
+    -fx-stroke: linear-gradient(#999999, #666666);
+}
+#green-power-light-on {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%, greenyellow, forestgreen);
+    -fx-stroke-width: 3;
+    -fx-stroke-type: centered;
+    -fx-stroke: linear-gradient(#999999, #666666);
+}
+
+/* Config Drawer Buttons */
+.button-config {
+    -fx-pref-width: 48;
+    -fx-pref-height: 22;
+    -fx-background-color: #636466;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
+    -fx-text-fill: #ffffff;
+}
+.button-config:hover   { -fx-background-color: #808285; }
+.button-config:pressed { -fx-background-color: #333333; }
+
+#button-reboot, #button-refresh {
+    -fx-pref-width: 90;
+    -fx-pref-height: 24;
+    -fx-font-family: "Franklin Gothic Demi Cond";
+    -fx-font-size: 12px;
+    -fx-text-alignment: center;
+    -fx-padding: 1;
+    -fx-text-fill: #ffffff;
+}
+#button-reboot  { -fx-background-color: #be1e2d; }
+#button-refresh { -fx-background-color: #009444; }
