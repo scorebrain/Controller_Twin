@@ -15,8 +15,9 @@
     -fx-background-color: #011e41, #ffffff;
     -fx-background-insets: 0, 1.5;
     -fx-background-radius: 7.5, 6;
-    -fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
-    -fx-font-size: 12px;
+    -fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+    -fx-font-weight: bold;
+	-fx-font-size: 12px;
     -fx-text-fill: #011e41;
     -fx-text-alignment: center;
     -fx-alignment: center;
@@ -34,7 +35,8 @@
 .key-btn-red:pressed { -fx-background-color: #a32035, #c0aeca; }
 
 .button-config {
-    -fx-font-family: "Franklin Gothic Demi";
+    -fx-font-family: "Barlow";  /* Originally Franklin Gothic Demi */
+    -fx-font-weight: bold;
     -fx-font-size: 12px;
 }
 
@@ -52,21 +54,24 @@
     -fx-max-height: 26px;
 }
 .button-text {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 12px;
     -fx-text-fill: #011e41;
     -fx-text-alignment: center;
     -fx-padding: 1;
 }
 .button-text-red {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 12px;
     -fx-text-fill: #a32035;
     -fx-text-alignment: center;
     -fx-padding: 1;
 }
 .button-text-smaller {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 11px;
     -fx-line-spacing: -2;
     -fx-text-fill: #011e41;
@@ -74,35 +79,41 @@
     -fx-padding: 0;
 }
 .button-text-even-smaller {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 10.5px;
     -fx-text-fill: #011e41;
     -fx-text-alignment: center;
     -fx-padding: 0;
 }
 .button-text-green {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 12px;
     -fx-text-fill: #4a8b2c;
     -fx-text-alignment: center;
     -fx-padding: 0;
 }
 .button-text-green-eleven {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 11px;
     -fx-text-fill: #4a8b2c;
     -fx-text-alignment: center;
     -fx-padding: 0;
 }
 .button-text-green-half {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 10px;
+	-fx-line-spacing: -2;
     -fx-text-fill: #4a8b2c;
     -fx-text-alignment: center;
-    -fx-padding: 1;
+    -fx-padding: 0;
 }
 .button-text-green-smaller {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 9px;
     -fx-line-spacing: -2;
     -fx-text-fill: #4a8b2c;
@@ -110,166 +121,256 @@
     -fx-padding: 0;
 }
 .button-text-red {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 12px;
     -fx-text-fill: #a32035;
     -fx-text-alignment: center;
     -fx-padding: 1;
 }
 .button-text-red-half {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 10px;
+	-fx-line-spacing: -2;
     -fx-text-fill: #a32035;
     -fx-text-alignment: center;
-    -fx-padding: 1;
+    -fx-padding: 0;
 }
 .button-text-number {
-    -fx-font-family: "Franklin Gothic Demi Cond";
-    -fx-font-size: 24px;
+    -fx-font-family: "Libre Franklin";
+    -fx-font-weight: bold;
+	-fx-font-size: 21px;
     -fx-text-fill: #011e41;
 	-fx-alignment: center;
 	-fx-padding: 1;
 }
 .button-text-ETN-character {
-    -fx-font-family: "Franklin Gothic Demi Cond";
-    -fx-font-size: 13px;
+    -fx-font-family: "Libre Franklin";
+    -fx-font-weight: bold;
+	-fx-font-size: 11px;
     -fx-text-fill: #011e41;
     -fx-alignment: center;
 	-fx-padding: 1;
 }
 .button-text-gray-smaller {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 10px;
     -fx-text-fill: #54565a;
     -fx-text-alignment: center;
     -fx-padding: 0;
 }
 .button-text-gray-even-smaller {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 9px;
     -fx-text-fill: #54565a;
     -fx-text-alignment: center;
     -fx-padding: 0;
 }
 .button-text-white {
-	-fx-font-family: "Franklin Gothic Demi"; /* Swap to "Libre Franklin" when bundled */
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
     -fx-font-size: 10px;
     -fx-text-fill: #ffffff;
     -fx-text-alignment: center;
     -fx-padding: 0;
 }
 .keypad-text-id {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 14px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 13px;
+	-fx-line-spacing: -1;
 	-fx-text-fill: #222222;
 	-fx-text-alignment: right;
 	-fx-padding: 3;
 }
 .keypad-text-id-mm {
-	-fx-font-family: "Franklin Gothic Book";
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Book */
+	-fx-font-weight: normal;
 	-fx-font-size: 10px;
 	-fx-text-fill: #011e41;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 }
 .keypad-text-sport {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 14px;
-	-fx-text-fill: #011e41;
-	-fx-text-alignment: center;
-	-fx-padding: 3;
-}
-.keypad-text-sport-green {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 14px;
-	-fx-text-fill: #4a8b2c;
-	-fx-text-alignment: center;
-	-fx-padding: 3;
-}
-.keypad-text-sport-red {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 14px;
-	-fx-text-fill: #a32035;
-	-fx-text-alignment: center;
-	-fx-padding: 3;
-}
-.keypad-text-sport-mm {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 16px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 14px;
 	-fx-text-fill: #011e41;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 }
+.keypad-text-sport-green {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 14px;
+	-fx-text-fill: #4a8b2c;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+}
+.keypad-text-sport-red {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 14px;
+	-fx-text-fill: #a32035;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+}
+.keypad-text-sport-mm {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 15px;
+	-fx-line-spacing: -1;
+	-fx-text-fill: #011e41;
+	-fx-text-alignment: center;
+	-fx-padding: 0;
+}
 .keypad-text-sport-smaller {
-	-fx-font-family: "Franklin Gothic Medium";
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Medium */
+	-fx-font-weight: normal;
 	-fx-font-size: 10px;
 	-fx-text-fill: #222222;
 	-fx-text-alignment: center;
 	-fx-padding: 3;
 }
 .keypad-text-contact {
-	-fx-font-family: "Franklin Gothic Book";
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Book */
+	-fx-font-weight: normal;
 	-fx-font-size: 11px;
 	-fx-text-fill: #222222;
 	-fx-text-alignment: center;
 	-fx-padding: 3;
 }
-.keypad-text-contact-mm10 {
-	-fx-font-family: "Franklin Gothic Book";
+.keypad-text-contact-mm {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Book */
+	-fx-font-weight: bold;
 	-fx-font-size: 10px;
-	-fx-text-fill: #222222;
-	-fx-text-alignment: center;
-	-fx-padding: 3;
-}
-.keypad-text-contact-mm9 {
-	-fx-font-family: "Franklin Gothic Book";
-	-fx-font-size: 9px;
 	-fx-text-fill: #222222;
 	-fx-text-alignment: center;
 	-fx-padding: 3;
 }
 .keypad-text-description {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 12px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 12px;
 	-fx-text-fill: #222222;
 	-fx-text-alignment: left;
 	-fx-padding: 3;
 }
 .hh-text-id {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 12px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 11px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #ffffff;
 }
 .hh-text-id-smaller {
-	-fx-font-family: "Franklin Gothic Demi Cond";
-	-fx-font-size: 10px;
+	-fx-font-family: "Barlow";
+    -fx-font-weight: bold;
+	-fx-font-size: 9px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #ffffff;
 }
 .hh-text-LED-label {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 8.5px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 8px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #ffffff;
 }
 .hh-button-text {
-	-fx-font-family: "Franklin Gothic Demi";
-	-fx-font-size: 12px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 11px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #222222;
 }
 
 .hh-button-text-smaller {
-	-fx-font-family: 'Franklin Gothic Demi';
-	-fx-font-size: 10px;
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 9px;
 	-fx-text-alignment: center;
 	-fx-padding: 1;
 	-fx-text-fill: #222222;
 }
 
-
+.config-basic-black {
+	-fx-background-color: #414042;
+}
+.config-title {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 14px;
+	-fx-text-alignment: center;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.config-header {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 13px;
+	-fx-text-alignment: left;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.config-jumper-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 13px;
+	-fx-text-alignment: right;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.config-choose-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 12px;
+	-fx-text-alignment: right;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.config-checkbox-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 10.5px;
+	-fx-text-alignment: right;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.config-combo-box-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+    -fx-font-size: 11px;
+	-fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+.config-switch-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 9px;
+	-fx-text-alignment: center;
+	-fx-padding: 0;
+	-fx-text-fill: #ffffff;
+}
+.config-pin-number-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 10px;
+	-fx-text-alignment: right;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}
+.config-pin-description-text {
+	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+	-fx-font-weight: bold;
+    -fx-font-size: 10px;
+	-fx-text-alignment: left;
+	-fx-padding: 1;
+	-fx-text-fill: #ffffff;
+}

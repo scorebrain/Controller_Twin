@@ -154,10 +154,38 @@ public class ConsoleController {
     private javafx.scene.Group[] jumperCovers;
     private Label[] jumperLabels;
     
-    //private javafx.scene.Group[] jumperGroups;
-    //private Label[] jumperLabels;
+    private void loadBundledFonts() {
+        String[] fontFiles = {
+            "Barlow-Regular.ttf",
+            "Barlow-Bold.ttf",
+            "BarlowCondensed-Bold.ttf",
+            "LibreFranklin-Regular.ttf",
+            "LibreFranklin-Bold.ttf",
+            "LibreFranklin-Black.ttf",
+            "LibreFranklin-BlackItalic.ttf",
+            "BitcountSingle-Medium.ttf",
+            "ShareTechMono-Regular.ttf"
+        };
+
+        for (String file : fontFiles) {
+            try (java.io.InputStream is = getClass().getResourceAsStream("fonts/" + file)) {
+                if (is == null) {
+                    System.err.println("FONT WARNING: Missing bundled font resource: fonts/" + file);
+                    continue;
+                }
+                javafx.scene.text.Font loaded = javafx.scene.text.Font.loadFont(is, 12);
+                if (loaded != null) {
+                    System.out.println("Loaded font: " + loaded.getName() + " (Family: '" + loaded.getFamily() + "')");
+                }
+            } catch (Exception e) {
+                System.err.println("FONT ERROR: Failed to load fonts/" + file + " -> " + e.getMessage());
+            }
+        }
+    }
     
     public javafx.scene.layout.Pane buildMasterShell() {
+        loadBundledFonts(); // Register custom fonts before any FXML/CSS loads
+        
         cpu = new Cosmac1802();
         cpu.controller = this;
         cpu.reset();
@@ -194,25 +222,21 @@ public class ConsoleController {
         Arrays.fill(addressState, -1);
         
         // --- SPAWN INDEPENDENT SERIAL LOGGER WINDOW ---
-        Label logHeader = new Label(" Time        | Raw   | Adr |   Payload    | Context\n Stamp       | Bytes | GBW | i | h ... a  | Description");
-        logHeader.setStyle("-fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-background-color: #333333; -fx-padding: 5 5 5 8;");
-        logHeader.setMaxWidth(Double.MAX_VALUE); 
-        
+        Label logHeader = new Label(" Time        | Raw   | Adr | Payload    | Context\n Stamp       | Bytes | GBW | i | h ... a  | Description");
+        logHeader.getStyleClass().add("serial-log-header");
+        logHeader.setMaxWidth(Double.MAX_VALUE);
+
         serialLog = new ListView<>(logLinesList);
-        serialLog.setStyle("-fx-control-inner-background: #000000; -fx-background-color: #000000;");
-        // Custom Cell Factory to colorize lines based on the Bank's Active state
+        serialLog.getStyleClass().add("serial-log-view");
         serialLog.setCellFactory(lv -> new ListCell<LogEntry>() {
             @Override
             protected void updateItem(LogEntry item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setText(null);
-                    setStyle("-fx-background-color: #000000;");
                 } else {
                     setText(item.text);
-                    setFont(javafx.scene.text.Font.font("Consolas", javafx.scene.text.FontWeight.BOLD, 12));
                     setTextFill(item.isBankActive ? Color.LIMEGREEN : Color.GRAY);
-                    setStyle("-fx-background-color: #000000;"); // Hides the blue selection highlight
                 }
             }
         });
@@ -247,9 +271,11 @@ public class ConsoleController {
         VBox logRoot = new VBox(logHeader, serialLog, buttonBar);
         VBox.setVgrow(serialLog, Priority.ALWAYS);
 
+        Scene logScene = new Scene(logRoot, 650, 300);
+        logScene.getStylesheets().add(getClass().getResource("styles/Base.css").toExternalForm());
         logStage = new Stage();
         logStage.setTitle("Controller Output Serial Data Trace");
-        logStage.setScene(new Scene(logRoot, 650, 300));
+        logStage.setScene(logScene);
         logStage.setX(100); 
         logStage.setY(100);
         // DO NOT call logStage.show() here anymore.

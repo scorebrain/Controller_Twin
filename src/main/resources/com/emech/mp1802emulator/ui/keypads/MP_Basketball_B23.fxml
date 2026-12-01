@@ -23,14 +23,14 @@
 		<Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypad-text-smaller" layoutX="44.0" layoutY="66.0" text="(912) 864-3366" />
 		<Label prefWidth="316.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-header" layoutX="290.0" layoutY="118.0" text="BASKETBALL/WRESTLING/VOLLEYBALL" />
+			styleClass="keypad-text-header-cheat" layoutX="290.0" layoutY="118.0" text="BASKETBALL/WRESTLING/VOLLEYBALL" />
 			
 		<!--  LCD Area  -->
 		<Rectangle width="212.0" height="66.0" layoutX="342.0" layoutY="43.0" fill="#023f88" />
         <Rectangle width="208.0" height="62.0" layoutX="344.0" layoutY="45.0" fill="#d2d9d9" />
         <Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.0" layoutY="49.0" />
-        <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="56.0" text="LINE 1 123456789" />
-        <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="76.0" text="LINE 2 987654321" />
+        <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="52.5" text="LINE 1 123456789" />
+        <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="72.0" text="LINE 2 987654321" />
 		
 		<!-- Left Columngs (0 - 3), First Row (0) a.k.a. Main Timer Buttons -->
 		<Button userData="0,0" styleClass="key-btn" layoutX="46.0"  layoutY="96.0" wrapText="true" text="SET&#10;CLOCK" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
@@ -55,8 +55,8 @@
         <Button userData="1,3" styleClass="key-btn" layoutX="104.0" layoutY="322.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
         <!-- Shared border cutout between 0,3 and 1,3 -->
         <Rectangle width="4.0" height="42.0" layoutX="103.0" layoutY="331.0" fill="#d2d9d9" mouseTransparent="true" />
-        <Label prefWidth="46.0" prefHeight="54.0" alignment="CENTER_RIGHT" wrapText="true" mouseTransparent="true"
-               styleClass="button-text-right" layoutX="54.0" layoutY="325.0" text="TEAM&#10;MATCH&#10;GAMES" />
+        <Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER_RIGHT" wrapText="true" mouseTransparent="true"
+               styleClass="button-text-right" layoutX="47.0" layoutY="325.0" text="TEAM&#10;MATCH&#10;GAMES" />
         <Label prefWidth="9.0" prefHeight="54.0" alignment="CENTER_LEFT" wrapText="true" mouseTransparent="true"
                styleClass="button-text-left" layoutX="49.0" layoutY="325.0" text="(&#10;(&#10;(" />
         <Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"

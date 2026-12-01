@@ -30,8 +30,8 @@
 		
 		<!-- LCD Area -->
 		<Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.5" layoutY="48.0"  />
-		<Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="56.0" text="LINE 1 123456789" />
-		<Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="76.0" text="LINE 2 987654321" />
+		<Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="52.0" text="LINE 1 123456789" />
+		<Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="71.0" text="LINE 2 987654321" />
 		
 		<!-- 0,0 through 3,0 [SET CLOCK], etc. -->
 		<Button userData="0,0" styleClass="key-btn" layoutX="45.75" layoutY="120.75" wrapText="true" text="SET&#10;CLOCK" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
@@ -130,9 +130,9 @@
 		<Button userData="7,1" styleClass="key-btn" layoutX="591.75" layoutY="206.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="button-text" layoutX="594.0" layoutY="208.5" text="NEW&#10;GAME" />
-		<Rectangle width="46.1" height="15.24" arcHeight="6.0" arcWidth="6.0" layoutX="597.95" layoutY="242.38" fill="#011e41" mouseTransparent="true" />
+		<Rectangle width="46.0" height="15.25" arcHeight="6.0" arcWidth="6.0" layoutX="598.0" layoutY="243.0" fill="#011e41" mouseTransparent="true" />
 		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-white" layoutX="594.0" layoutY="231.5" text="OPTIONS" />
+			styleClass="button-text-white" layoutX="594.0" layoutY="232.5" text="OPTIONS" />
 		<Button userData="7,2" styleClass="key-btn" layoutX="591.75" layoutY="267.75" />
 		<Button userData="7,3" styleClass="key-btn" layoutX="591.75" layoutY="329.25" wrapText="true" text="QTR /&#10;PERIOD&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		

@@ -19,7 +19,7 @@
 <?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.SVGPath?>
 
-<Pane style="-fx-background-color: #414042;" 
+<Pane styleClass="config-basic-black" 
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
       stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
       prefWidth="408"
@@ -29,41 +29,34 @@
 		<!-- Drawer Title -->
 		<Rectangle width="70.0" height="1.5" layoutX="38.0" layoutY="14.0" fill="#ffffff" />
 		<Label prefWidth="180.0" prefHeight="14.0" alignment="CENTER" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 16px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="114.0" layoutY="3.0" text="EMULATOR CONFIGURATION" />
+			styleClass="config-title" layoutX="114.0" layoutY="3.0" text="EMULATOR CONFIGURATION" />
 		<Rectangle width="70.0" height="1.5" layoutX="300.0" layoutY="14.0" fill="#ffffff" />
 		
 		<!-- Software Profice Section -->
 		<Rectangle width="396.0" height="210.0" layoutX="6.0" layoutY="28.0" fill="#ffffff" />
 		<Rectangle width="393.0" height="207.0" layoutX="7.5" layoutY="29.5" fill="#414042" />
 		<Label prefWidth="150.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 15px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="22.0" layoutY="32.5" text="Select Software Profile:" />
+			styleClass="config-header" layoutX="22.0" layoutY="32.5" text="Select Software Profile:" />
 		<Label prefWidth="160.0" prefHeight="10.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="212.0" layoutY="34.5" text="Force cold reboot (wipe RAM)" />
+			styleClass="config-checkbox-text" layoutX="212.0" layoutY="34.5" text="Force cold reboot (wipe RAM)" />
 		<CheckBox fx:id="cbxColdReboot" prefWidth="10.0" prefHeight="10.0" layoutX="376.0" layoutY="37.0" style="-fx-font-size: 7.5px; -fx-padding: 0;" />
 		<ComboBox fx:id="cboSoftwareProfile" prefWidth="280.0" prefHeight="24.0" layoutX="15.0" layoutY="53.0"
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-fill: #000000;"
-			promptText="Timemark MM Combo MM-136 in Football Mode" />
+			styleClass="config-combo-box-text" promptText="Timemark MM Combo MM-136 in Football Mode" />
 		<Button fx:id="btnConfirmReboot" id="button-reboot" layoutX="303.0" layoutY="53.0" text="Confirm / Reboot" />
 			
 		<!-- Option Jumpers Section -->
 		<Rectangle width="348.0" height="143.0" layoutX="30.0" layoutY="86.0" fill="#015c2d" />
 		<Label prefWidth="120.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 15px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="46.0" layoutY="88.0" text="J6 Option Jumpers:" />
+			styleClass="config-jumper-text" layoutX="46.0" layoutY="88.0" text="J6 Option Jumpers:" />
 			
 		<Group fx:id="grpSwitchContainer" layoutX="41.0" layoutY="116.0">
 			<children>
       			
 				<!-- These next two labels, the three Rectangles following them, and the "Switch" graphics below are only used for the MC4_136_B and MC4_136_F Software Profiles -->
 				<Label prefWidth="30.0" prefHeight="24.0" alignment="CENTER" wrapText="true" 
-					style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ffffff;"
-					layoutX="2.0" layoutY="2.0" text="BASE&#10;BALL" />
+					styleClass="config-switch-text" layoutX="2.0" layoutY="2.0" text="BASE&#10;BALL" />
 				<Label prefWidth="30.0" prefHeight="24.0" alignment="CENTER" wrapText="true" 
-					style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: center; -fx-padding: 1; -fx-text-fill: #ffffff;"
-					layoutX="2.0" layoutY="73.0" text="FOOT&#10;BALL" />
+					styleClass="config-switch-text" layoutX="2.0" layoutY="73.0" text="FOOT&#10;BALL" />
 				<Rectangle width="9.0" height="2.0" layoutX="36.5" layoutY="0.0" fill="#ae5a26" />
 				<Rectangle width="2.0" height="42.0" layoutX="36.5" layoutY="0.0" fill="#ae5a26" />
 				<Rectangle width="9.0" height="2.0" layoutX="29.5" layoutY="40.0" fill="#ae5a26" />
@@ -120,11 +113,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="110.0" text="1" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="110.0" text="1" />
 		<Label fx:id="lblDescriptionJ6_1" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="110.0" text="ON = Baseball Mode (OFF = Football Mode)" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="110.0" text="ON = Baseball Mode (OFF = Football Mode)" />
 		
 		<!-- J6-2 -->
 		<Group fx:id="jmpHitbox2" layoutX="101.0" layoutY="125.0">
@@ -145,11 +136,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="124.0" text="2" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="124.0" text="2" />
 		<Label fx:id="lblDescriptionJ6_2" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="124.0" text="Unsued" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="124.0" text="Unsued" />
 		
 		<!-- J6-3 -->
 		<Group fx:id="jmpHitbox3" layoutX="101.0" layoutY="139.0">
@@ -170,11 +159,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="138.0" text="3" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="138.0" text="3" />
 		<Label fx:id="lblDescriptionJ6_3" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="138.0" text="Unused" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="138.0" text="Unused" />
 		
 		<!-- J6-4 -->
 		<Group fx:id="jmpHitbox4" layoutX="101.0" layoutY="153.0">
@@ -195,11 +182,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="152.0" text="4" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="152.0" text="4" />
 		<Label fx:id="lblDescriptionJ6_4" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="152.0" text="Unused" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="152.0" text="Unused" />
 		
 		<!-- J6-5 -->
 		<Group fx:id="jmpHitbox5" layoutX="101.0" layoutY="167.0">
@@ -220,11 +205,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="166.0" text="5" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="166.0" text="5" />
 		<Label fx:id="lblDescriptionJ6_5" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="166.0" text="Unused" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="166.0" text="Unused" />
 		
 		<!-- J6-6 -->
 		<Group fx:id="jmpHitbox6" layoutX="101.0" layoutY="181.0">
@@ -245,11 +228,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="180.0" text="6" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="180.0" text="6" />
 		<Label fx:id="lblDescriptionJ6_6" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="180.0" text="Unused" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="180.0" text="Unused" />
 		
 		<!-- J6-7 -->
 		<Group fx:id="jmpHitbox7" layoutX="101.0" layoutY="195.0">
@@ -270,11 +251,9 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="194.0" text="7" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="194.0" text="7" />
 		<Label fx:id="lblDescriptionJ6_7" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="194.0" text="Unused" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="194.0" text="Unused" />
 		
 		<!-- J6-8 -->
 		<Group fx:id="jmpHitbox8" layoutX="101.0" layoutY="209.0">
@@ -295,51 +274,39 @@
 			</children>
 		</Group>
 		<Label prefWidth="12.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="83.0" layoutY="208.0" text="8" />
+			styleClass="config-pin-number-text" layoutX="83.0" layoutY="208.0" text="8" />
 		<Label fx:id="lblDescriptionJ6_8" prefWidth="240.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 10px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="134.0" layoutY="208.0" text="Unused" />
+			styleClass="config-pin-description-text" layoutX="134.0" layoutY="208.0" text="Unused" />
 		
 		<!-- Keypad & Handheld Selection Section -->
 		<Rectangle width="396.0" height="116.0" layoutX="6.0" layoutY="246.0" fill="#ffffff" />
 		<Rectangle width="393.0" height="113.0" layoutX="7.5" layoutY="247.5" fill="#414042" />
 		<Label prefWidth="220.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 15px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="22.0" layoutY="250.5" text="Keypad / Handheld Options:" />
+			styleClass="config-header" layoutX="22.0" layoutY="250.5" text="Keypad / Handheld Options:" />
 		<Label prefWidth="160.0" prefHeight="10.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="212.0" layoutY="252.5" text="Show Serial Data Trace Window" />
+			styleClass="config-checkbox-text" layoutX="212.0" layoutY="252.5" text="Show Serial Data Trace Window" />
 		<CheckBox fx:id="cbxShowSerialData" prefWidth="10.0" prefHeight="10.0" layoutX="376.0" layoutY="254.0" style="-fx-font-size: 7.5px; -fx-padding: 0;" />
 		<Label prefWidth="85.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 14px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="16.0" layoutY="274.0" text="Keypad:" />
+			styleClass="config-choose-text" layoutX="16.0" layoutY="274.0" text="Keypad:" />
 		<ComboBox fx:id="cbxKeypad" prefWidth="180.0" prefHeight="24.0" layoutX="106.0" layoutY="271.0"
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-fill: #000000;"
-			promptText="MM_Combo_MC4" />
+			styleClass="config-combo-box-text" promptText="MM_Combo_MC4" />
 		<Button fx:id="btnUpdateUI" id="button-refresh" layoutX="303.0" layoutY="286.0" text="Update UI" />
 		<Label prefWidth="85.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 14px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="16.0" layoutY="304.0" text="Main Timer:" />
+			styleClass="config-choose-text" layoutX="16.0" layoutY="304.0" text="Main Timer:" />
 		<ComboBox fx:id="cbxMainTimerHandheld" prefWidth="180.0" prefHeight="24.0" layoutX="106.0" layoutY="301.0"
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-fill: #000000;"
-			promptText="HandHeld_Main_Timer_Wired_Timemark" />
+			styleClass="config-combo-box-text" promptText="HandHeld_Main_Timer_Wired_Timemark" />
 		<Label prefWidth="85.0" prefHeight="12.0" alignment="CENTER_RIGHT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 14px; -fx-text-alignment: right; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="16.0" layoutY="334.0" text="Aux Handheld:" />
+			styleClass="config-choose-text" layoutX="16.0" layoutY="334.0" text="Aux Handheld:" />
 		<ComboBox fx:id="cbxAuxHandheld" prefWidth="180.0" prefHeight="24.0" layoutX="106.0" layoutY="331.0"
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-fill: #000000;"
-			promptText="(None)" />
+			styleClass="config-combo-box-text" promptText="(None)" />
 		
 		<!-- COM Port Section -->
 		<Rectangle width="396.0" height="42.0" layoutX="6.0" layoutY="370.0" fill="#ffffff" />
 		<Rectangle width="393.0" height="39.0" layoutX="7.5" layoutY="371.5" fill="#414042" />
 		<Label prefWidth="220.0" prefHeight="12.0" alignment="CENTER_LEFT" wrapText="true" 
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 15px; -fx-text-alignment: left; -fx-padding: 1; -fx-text-fill: #ffffff;"
-			layoutX="20.0" layoutY="382.0" text="Output Options:" />
+			styleClass="config-choose-text" layoutX="20.0" layoutY="382.0" text="Output Options:" />
 		<ComboBox fx:id="cbxComSetting" prefWidth="120.0" prefHeight="24.0" layoutX="144.0" layoutY="379.0"
-			style="-fx-font-family: 'Franklin Gothic Demi Cond'; -fx-font-size: 12px; -fx-text-fill: #000000;"
-			promptText="COM3" />
+			styleClass="config-combo-box-text" promptText="COM3" />
 		<Button fx:id="btnUpdatePorts" id="button-refresh" layoutX="303.0" layoutY="379.0" text="Refresh Ports" />
 		
 	</children>

@@ -30,8 +30,8 @@
 		
 		<!-- LCD Area -->
 		<Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.5" layoutY="48.0"  />
-		<Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="56.0" text="LINE 1 123456789" />
-		<Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="76.0" text="LINE 2 987654321" />
+		<Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="52.0" text="LINE 1 123456789" />
+		<Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="71.0" text="LINE 2 987654321" />
 		
 		<!-- 0,0 through 3,0 [SET CLOCK], etc. -->
 		<Button userData="0,0" styleClass="key-btn" layoutX="45.75" layoutY="120.75" wrapText="true" text="SET&#10;CLOCK" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
@@ -169,9 +169,9 @@
 		<Button userData="7,1" styleClass="key-btn" layoutX="591.75" layoutY="206.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="button-text" layoutX="594.0" layoutY="208.5" text="NEW&#10;GAME" />
-		<Rectangle width="46.1" height="15.24" arcHeight="6.0" arcWidth="6.0" layoutX="597.95" layoutY="242.38" fill="#011e41" mouseTransparent="true" />
+		<Rectangle width="46.0" height="15.25" arcHeight="6.0" arcWidth="6.0" layoutX="598.0" layoutY="243.0" fill="#011e41" mouseTransparent="true" />
 		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-white" layoutX="594.0" layoutY="231.5" text="OPTIONS" />
+			styleClass="button-text-white" layoutX="594.0" layoutY="232.5" text="OPTIONS" />
 		
 		<Button userData="7,2" styleClass="key-btn" layoutX="591.75" layoutY="267.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true" lineSpacing="-2.0"
@@ -195,7 +195,7 @@
 		<Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypad-text-sport" layoutX="300.0" layoutY="113.0" text="B A S K E T B A L L" />
 		<Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-sport-smaller" layoutX="300.0" layoutY="128.0" text="VOLLEYBALL  •  WRESTLING" />
+			styleClass="keypad-text-sport-smaller" layoutX="300.0" layoutY="127.5" text="VOLLEYBALL  •  WRESTLING" />
 		<Label prefWidth="244.5" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypad-text-contact" layoutX="44.25" layoutY="78.0" text="72 Industrial Blvd.  •  Wrightsville, GA  31096" />
 		<Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"

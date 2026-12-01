@@ -19,16 +19,16 @@
 		<Label prefWidth="120.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypd-mm-text-16i" layoutX="28.0" layoutY="18.0" text="Electro-Mech" />
 		<Label prefWidth="120.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-14i" layoutX="29.0" layoutY="34.0" text="Scoreboard Co." />
+			styleClass="keypd-mm-text-14i" layoutX="29.0" layoutY="32.5" text="Scoreboard Co." />
 		<Label prefWidth="120.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-12b" layoutX="29.0" layoutY="47.0" text="800-445-7846" />
+			styleClass="keypd-mm-text-9b" layoutX="29.0" layoutY="49.0" text="800-445-7846" />
 		<Label prefWidth="120.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypd-mm-text-9b" layoutX="29.0" layoutY="58.0" text="www.electro-mech.com" />
 		<Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypd-mm-text-sport" layoutX="254.0" layoutY="18.0" text="BASEBALL" />
-		<Rectangle width="120.0" height="2.0" layoutX="254.0" layoutY="46.0" fill="#023f88" />
+		<Rectangle width="120.0" height="2.0" layoutX="254.0" layoutY="42.0" fill="#023f88" />
 		<Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-sport" layoutX="254.0" layoutY="44.0" text="SOFTBALL" />
+			styleClass="keypd-mm-text-sport" layoutX="254.0" layoutY="41.0" text="SOFTBALL" />
 		
 		<!-- LED Power Indicator -->
 		<Circle layoutX="204.0" layoutY="25.0" radius="7.0" fill="#023f88" mouseTransparent="true" />

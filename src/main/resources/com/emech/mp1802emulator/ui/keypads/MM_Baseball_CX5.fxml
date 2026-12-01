@@ -23,14 +23,14 @@
 		<Rectangle width="138.0" height="54.0" arcHeight="15.0" arcWidth="15.0" layoutX="249.0" layoutY="15.0" fill="#222222" />
 		<Rectangle width="135.0" height="51.0" arcHeight="12.0" arcWidth="12.0" layoutX="250.5" layoutY="16.5" fill="#898a8d" />
 		<Label prefWidth="132.0" prefHeight="40.0" alignment="CENTER" wrapText="true" mouseTransparent="true" lineSpacing="-2.0"
-			styleClass="keypad-text-sport-mm" layoutX="252.0" layoutY="16.0" text="BASEBALL&#10;SOFTBALL" />
+			styleClass="keypad-text-sport-mm" layoutX="252.0" layoutY="17.0" text="BASEBALL&#10;SOFTBALL" />
 		<Label prefWidth="132.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="keypad-text-id-mm" layoutX="252.0" layoutY="53.5" text="Scoreboard Control Console" />
 		<Label prefWidth="132.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-contact-mm10" layoutX="252.0" layoutY="73.0" text="800-445-7846" />
+			styleClass="keypad-text-contact-mm" layoutX="252.0" layoutY="70.0" text="800-445-7846" />
 		<!-- Bottom Text -->
 		<Label prefWidth="120.0" prefHeight="8.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-contact-mm9" layoutX="144.0" layoutY="308.0" text="www.electro-mech.com" />
+			styleClass="keypad-text-contact-mm" layoutX="143.0" layoutY="308.0" text="www.electro-mech.com" />
 	
 		<!-- LED Indicators and Labels -->
 		<Label prefWidth="90.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
@@ -50,9 +50,9 @@
 		<Button userData="2,0" styleClass="key-btn" layoutX="174.75" layoutY="41.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
 			styleClass="button-text" layoutX="177.0" layoutY="43.5" text="NEW&#10;GAME" />
-		<Rectangle width="46.1" height="15.24" arcHeight="6.0" arcWidth="6.0" layoutX="180.95" layoutY="76.38" fill="#011e41" mouseTransparent="true" />
+		<Rectangle width="46.0" height="15.25" arcHeight="6.0" arcWidth="6.0" layoutX="181.0" layoutY="77.5" fill="#011e41" mouseTransparent="true" />
 		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-white" layoutX="177.0" layoutY="66.5" text="OPTIONS" />
+			styleClass="button-text-white" layoutX="177.0" layoutY="67.5" text="OPTIONS" />
 		<Button userData="3,0" styleClass="key-btn" layoutX="266.25" layoutY="93.75" wrapText="true" text="HOME&#10;SCORE&#10;+10" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 		<Button userData="4,0" styleClass="key-btn" layoutX="327.75" layoutY="93.75" wrapText="true" text="HOME&#10;SCORE&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
 				
