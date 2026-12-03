@@ -1,0 +1,8 @@
+# Maven build output
+target/
+
+# NetBeans local project metadata
+nbproject/
+
+# Local archive files
+archive/
