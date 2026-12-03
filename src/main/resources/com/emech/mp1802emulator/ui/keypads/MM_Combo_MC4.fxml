@@ -3,110 +3,90 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 
 <Pane styleClass="keypad-basic-gray"
-      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
       prefWidth="408"
-      prefHeight="360"	  >
+      prefHeight="360">
     <children>
-	
-		<!-- Background Graphics & Text -->
-		<Rectangle width="392.0" height="308.0" layoutX="8.0" layoutY="8.0" fill="#023f88" />
-		<Rectangle width="388.0" height="304.0" layoutX="10.0" layoutY="10.0" fill="#d2d9d9" />
-		<Label prefWidth="120.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-16i" layoutX="28.0" layoutY="18.0" text="Electro-Mech" />
-		<Label prefWidth="120.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-14i" layoutX="29.0" layoutY="32.5" text="Scoreboard Co." />
-		<Label prefWidth="120.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-9b" layoutX="29.0" layoutY="49.0" text="800-445-7846" />
-		<Label prefWidth="120.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-9b" layoutX="29.0" layoutY="58.0" text="www.electro-mech.com" />
-		<Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-sport" layoutX="254.0" layoutY="18.0" text="FOOTBALL" />
-		<Rectangle width="120.0" height="2.0" layoutX="254.0" layoutY="42.0" fill="#023f88" />
-		<Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-sport" layoutX="254.0" layoutY="41.0" text="BASEBALL" />
-		
-		<!-- LED Power Indicator -->
-		<Circle layoutX="204.0" layoutY="25.0" radius="7.0" fill="#023f88" mouseTransparent="true" />
-		<Circle id="red-led-on" fx:id="powerLight" layoutX="204.0" layoutY="25.0" radius="5.0" mouseTransparent="true" />
-		
-		<!-- LED Main Timer Running Indicator -->
-		<Circle layoutX="355.5" layoutY="237.5" radius="7.0" fill="#cc2200" mouseTransparent="true" />
-		<Circle id="red-led-on" fx:id="mainTimerRunning" layoutX="355.5" layoutY="237.5" radius="5.0" mouseTransparent="true" />
-		
-		<!-- NEW GAME -->	
-		<Button userData="2,0" styleClass="key-btn" layoutX="174.0"  layoutY="33.5" wrapText="true" text="NEW&#10;GAME" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- GUEST +10 -->
-		<Button userData="0,0" styleClass="key-btn" layoutX="22.5"  layoutY="80.0" wrapText="true" text="GUEST&#10;+10" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <!-- GUEST +1 -->
-		<Button userData="1,0" styleClass="key-btn" layoutX="80.5"  layoutY="80.0" wrapText="true" text="GUEST&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- HOME +10 -->
-		<Button userData="3,0" styleClass="key-btn" layoutX="267.5"  layoutY="80.0" wrapText="true" text="HOME&#10;+10" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <!-- HOME +1 -->
-		<Button userData="4,0" styleClass="key-btn" layoutX="325.5"  layoutY="80.0" wrapText="true" text="HOME&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- CLOCK RESET -->
-		<Button userData="2,1" styleClass="key-btn" layoutX="174.0"  layoutY="103.0" wrapText="true" text="CLOCK&#10;RESET" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- DOWN +1 -->
-		<Button userData="0,1" styleClass="key-btn" layoutX="22.5"  layoutY="161.0" wrapText="true" text="DOWN&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- MIN -1 -->
-		<Button userData="1,1" styleClass="key-btn" layoutX="116.0"  layoutY="161.0" wrapText="true" text="MIN&#10;-1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<!-- SEC +1 -->
-		<Button userData="3,1" styleClass="key-btn" layoutX="174.0"  layoutY="161.0" wrapText="true" text="SEC&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<!-- SEC -1 -->
-		<Button userData="4,1" styleClass="key-btn" layoutX="232.0"  layoutY="161.0" wrapText="true" text="SEC&#10;-1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- QTR +1 / INN +1 -->
-		<Button userData="5,1" styleClass="key-btn" layoutX="325.5"  layoutY="161.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Label prefWidth="54.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="328.5" layoutY="170.0" text="QTR.+1" />
-		<Rectangle width="47.0" height="2.0" layoutX="332.0" layoutY="191.0" fill="#023f88" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="328.5" layoutY="195.0" text="INN+1" />
-		
-		<!-- TO GO RESET / BALL +1 -->
-		<Button userData="0,2" styleClass="key-btn" layoutX="22.5"  layoutY="246.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="25.5" layoutY="248.0" text="TO GO&#10;RESET" />
-		<Rectangle width="47.0" height="2.0" layoutX="29.0" layoutY="282.0" fill="#023f88" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="25.5" layoutY="284.0" text="BALL+1" />
-		
-		<!-- TO GO -10 / STRIKE +1 -->
-		<Button userData="1,2" styleClass="key-btn" layoutX="123.5"  layoutY="246.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="126.5" layoutY="248.0" text="TO GO&#10;-10" />
-		<Rectangle width="47.0" height="2.0" layoutX="130.0" layoutY="282.0" fill="#023f88" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="126.5" layoutY="284.0" text="STRIKE+1" />
-		
-		<!-- TO GO -1 / OUT +1 -->
-		<Button userData="2,2" styleClass="key-btn" layoutX="224.5"  layoutY="246.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="227.5" layoutY="248.0" text="TO GO&#10;-1" />
-		<Rectangle width="47.0" height="2.0" layoutX="231.0" layoutY="282.0" fill="#023f88" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-button-text" layoutX="227.5" layoutY="284.0" text="OUT+1" />		
-		
-		<!-- CLOCK ON / OFF -->
-		<Button userData="3,2" styleClass="key-btn, key-btn-red" layoutX="325.5"  layoutY="246.0" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        
-		<!-- Configuration Drawer Button -->
-		<Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="12.0" layoutY="335.0" fill="#023f88" />
-		<Rectangle width="24.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="28.0" layoutY="342.0" fill="#023f88" />
-		<Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="356.0" layoutY="335.0" fill="#023f88" />
-		<Rectangle width="24.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="356.0" layoutY="342.0" fill="#023f88" />
-		<Button fx:id="btnConfig" styleClass="button-config" layoutX="300.0" layoutY="328.0" text="Config"/>
-		<Label fx:id="lblProfileName" prefWidth="240.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true" mouseTransparent="true"
-			styleClass="keypd-mm-text-10b" layoutX="56.0" layoutY="328.0" text="[Name] field from the Profile in Manifest.ini" />
-		
-	</children>
+
+        <!-- Shared 1990s MM Chrome -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MM_Chrome_1990s.fxml" />
+
+        <!-- Dual-Sport Header -->
+        <Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-mm-text-sport" layoutX="254.0" layoutY="18.0" text="FOOTBALL" />
+        <Rectangle width="120.0" height="2.0" layoutX="254.0" layoutY="42.0" fill="#023f88" mouseTransparent="true" />
+        <Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-mm-text-sport" layoutX="254.0" layoutY="41.0" text="BASEBALL" />
+
+        <!-- LED Indicators -->
+        <Circle id="red-led-on" fx:id="powerLight" layoutX="204.0" layoutY="25.0" radius="5.0" mouseTransparent="true" />
+        <Circle layoutX="355.5" layoutY="237.5" radius="7.0" fill="#cc2200" mouseTransparent="true" />
+        <Circle id="red-led-on" fx:id="mainTimerRunning" layoutX="355.5" layoutY="237.5" radius="5.0" mouseTransparent="true" />
+
+        <!-- Top & Row 0 -->
+        <Button userData="2,0" styleClass="key-btn" layoutX="174.0" layoutY="33.5" wrapText="true" text="NEW&#10;GAME" />
+        <Button userData="0,0" styleClass="key-btn" layoutX="22.5"  layoutY="80.0" wrapText="true" text="GUEST&#10;+10" />
+        <Button userData="1,0" styleClass="key-btn" layoutX="80.5"  layoutY="80.0" wrapText="true" text="GUEST&#10;+1" />
+        <Button userData="3,0" styleClass="key-btn" layoutX="267.5" layoutY="80.0" wrapText="true" text="HOME&#10;+10" />
+        <Button userData="4,0" styleClass="key-btn" layoutX="325.5" layoutY="80.0" wrapText="true" text="HOME&#10;+1" />
+
+        <!-- Row 1 -->
+        <Button userData="2,1" styleClass="key-btn" layoutX="174.0" layoutY="103.0" wrapText="true" text="CLOCK&#10;RESET" />
+        <Button userData="0,1" styleClass="key-btn" layoutX="22.5"  layoutY="161.0" wrapText="true" text="DOWN&#10;+1" />
+        <Button userData="1,1" styleClass="key-btn" layoutX="116.0" layoutY="161.0" wrapText="true" text="MIN&#10;-1" />
+        <Button userData="3,1" styleClass="key-btn" layoutX="174.0" layoutY="161.0" wrapText="true" text="SEC&#10;+1" />
+        <Button userData="4,1" styleClass="key-btn" layoutX="232.0" layoutY="161.0" wrapText="true" text="SEC&#10;-1" />
+        <Button userData="5,1" styleClass="key-btn" layoutX="325.5" layoutY="161.0">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl" text="QTR.+1" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl" text="INN+1" />
+                </VBox>
+            </graphic>
+        </Button>
+
+        <!-- Row 2 -->
+        <Button userData="0,2" styleClass="key-btn" layoutX="22.5" layoutY="246.0">
+            <graphic>
+                <VBox styleClass="key-split-tight">
+                    <Label styleClass="key-lbl, lbl-tight" text="TO GO&#10;RESET" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl, lbl-tight" text="BALL+1" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="1,2" styleClass="key-btn" layoutX="123.5" layoutY="246.0">
+            <graphic>
+                <VBox styleClass="key-split-tight">
+                    <Label styleClass="key-lbl, lbl-tight" text="TO GO&#10;-10" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl, lbl-tight" text="STRIKE+1" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="2,2" styleClass="key-btn" layoutX="224.5" layoutY="246.0">
+            <graphic>
+                <VBox styleClass="key-split-tight">
+                    <Label styleClass="key-lbl, lbl-tight" text="TO GO&#10;-1" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl, lbl-tight" text="OUT+1" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="3,2" styleClass="key-btn, key-btn-red" layoutX="325.5" layoutY="246.0" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" />
+
+        <!-- Configuration Drawer Controls -->
+        <Button fx:id="btnConfig" styleClass="button-config" layoutX="300.0" layoutY="328.0" text="Config" />
+        <Label fx:id="lblProfileName" prefWidth="240.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-mm-text-10b" layoutX="56.0" layoutY="328.0" text="[Name] field from the Profile in Manifest.ini" />
+
+    </children>
 </Pane>

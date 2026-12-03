@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable pure-graphic chrome for 1990s MM 408x360 consoles -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <!-- Outer Border -->
+        <Rectangle width="392.0" height="308.0" layoutX="8.0" layoutY="8.0" fill="#023f88" />
+        <Rectangle width="388.0" height="304.0" layoutX="10.0" layoutY="10.0" fill="#d2d9d9" />
+
+        <!-- Electro-Mech Branding & Contact Block -->
+        <Label prefWidth="120.0" prefHeight="14.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-mm-text-16i" layoutX="28.0" layoutY="18.0" text="Electro-Mech" />
+        <Label prefWidth="120.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-mm-text-14i" layoutX="29.0" layoutY="32.5" text="Scoreboard Co." />
+        <Label prefWidth="120.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-mm-text-9b" layoutX="29.0" layoutY="49.0" text="800-445-7846" />
+        <Label prefWidth="120.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-mm-text-9b" layoutX="29.0" layoutY="58.0" text="www.electro-mech.com" />
+
+        <!-- Power LED Bezel -->
+        <Circle layoutX="204.0" layoutY="25.0" radius="7.0" fill="#023f88" />
+
+        <!-- Footer Accent Bars -->
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="12.0" layoutY="335.0" fill="#023f88" />
+        <Rectangle width="24.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="28.0" layoutY="342.0" fill="#023f88" />
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="356.0" layoutY="335.0" fill="#023f88" />
+        <Rectangle width="24.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="356.0" layoutY="342.0" fill="#023f88" />
+    </children>
+</Group>

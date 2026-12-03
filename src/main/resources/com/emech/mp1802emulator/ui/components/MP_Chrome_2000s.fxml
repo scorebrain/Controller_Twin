@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Reusable pure-graphic chrome for 2000s CX4/CX5 MP 696x526 consoles -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Emech_Logo_2017.fxml"
+                    layoutX="167.2504" layoutY="57.0019" />
+
+        <!-- Main Outline -->
+        <SVGPath content="M667.5026,77.9993h-114.0003v1.4993h114.0003c5.7891,0,10.5022,4.7096,10.5022,10.4987v390c0,5.7891-4.7096,10.4987-10.5022,10.4987H28.501c-5.7891,0-10.5022-4.7096-10.5022-10.4987V30.0003c0-5.7891,4.7096-10.4987,10.5022-10.4987h279.0018c5.7891,0,10.5022,4.7096,10.5022,10.4987v30.0003c0,10.7527,8.7489,19.5016,19.4981,19.5016h6.0008v-1.4993h-6.0008c-9.9413,0-17.9988-8.0575-17.9988-17.9988v-30.0003c0-6.6005-5.401-12.0015-12.0015-12.0015H28.501c-6.6005,0-12.0015,5.401-12.0015,12.0015v450.0006c0,6.6005,5.401,12.0015,12.0015,12.0015h639.0016c6.6005,0,12.0015-5.401,12.0015-12.0015V90.0008c0-6.6005-5.401-12.0015-12.0015-12.0015Z" fill="#222222"/>
+
+        <!-- Title Outline -->
+        <SVGPath content="M667.5026,17.9988h-329.9995c-6.6005,0-12.0015,5.401-12.0015,12.0015v30.0003c0,6.6005,5.401,12.0015,12.0015,12.0015h4.5015v-1.4993h-4.5015c-5.7891,0-10.4987-4.7096-10.4987-10.4987v-30.0003c0-5.7891,4.7096-10.4987,10.4987-10.4987h329.9995c5.7891,0,10.5022,4.7096,10.5022,10.4987v30.0003c0,5.7891-4.7096,10.4987-10.5022,10.4987h-112.501v1.4993h112.501c6.6005,0,12.0015-5.401,12.0015-12.0015v-30.0003c0-6.6005-5.401-12.0015-12.0015-12.0015Z" fill="#222222"/>
+
+        <!-- LCD Outline & Background -->
+        <SVGPath content="M541.5007,37.5003h-185.9989c-7.4436,0-13.5008,6.0572-13.5008,13.5008v47.999c0,7.4436,6.0572,13.5008,13.5008,13.5008h185.9989c7.4436,0,13.5008-6.0572,13.5008-13.5008v-47.999c0-7.4436-6.0572-13.5008-13.5008-13.5008ZM553.5022,99.0002c0,6.6181-5.3834,12.0015-12.0015,12.0015h-185.9989c-6.6181,0-11.998-5.3834-11.998-12.0015v-47.999c0-6.6181,5.3834-12.0015,11.998-12.0015h185.9989c6.6181,0,12.0015,5.3834,12.0015,12.0015v47.999Z" fill="#222222"/>
+        <Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.5" layoutY="48.0" />
+
+        <!-- Static Console Branding & Contact Text -->
+        <Label prefWidth="100.0" prefHeight="60.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-id" layoutX="540.0" layoutY="15.0" text="SCOREBOARD&#10;CONTROL&#10;CONSOLE" />
+        <Label prefWidth="244.5" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-contact" layoutX="44.25" layoutY="78.0" text="72 Industrial Blvd.  •  Wrightsville, GA  31096" />
+        <Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-contact" layoutX="200.0" layoutY="470.0" text="www.electro-mech.com  •  800-445-7846" />
+
+        <!-- Footer Accent Bars -->
+        <Rectangle width="60.0" height="1.5" layoutX="86.0" layoutY="507.0" fill="#222222" />
+        <Rectangle width="40.0" height="1.5" layoutX="106.0" layoutY="512.0" fill="#222222" />
+        <Rectangle width="60.0" height="1.5" layoutX="550.0" layoutY="507.0" fill="#222222" />
+        <Rectangle width="40.0" height="1.5" layoutX="550.0" layoutY="512.0" fill="#222222" />
+    </children>
+</Group>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable pure-graphic chrome for 1990s MP 696x526 consoles -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <!-- Header Address Block -->
+        <Label prefWidth="296.0" prefHeight="18.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-header" layoutX="44.0" layoutY="24.0" text="ELECTRO-MECH SCOREBOARD CO." />
+        <Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-smaller" layoutX="44.0" layoutY="42.0" text="P.O. BOX 102  #3 INDUSTRIAL PARKWAY" />
+        <Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-smaller" layoutX="44.0" layoutY="54.0" text="WRIGHTSVILLE, GA  31096" />
+        <Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-smaller" layoutX="44.0" layoutY="66.0" text="(912) 864-3366" />
+
+        <!-- LCD Bezel & Background -->
+        <Rectangle width="212.0" height="66.0" layoutX="342.0" layoutY="43.0" fill="#023f88" />
+        <Rectangle width="208.0" height="62.0" layoutX="344.0" layoutY="45.0" fill="#d2d9d9" />
+        <Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.0" layoutY="49.0" />
+
+        <!-- Footer Accent Bars -->
+        <Rectangle width="60.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="86.0" layoutY="506.0" fill="#023f88" />
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="106.0" layoutY="513.0" fill="#023f88" />
+        <Rectangle width="60.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="550.0" layoutY="506.0" fill="#023f88" />
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="550.0" layoutY="513.0" fill="#023f88" />
+    </children>
+</Group>

@@ -29,4 +29,12 @@ public class IntelHexLoaderTest {
         // :10 0010 00 F8...
         assertEquals(0xF8, cpu.memory[0x0010], "Address 0x0010 should be 0xF8");
     }
+
+    @Test
+    public void testLoadB23HexCaseInsensitive() throws Exception {
+        Cosmac1802 cpu = new Cosmac1802();
+        IntelHexLoader.load("b23.hex", cpu.memory);
+        assertEquals(0x71, cpu.memory[0x0000], "Address 0x0000 should be 0x71 (DIS)");
+        assertEquals(0xF8, cpu.memory[0x0010], "Address 0x0010 should be 0xF8");
+    }
 }

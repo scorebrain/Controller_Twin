@@ -75,7 +75,7 @@
 	-fx-padding: 3;
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-text-16i {
+.keypd-mm-text-16i, .keypad-mm-text-16i {
 	-fx-font-family: "Libre Franklin Black";
 	-fx-font-size: 16px;
 	-fx-font-weight: bold;
@@ -84,7 +84,7 @@
 	-fx-padding: 0;
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-text-14i {
+.keypd-mm-text-14i, .keypad-mm-text-14i {
 	-fx-font-family: "Libre Franklin Black";
 	-fx-font-size: 14.5px;
 	-fx-font-weight: bold;
@@ -93,7 +93,7 @@
 	-fx-padding: 0; 
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-text-12b {
+.keypd-mm-text-12b, .keypad-mm-text-12b {
 	-fx-font-family: "Libre Franklin Black";
 	-fx-font-size: 12px;
 	-fx-font-weight: bold;
@@ -101,7 +101,7 @@
 	-fx-padding: 0;
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-button-text {
+.keypd-mm-button-text, .keypad-mm-button-text {
 	-fx-font-family: "Libre Franklin";
 	-fx-font-size: 10.5px;
 	-fx-font-weight: bold;
@@ -109,7 +109,7 @@
 	-fx-padding: 0;
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-text-10b {
+.keypd-mm-text-10b, .keypad-mm-text-10b {
 	-fx-font-family: "Libre Franklin";
 	-fx-font-size: 10px;
 	-fx-font-weight: bold;
@@ -117,7 +117,7 @@
 	-fx-padding: 0;
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-text-9b {
+.keypd-mm-text-9b, .keypad-mm-text-9b {
 	-fx-font-family: "Libre Franklin Black";
 	-fx-font-size: 9px;
 	-fx-font-weight: bold;
@@ -125,7 +125,7 @@
 	-fx-padding: 0;
 	-fx-text-fill: #023f88;
 }
-.keypd-mm-text-sport {
+.keypd-mm-text-sport, .keypad-mm-text-sport {
 	-fx-font-family: "Libre Franklin Black";
 	-fx-font-size: 20px;
 	-fx-font-weight: bold;
@@ -134,6 +134,23 @@
 	-fx-padding: 0;
 	-fx-text-fill: #023f88;
 }
+
+/* Composable Key Graphic Labels & Dividers */
+.key-divider, .key-divider-short {
+    -fx-background-color: #023f88;
+}
+.key-lbl {
+    -fx-font-family: "Libre Franklin";
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #023f88;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.lbl-sm    { -fx-font-size: 9.5px; }
+.lbl-xs    { -fx-font-size: 8.5px; }
+.lbl-tight { -fx-line-spacing: -2; -fx-padding: 0; }
+.lbl-red   { -fx-text-fill: #cc2200; }
 
 /* Overlay Labels (for split keys like GUEST/HOME FOULS) */
 .button-text, .button-text-left, .button-text-right {

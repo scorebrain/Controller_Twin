@@ -1,66 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.shape.Polygon?>
-<?import javafx.scene.shape.SVGPath?>
 
-<Pane styleClass="handheld-basic-gray" 
-      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
-	  stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
+<Pane styleClass="handheld-basic-gray"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
       prefWidth="170"
-      prefHeight="270"	  >
+      prefHeight="270">
     <children>
-	
-		<!-- Background Graphics -->
-		<Rectangle width="136.0" height="264.0" arcHeight="7.0" arcWidth="6.0" layoutX="17.0" layoutY="3.0" fill="#d1d3d4" />
-		<Rectangle width="116.0" height="244.0" arcHeight="6.0" arcWidth="5.0" layoutX="27.0" layoutY="13.0" fill="#bbbbbb" />
-		<Rectangle width="110.0" height="232.0" arcHeight="5.5" arcWidth="5.0" layoutX="30.0" layoutY="22.0" fill="#54565a" />
-		<Rectangle width="108.0" height="230.0" arcHeight="5.0" arcWidth="5.0" layoutX="31.0" layoutY="23.0" fill="#bbbbbb" />
-		<Rectangle width="92.0" height="210.0" arcHeight="3.0" arcWidth="3.0" layoutX="39.0" layoutY="36.0" fill="#d9d8d6" />
-		<Rectangle width="87.0" height="11.5" arcHeight="2.5" arcWidth="2.5" layoutX="41.5" layoutY="56.75" fill="#54565a" />
-		<Rectangle width="85.5" height="61.0" arcHeight="3.0" arcWidth="3.0" layoutX="42.25" layoutY="179.0" fill="#54565a" />
-		<Label prefWidth="85.5" prefHeight="16.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
-			styleClass="hh-text-id" layoutX="42.25" layoutY="182.0" text="PERIOD CLOCK" />
-		<Label prefWidth="85.5" prefHeight="40.0" alignment="CENTER" wrapText="true"
-			styleClass="hh-text-id-smaller" layoutX="42.25" layoutY="199.0" text="WIRED&#10;HANDHELD&#10;SWITCH ASSEMBLY" />
-	
-		<fx:include source="/com/emech/mp1802emulator/ui/components/Emech_Logo_2017.fxml"
-            layoutX="85.0" layoutY="24.2217" scaleX="0.39158" scaleY="0.39158" />
-			
-		<!-- RUNNING LED (and surrounding graphics) -->
-		<Rectangle width="16.0" height="1.0" layoutX="87.0" layoutY="62.0" fill="#ffffff" />
-		<Rectangle width="22.0" height="8.0" arcHeight="4.0" arcWidth="4.0" layoutX="100.5" layoutY="58.5" fill="#ffffff" />
-		<Rectangle width="80.0" height="1.0" layoutX="45.0" layoutY="198.0" fill="#ffffff" />
-		<Rectangle width="17.5" height="2.5" layoutX="102.75" layoutY="61.25" fill="#4a8b2c" />
-		<Circle layoutX="111.5" layoutY="62.5" radius="2.75" fill="#4a8b2c" />
-		<Circle id="green-led-on" fx:id="runningLight" layoutX="111.5" layoutY="62.5" radius="2.25" />
-		<Label prefWidth="40.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
-			styleClass="hh-text-LED-label" layoutX="46.0" layoutY="56.5" text="RUNNING" />
-		
-		<!-- Top Button = RUN -->		
-		<Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="46.75" layoutY="76.5" fill="#54565a" />
-		<Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="47.75" layoutY="77.5" fill="#d9d8d6" />
-		<Circle layoutX="108.0" layoutY="88.0" radius="16.0" fill="#54565a" />
-		<Circle layoutX="108.0" layoutY="88.0" radius="13.25" fill="#ffffff" />
-		<Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
-			styleClass="hh-button-text" layoutX="52.0" layoutY="76.0" text="RUN" />
-		<Button fx:id="btnRun" userData="7,4" styleClass="button-hh-round, button-hh-white" layoutX="95.0" layoutY="75.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-				
-		<!-- Middle Button = STOP -->
-		<Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="46.75" layoutY="110.5" fill="#54565a" />
-		<Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="47.75" layoutY="111.5" fill="#d9d8d6" />
-		<Circle layoutX="108.0" layoutY="122.0" radius="16.0" fill="#54565a" />
-		<Circle layoutX="108.0" layoutY="122.0" radius="13.25" fill="#ffffff" />
-		<Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0"
-			styleClass="hh-button-text" layoutX="52.0" layoutY="110.0" text="STOP" />
-		<Button fx:id="btnStop" userData="7,4" styleClass="button-hh-round, button-hh-white" layoutX="95.0" layoutY="109.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- Bottom Button (not implemented) -->
-		
-	</children>
+
+        <!-- Shared 2000s CX5 Handheld Housing -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Chrome_2000s.fxml" />
+
+        <!-- Title & RUNNING LED -->
+        <Label prefWidth="85.5" prefHeight="16.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0" mouseTransparent="true"
+               styleClass="hh-text-id" layoutX="42.25" layoutY="182.0" text="PERIOD CLOCK" />
+        <Circle id="green-led-on" fx:id="runningLight" layoutX="111.5" layoutY="62.5" radius="2.25" mouseTransparent="true" />
+
+        <!-- Top Button = RUN -->
+        <Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="46.75" layoutY="76.5" fill="#54565a" mouseTransparent="true" />
+        <Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="47.75" layoutY="77.5" fill="#d9d8d6" mouseTransparent="true" />
+        <Circle layoutX="108.0" layoutY="88.0" radius="16.0" fill="#54565a" mouseTransparent="true" />
+        <Circle layoutX="108.0" layoutY="88.0" radius="13.25" fill="#ffffff" mouseTransparent="true" />
+        <Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0" mouseTransparent="true"
+               styleClass="hh-button-text" layoutX="52.0" layoutY="76.0" text="RUN" />
+        <Button fx:id="btnRun" userData="7,4" styleClass="button-hh-round, button-hh-white" layoutX="95.0" layoutY="75.0" />
+
+        <!-- Middle Button = STOP -->
+        <Rectangle width="68.5" height="23.0" arcHeight="5.5" arcWidth="5.5" layoutX="46.75" layoutY="110.5" fill="#54565a" mouseTransparent="true" />
+        <Rectangle width="66.5" height="21.0" arcHeight="4.5" arcWidth="4.5" layoutX="47.75" layoutY="111.5" fill="#d9d8d6" mouseTransparent="true" />
+        <Circle layoutX="108.0" layoutY="122.0" radius="16.0" fill="#54565a" mouseTransparent="true" />
+        <Circle layoutX="108.0" layoutY="122.0" radius="13.25" fill="#ffffff" mouseTransparent="true" />
+        <Label prefWidth="40.0" prefHeight="24.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0" mouseTransparent="true"
+               styleClass="hh-button-text" layoutX="52.0" layoutY="110.0" text="STOP" />
+        <Button fx:id="btnStop" userData="7,4" styleClass="button-hh-round, button-hh-white" layoutX="95.0" layoutY="109.0" />
+
+    </children>
 </Pane>

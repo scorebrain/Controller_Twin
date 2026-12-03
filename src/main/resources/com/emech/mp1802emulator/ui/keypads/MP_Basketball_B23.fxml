@@ -3,57 +3,46 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 
-<Pane styleClass="keypad-basic-gray" 
-      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+<Pane styleClass="keypad-basic-gray"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
       prefWidth="696"
-      prefHeight="526"	  >
+      prefHeight="526">
     <children>
-	
-		<!--  Background Graphics (text)  -->
-		<Label prefWidth="296.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-header" layoutX="44.0" layoutY="24.0" text="ELECTRO-MECH SCOREBOARD CO." />
-		<Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-smaller" layoutX="44.0" layoutY="42.0" text="P.O. BOX 102  #3 INDUSTRIAL PARKWAY" />
-		<Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-smaller" layoutX="44.0" layoutY="54.0" text="WRIGHTSVILLE, GA  31096" />
-		<Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-smaller" layoutX="44.0" layoutY="66.0" text="(912) 864-3366" />
-		<Label prefWidth="316.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-header-cheat" layoutX="290.0" layoutY="118.0" text="BASKETBALL/WRESTLING/VOLLEYBALL" />
-			
-		<!--  LCD Area  -->
-		<Rectangle width="212.0" height="66.0" layoutX="342.0" layoutY="43.0" fill="#023f88" />
-        <Rectangle width="208.0" height="62.0" layoutX="344.0" layoutY="45.0" fill="#d2d9d9" />
-        <Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.0" layoutY="49.0" />
+
+        <!-- Shared 1990s MP Chrome & Numeric Keypad -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_1990s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_1990s.fxml" />
+
+        <!-- Sport Title & LCD Text -->
+        <Label prefWidth="316.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-text-header-cheat" layoutX="290.0" layoutY="118.0" text="BASKETBALL/WRESTLING/VOLLEYBALL" />
         <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="52.5" text="LINE 1 123456789" />
         <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="72.0" text="LINE 2 987654321" />
-		
-		<!-- Left Columngs (0 - 3), First Row (0) a.k.a. Main Timer Buttons -->
-		<Button userData="0,0" styleClass="key-btn" layoutX="46.0"  layoutY="96.0" wrapText="true" text="SET&#10;CLOCK" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="1,0" styleClass="key-btn" layoutX="104.0" layoutY="96.0" wrapText="true" text="SET&#10;CLOCK&#10;.1 SEC" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="2,0" styleClass="key-btn" layoutX="162.0" layoutY="96.0" wrapText="true" text=".1 SEC&#10;ON /&#10;OFF" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="3,0" styleClass="key-btn" layoutX="220.0" layoutY="96.0" wrapText="true" text="CLOCK&#10;UP /&#10;DOWN" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- Left Columngs (0 - 3), Second Row (1) a.k.a. Secondary Timer Buttons -->
-		<Button userData="0,1" styleClass="key-btn" layoutX="46.0"  layoutY="154.0" wrapText="true" text="SET&#10;SHOT&#10;TIMER" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="1,1" styleClass="key-btn" layoutX="104.0" layoutY="154.0" wrapText="true" text="AUTO&#10;HORN" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="2,1" styleClass="key-btn" layoutX="162.0" layoutY="154.0" wrapText="true" text="TIME&#10;OF&#10;DAY" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="3,1" styleClass="key-btn" layoutX="220.0" layoutY="154.0" wrapText="true" text="TIME&#10;OUT&#10;TIMER" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- Left Columngs (0 - 3), Third Row (2) a.k.a. Set Scores + Player Foul -->
-		<Button userData="0,2" styleClass="key-btn" layoutX="46.0"  layoutY="238.0" wrapText="true" text="SET&#10;GUEST&#10;SCORE" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="1,2" styleClass="key-btn" layoutX="104.0" layoutY="238.0" wrapText="true" text="SET&#10;HOME&#10;SCORE" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="2,2" styleClass="key-btn" layoutX="162.0" layoutY="238.0" wrapText="true" text="PLAYER&#10;MATCH&#10;GAME" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="3,2" styleClass="key-btn" layoutX="220.0" layoutY="238.0" wrapText="true" text="PLAYER&#10;FOUL" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- Left Columngs (0 - 3), Fourth Row (3) a.k.a. Team Fouls + Bonus -->
-		<Button userData="0,3" styleClass="key-btn" layoutX="46.0"  layoutY="322.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="1,3" styleClass="key-btn" layoutX="104.0" layoutY="322.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <!-- Shared border cutout between 0,3 and 1,3 -->
+
+        <!-- Left Columns (0 - 3), Row 0: Main Timer -->
+        <Button userData="0,0" styleClass="key-btn" layoutX="46.0"  layoutY="96.0" wrapText="true" text="SET&#10;CLOCK" />
+        <Button userData="1,0" styleClass="key-btn" layoutX="104.0" layoutY="96.0" wrapText="true" text="SET&#10;CLOCK&#10;.1 SEC" />
+        <Button userData="2,0" styleClass="key-btn" layoutX="162.0" layoutY="96.0" wrapText="true" text=".1 SEC&#10;ON /&#10;OFF" />
+        <Button userData="3,0" styleClass="key-btn" layoutX="220.0" layoutY="96.0" wrapText="true" text="CLOCK&#10;UP /&#10;DOWN" />
+
+        <!-- Left Columns (0 - 3), Row 1: Secondary Timer -->
+        <Button userData="0,1" styleClass="key-btn" layoutX="46.0"  layoutY="154.0" wrapText="true" text="SET&#10;SHOT&#10;TIMER" />
+        <Button userData="1,1" styleClass="key-btn" layoutX="104.0" layoutY="154.0" wrapText="true" text="AUTO&#10;HORN" />
+        <Button userData="2,1" styleClass="key-btn" layoutX="162.0" layoutY="154.0" wrapText="true" text="TIME&#10;OF&#10;DAY" />
+        <Button userData="3,1" styleClass="key-btn" layoutX="220.0" layoutY="154.0" wrapText="true" text="TIME&#10;OUT&#10;TIMER" />
+
+        <!-- Left Columns (0 - 3), Row 2: Scores + Player Foul -->
+        <Button userData="0,2" styleClass="key-btn" layoutX="46.0"  layoutY="238.0" wrapText="true" text="SET&#10;GUEST&#10;SCORE" />
+        <Button userData="1,2" styleClass="key-btn" layoutX="104.0" layoutY="238.0" wrapText="true" text="SET&#10;HOME&#10;SCORE" />
+        <Button userData="2,2" styleClass="key-btn" layoutX="162.0" layoutY="238.0" wrapText="true" text="PLAYER&#10;MATCH&#10;GAME" />
+        <Button userData="3,2" styleClass="key-btn" layoutX="220.0" layoutY="238.0" wrapText="true" text="PLAYER&#10;FOUL" />
+
+        <!-- Left Columns (0 - 3), Row 3: Team Fouls (shared border cutout) + Bonus -->
+        <Button userData="0,3" styleClass="key-btn" layoutX="46.0"  layoutY="322.0" />
+        <Button userData="1,3" styleClass="key-btn" layoutX="104.0" layoutY="322.0" />
         <Rectangle width="4.0" height="42.0" layoutX="103.0" layoutY="331.0" fill="#d2d9d9" mouseTransparent="true" />
         <Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER_RIGHT" wrapText="true" mouseTransparent="true"
                styleClass="button-text-right" layoutX="47.0" layoutY="325.0" text="TEAM&#10;MATCH&#10;GAMES" />
@@ -67,47 +56,26 @@
                styleClass="button-text-right" layoutX="151.0" layoutY="325.0" text=")&#10;)&#10;)" />
         <Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
                styleClass="button-text" layoutX="107.0" layoutY="382.0" text="HOME" />
-        <Button userData="2,3" styleClass="key-btn" layoutX="162.0" layoutY="322.0" wrapText="true" text="GUEST&#10;BONUS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="3,3" styleClass="key-btn" layoutX="220.0" layoutY="322.0" wrapText="true" text="HOME&#10;BONUS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-				
-		<!-- Middle Columns (4 - 6): Numeric Keypad -->
-        <Button userData="4,0" styleClass="key-btn, key-btn-number" layoutX="360.0" layoutY="148.0" text="7" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="5,0" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="148.0" text="8" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="6,0" styleClass="key-btn, key-btn-number" layoutX="476.0" layoutY="148.0" text="9" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
+        <Button userData="2,3" styleClass="key-btn" layoutX="162.0" layoutY="322.0" wrapText="true" text="GUEST&#10;BONUS" />
+        <Button userData="3,3" styleClass="key-btn" layoutX="220.0" layoutY="322.0" wrapText="true" text="HOME&#10;BONUS" />
 
-        <Button userData="4,1" styleClass="key-btn, key-btn-number" layoutX="360.0" layoutY="206.0" text="4" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="5,1" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="206.0" text="5" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="6,1" styleClass="key-btn, key-btn-number" layoutX="476.0" layoutY="206.0" text="6" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
+        <!-- Right Column (7) -->
+        <Button userData="7,0" styleClass="key-btn" layoutX="592.0" layoutY="148.0" wrapText="true" text="SET&#10;HOME&#10;FOULS" />
+        <Button userData="7,1" styleClass="key-btn" layoutX="592.0" layoutY="206.0" wrapText="true" text="NEW&#10;GAME" />
+        <Button userData="7,2" styleClass="key-btn" layoutX="592.0" layoutY="264.0" wrapText="true" text="SET&#10;GUEST&#10;FOULS" />
+        <Button userData="7,3" styleClass="key-btn" layoutX="592.0" layoutY="322.0" wrapText="true" text="QTR" />
 
-        <Button userData="4,2" styleClass="key-btn, key-btn-number" layoutX="360.0" layoutY="264.0" text="1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="5,2" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="264.0" text="2" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="6,2" styleClass="key-btn, key-btn-number" layoutX="476.0" layoutY="264.0" text="3" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
+        <!-- Bottom Row (4) -->
+        <Button userData="0,4" styleClass="key-btn"              layoutX="46.0"  layoutY="406.0" wrapText="true" text="GUEST&#10;SCORE&#10;+1" />
+        <Button userData="2,4" styleClass="key-btn"              layoutX="162.0" layoutY="406.0" wrapText="true" text="HOME&#10;SCORE&#10;+1" />
+        <Button userData="4,4" styleClass="key-btn"              layoutX="319.0" layoutY="406.0" wrapText="true" text="NEXT&#10;POSS" />
+        <Button userData="6,4" styleClass="key-btn"              layoutX="476.0" layoutY="406.0" wrapText="true" text="HORN&#10;ON /&#10;OFF" />
+        <Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="592.0" layoutY="406.0" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" />
 
-        <Button userData="4,3" styleClass="key-btn" layoutX="360.0" layoutY="322.0" text="CLEAR" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="5,3" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="322.0" text="0"     onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="6,3" styleClass="key-btn" layoutX="476.0" layoutY="322.0" text="ENTER" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- Right Columngs (7) a.k.a. Random Things (such as NEW GAME) -->
-		<Button userData="7,0" styleClass="key-btn" layoutX="592.0" layoutY="148.0" wrapText="true" text="SET&#10;HOME&#10;FOULS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="7,1" styleClass="key-btn" layoutX="592.0" layoutY="206.0" wrapText="true" text="NEW&#10;GAME" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="7,2" styleClass="key-btn" layoutX="592.0" layoutY="264.0" wrapText="true" text="SET&#10;GUEST&#10;FOULS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="7,3" styleClass="key-btn" layoutX="592.0" layoutY="322.0" wrapText="true" text="QTR" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- Bottom Row (4) -->
-		<Button userData="0,4" styleClass="key-btn" layoutX="46.0"  layoutY="406.0" wrapText="true" text="GUEST&#10;SCORE&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="2,4" styleClass="key-btn" layoutX="162.0" layoutY="406.0" wrapText="true" text="HOME&#10;SCORE&#10;+1"  onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="4,4" styleClass="key-btn" layoutX="319.0" layoutY="406.0" wrapText="true" text="NEXT&#10;POSS"         onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="6,4" styleClass="key-btn" layoutX="476.0" layoutY="406.0" wrapText="true" text="HORN&#10;ON /&#10;OFF"  onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-        <Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="592.0" layoutY="406.0" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-			
-		<!-- Configuration Drawer Button -->
-		<Rectangle width="60.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="86.0" layoutY="506.0" fill="#023f88" />
-		<Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="106.0" layoutY="513.0" fill="#023f88" />
-		<Rectangle width="60.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="550.0" layoutY="506.0" fill="#023f88" />
-		<Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="550.0" layoutY="513.0" fill="#023f88" />
-		<Button fx:id="btnConfig" styleClass="button-config" layoutX="484.0" layoutY="500.0" text="Config"/>
-		<Label fx:id="lblProfileName" prefWidth="320.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
-			styleClass="keypad-text-description" layoutX="160.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
-			
-	</children>
+        <!-- Configuration Drawer Controls -->
+        <Button fx:id="btnConfig" styleClass="button-config" layoutX="484.0" layoutY="500.0" text="Config" />
+        <Label fx:id="lblProfileName" prefWidth="320.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
+               styleClass="keypad-text-description" layoutX="160.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
+
+    </children>
 </Pane>

@@ -14,7 +14,6 @@ import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import com.fazecast.jSerialComm.SerialPort;
@@ -96,9 +95,11 @@ public class ConsoleController {
     // Handheld LED References
     public Circle gameClockLed;
     public Circle shotClockLed;
-    // --- HANDHELD LED COLORS & STATE ---
+    // --- HANDHELD & PANEL LED COLORS & STATE ---
     private String mainLedColor = "red";
     private String auxLedColor = "red";
+    private String powerLedColor = "red";
+    private String mainPanelLedColor = "red";
     private boolean isGameClockOn = false;
     private boolean isShotClockOn = false;
 
@@ -282,7 +283,7 @@ public class ConsoleController {
         // ----------------------------------------------
         // spawnHandheldWindows();
         
-        loadManifest("src/main/resources/com/emech/mp1802emulator/config/Manifest.ini");
+        loadManifest("config/Manifest.ini");
         buildConfigDrawer();
 
         keypadContainer = new javafx.scene.layout.Pane();
@@ -355,11 +356,17 @@ public class ConsoleController {
     }
     
     // --- MANIFEST PARSER ---
-    private void loadManifest(String filename) {
+    private void loadManifest(String resourcePath) {
         availableProfiles.clear();
         EmulatorProfile currentProfile = null;
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        java.io.InputStream is = getClass().getResourceAsStream(resourcePath);
+        if (is == null) {
+            System.err.println("Failed to find Manifest resource on classpath: " + resourcePath);
+            return;
+        }
+
+        try (BufferedReader br = new BufferedReader(new java.io.InputStreamReader(is, java.nio.charset.StandardCharsets.UTF_8))) {
             String line;
             boolean isUiAssets = false; // Tracks if we are in the [UI_ASSETS] block
             while ((line = br.readLine()) != null) {
@@ -672,54 +679,9 @@ public class ConsoleController {
         if (cpu != null) cpu.jumperState = ~customJumpers & 0xFF;
         // --------------------------------------------------------
 
-        // --- GHOST UI FIX ---
-        // Explicitly clear FXML bindings so detached UI elements don't survive the swap
-        line1LCD = null;
-        line2LCD = null;
-        lblProfileName = null;
-        btnConfig = null;
-        powerLight = null;
-        mainTimerRunning = null;
-        if (gameClockLed != null) gameClockLed = null;
-        if (shotClockLed != null) shotClockLed = null;
-        // --------------------
+        loadKeypadFxml(activeProfile.keypadLayout);
 
-        try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("ui/keypads/" + activeProfile.keypadLayout));
-            loader.setController(this); // Safely injects the FXML elements into THIS active controller
-            
-            Pane newKeypad = loader.load();
-            
-            // Replace the old keypad with the new one inside the clipping container
-            keypadContainer.getChildren().clear();
-            keypadContainer.getChildren().add(newKeypad);
-            
-            double kHeight = newKeypad.getPrefHeight();
-            double kWidth = newKeypad.getPrefWidth();
-            keypadContainer.setPrefSize(kWidth, kHeight);
-
-            // If the drawer is currently open, instantly slide the new keypad up 75%
-            if (masterLayout.getChildren().contains(configDrawer)) {
-                keypadContainer.setPrefHeight(kHeight * 0.25);
-                newKeypad.setTranslateY(-(kHeight * 0.75));
-            } else {
-                newKeypad.setTranslateY(0);
-            }
-
-            // Bind your custom Keypad UI elements
-            if (lblProfileName != null) lblProfileName.setText(activeProfile.name);
-            if (btnConfig != null) btnConfig.setOnAction(e -> toggleDrawer());
-
-            if (masterLayout.getScene() != null) {
-                masterLayout.getScene().getWindow().sizeToScene(); 
-            }
-
-        } catch (Exception e) {
-            System.err.println("Failed to load keypad layout: " + activeProfile.keypadLayout);
-            e.printStackTrace();
-        }
-
-        loadProtocolDictionary("src/main/resources/com/emech/mp1802emulator/config/Protocol.ini", activeProfile.protocolProfile);
+        loadProtocolDictionary("config/Protocol.ini", activeProfile.protocolProfile);
         
         if (cpu != null) {
             cpu.reset();
@@ -793,49 +755,7 @@ public class ConsoleController {
         // 1. Hot-Swap the Main Keypad FXML
         if (selectedKeypad != null && !selectedKeypad.isEmpty()) {
             activeProfile.keypadLayout = selectedKeypad; // FIX: Save keypad choice back to profile!
-            try {
-                // Clear ghost hooks
-                line1LCD = null; line2LCD = null; lblProfileName = null; btnConfig = null;
-                powerLight = null; mainTimerRunning = null;
-                if (gameClockLed != null) gameClockLed = null;
-                if (shotClockLed != null) shotClockLed = null;
-                
-                javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("ui/keypads/" + selectedKeypad));
-                loader.setController(this);
-                javafx.scene.layout.Pane newKeypad = loader.load();
-                
-                // Replace the old keypad with the new one inside the clipping container
-                keypadContainer.getChildren().clear();
-                keypadContainer.getChildren().add(newKeypad);
-
-                double kHeight = newKeypad.getPrefHeight();
-                double kWidth = newKeypad.getPrefWidth();
-                keypadContainer.setPrefSize(kWidth, kHeight);
-
-                // If the drawer is currently open, instantly slide the new keypad up 75%
-                if (masterLayout.getChildren().contains(configDrawer)) {
-                    keypadContainer.setPrefHeight(kHeight * 0.25);
-                    newKeypad.setTranslateY(-(kHeight * 0.75));
-                } else {
-                    newKeypad.setTranslateY(0);
-                }
-
-                // Bind your custom Keypad UI elements
-                if (lblProfileName != null) lblProfileName.setText(activeProfile.name);
-                if (btnConfig != null) btnConfig.setOnAction(e -> toggleDrawer());
-
-                if (masterLayout.getScene() != null) {
-                    masterLayout.getScene().getWindow().sizeToScene(); 
-                }
-                
-                // Rebind the standard layout hooks
-                if (lblProfileName != null) lblProfileName.setText(activeProfile.name);
-                if (btnConfig != null) btnConfig.setOnAction(e -> toggleDrawer());
-                
-            } catch (Exception e) {
-                System.err.println("Failed to hot-swap keypad: " + selectedKeypad);
-                e.printStackTrace();
-            }
+            loadKeypadFxml(selectedKeypad);
         }
         
         // 2. Override the active profile's paths and respawn windows
@@ -897,11 +817,17 @@ public class ConsoleController {
     }
  
     // --- PROTOCOL DICTIONARY LOADER ---
-    private void loadProtocolDictionary(String filename, String profile) {
+    private void loadProtocolDictionary(String resourcePath, String profile) {
         gbwDictionary.clear();
         boolean inProfile = false;
-        
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+
+        java.io.InputStream is = getClass().getResourceAsStream(resourcePath);
+        if (is == null) {
+            System.err.println("Failed to find Protocol dictionary on classpath: " + resourcePath);
+            return;
+        }
+
+        try (BufferedReader br = new BufferedReader(new java.io.InputStreamReader(is, java.nio.charset.StandardCharsets.UTF_8))) {
             String line;
             while ((line = br.readLine()) != null) {
                 line = line.trim();
@@ -1095,22 +1021,117 @@ public class ConsoleController {
                 shotClockLed.setId(scOn ? auxLedColor + "-led-on" : auxLedColor + "-led-off");
             }
             
-            // Console Keypad LEDs (Always Red)
-            if (powerLight != null) powerLight.setId("red-led-on");
+            // Console Keypad LEDs (Color auto-detected from FXML id prefix, defaulting to red)
+            if (powerLight != null) powerLight.setId(powerLedColor + "-led-on");
             if (mainTimerRunning != null) {
-                mainTimerRunning.setId(gcOn ? "red-led-on" : "red-led-off");
+                mainTimerRunning.setId(gcOn ? mainPanelLedColor + "-led-on" : mainPanelLedColor + "-led-off");
             }
             
             if (btnRun != null) btnRun.setDisable(gcOn);
             if (btnStop != null) btnStop.setDisable(!gcOn);
         });
     }
+
+    /**
+     * Loads a keypad FXML into keypadContainer, clears detached controller hooks,
+     * auto-wires matrix buttons by userData ("col,row"), and syncs panel LED colors.
+     */
+    private void loadKeypadFxml(String keypadFilename) {
+        line1LCD = null;
+        line2LCD = null;
+        lblProfileName = null;
+        btnConfig = null;
+        powerLight = null;
+        mainTimerRunning = null;
+        gameClockLed = null;
+        shotClockLed = null;
+
+        try {
+            java.net.URL keypadUrl = getClass().getResource("ui/keypads/" + keypadFilename);
+            if (keypadUrl == null) {
+                System.err.println("UI ERROR: Could not find keypad FXML at path: 'ui/keypads/" + keypadFilename + "'");
+                return;
+            }
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(keypadUrl);
+            loader.setController(this);
+
+            Pane newKeypad = loader.load();
+            wireMatrixButtons(newKeypad);
+
+            powerLedColor = extractLedColor(powerLight, "red");
+            mainPanelLedColor = extractLedColor(mainTimerRunning, "red");
+
+            keypadContainer.getChildren().clear();
+            keypadContainer.getChildren().add(newKeypad);
+
+            double kHeight = newKeypad.getPrefHeight();
+            double kWidth = newKeypad.getPrefWidth();
+            keypadContainer.setPrefSize(kWidth, kHeight);
+
+            if (masterLayout.getChildren().contains(configDrawer)) {
+                keypadContainer.setPrefHeight(kHeight * 0.25);
+                newKeypad.setTranslateY(-(kHeight * 0.75));
+            } else {
+                newKeypad.setTranslateY(0);
+            }
+
+            if (lblProfileName != null && activeProfile != null) {
+                lblProfileName.setText(activeProfile.name);
+            }
+            if (btnConfig != null) {
+                btnConfig.setOnAction(e -> toggleDrawer());
+            }
+
+            if (masterLayout.getScene() != null) {
+                masterLayout.getScene().getWindow().sizeToScene();
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to load keypad layout: " + keypadFilename);
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Recursively attaches press/release handlers to any Button whose userData is "col,row".
+     * Allows FXML layouts (and included sub-blocks) to omit repetitive onMousePressed/Released attributes.
+     */
+    private void wireMatrixButtons(javafx.scene.Parent root) {
+        if (root == null) return;
+        for (javafx.scene.Node node : root.getChildrenUnmodifiable()) {
+            if (node instanceof Button btn) {
+                Object data = btn.getUserData();
+                if (data instanceof String coords && coords.matches("\\d+,\\d+")) {
+                    if (btn.getOnMousePressed() == null) {
+                        btn.setOnMousePressed(this::handleMatrixPress);
+                    }
+                    if (btn.getOnMouseReleased() == null) {
+                        btn.setOnMouseReleased(this::handleMatrixRelease);
+                    }
+                }
+            } else if (node instanceof javafx.scene.Parent childParent) {
+                wireMatrixButtons(childParent);
+            }
+        }
+    }
+
+    private String extractLedColor(Circle led, String defaultColor) {
+        if (led != null) {
+            String cssId = led.getId();
+            if (cssId != null && cssId.contains("-led-")) {
+                return cssId.split("-led-")[0];
+            }
+        }
+        return defaultColor;
+    }
     
     private void spawnHandheldWindows() {
         try {
-            // Close existing handhelds
+            // Close existing handhelds and clear stale handheld hooks
             if (gcStage != null && gcStage.isShowing()) gcStage.close();
             if (pcStage != null && pcStage.isShowing()) pcStage.close();
+            btnRun = null;
+            btnStop = null;
+            runningLight = null;
             
             // --- MAIN TIMER (GAME CLOCK) HANDHELD ---
             if (activeProfile != null && !activeProfile.handheldMainTimer.equalsIgnoreCase("None")) {
@@ -1121,15 +1142,10 @@ public class ConsoleController {
                     javafx.fxml.FXMLLoader gcLoader = new javafx.fxml.FXMLLoader(mainUrl);
                     gcLoader.setController(this); 
                     javafx.scene.layout.Pane gcRoot = gcLoader.load();
+                    wireMatrixButtons(gcRoot);
                     
                     if (runningLight != null) {
-                        // Extract the base color from the FXML's CSS id (e.g., "green-led-on" -> "green")
-                        String cssId = runningLight.getId();
-                        if (cssId != null && cssId.contains("-led-")) {
-                            mainLedColor = cssId.split("-led-")[0];
-                        } else {
-                            mainLedColor = "red"; // Fallback
-                        }
+                        mainLedColor = extractLedColor(runningLight, "red");
                         gameClockLed = runningLight; 
                         runningLight = null; 
                     }
@@ -1151,15 +1167,10 @@ public class ConsoleController {
                     javafx.fxml.FXMLLoader pcLoader = new javafx.fxml.FXMLLoader(auxUrl);
                     pcLoader.setController(this);
                     javafx.scene.layout.Pane pcRoot = pcLoader.load();
+                    wireMatrixButtons(pcRoot);
                     
                     if (runningLight != null) {
-                        // Extract the base color from the FXML's CSS id
-                        String cssId = runningLight.getId();
-                        if (cssId != null && cssId.contains("-led-")) {
-                            auxLedColor = cssId.split("-led-")[0];
-                        } else {
-                            auxLedColor = "red"; // Fallback
-                        }
+                        auxLedColor = extractLedColor(runningLight, "red");
                         shotClockLed = runningLight;
                         runningLight = null;
                     }

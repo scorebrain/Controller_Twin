@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+
+<!-- Standard 1990s MP 3x4 Numeric Keypad (cols 4-6, rows 0-3); auto-wired by userData -->
+<Group xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_1990s_Digits.fxml" />
+        <Button userData="4,3" styleClass="key-btn" layoutX="360.0" layoutY="322.0" text="CLEAR" />
+        <Button userData="6,3" styleClass="key-btn" layoutX="476.0" layoutY="322.0" text="ENTER" />
+    </children>
+</Group>

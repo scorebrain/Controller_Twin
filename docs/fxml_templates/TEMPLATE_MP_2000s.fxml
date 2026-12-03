@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Starter Template: 2000s CX4/CX5 MP 37-Key Console (696x526) -->
+<Pane styleClass="keypad-basic-gray"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
+      prefWidth="696"
+      prefHeight="526">
+    <children>
+
+        <!-- Shared 2000s CX4/CX5 MP Chrome & Standard ETN Numeric Keypad -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_2000s.fxml" />
+
+        <!-- Sport Titles & LCD Text (keep fx:id="line1LCD"/"line2LCD" in this file) -->
+        <Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-text-sport" layoutX="300.0" layoutY="113.0" text="S P O R T" />
+        <Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-text-sport-smaller" layoutX="300.0" layoutY="127.5" text="SUBTITLE  •  VARIANT" />
+        <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="52.0" text="LINE 1 123456789" />
+        <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="71.0" text="LINE 2 987654321" />
+
+        <!-- Left Block: Cols 0..3 x Rows 0..3 (X=45.75, 107.25, 168.75, 230.25; Y=120.75, 182.25, 255.75, 329.25) -->
+        <Button userData="0,0" styleClass="key-btn" layoutX="45.75"  layoutY="120.75" wrapText="true" text="SET&#10;CLOCK" />
+        <Button userData="1,0" styleClass="key-btn" layoutX="107.25" layoutY="120.75" wrapText="true" text="SET&#10;CLOCK&#10;.1 SEC" />
+        <Button userData="2,0" styleClass="key-btn" layoutX="168.75" layoutY="120.75" wrapText="true" text=".1 SEC&#10;ON /&#10;OFF" />
+        <Button userData="3,0" styleClass="key-btn" layoutX="230.25" layoutY="120.75" wrapText="true" text="CLOCK&#10;UP /&#10;DOWN" />
+
+        <Button userData="0,1" styleClass="key-btn" layoutX="45.75"  layoutY="182.25" wrapText="true" text="KEY 0,1" />
+        <Button userData="1,1" styleClass="key-btn" layoutX="107.25" layoutY="182.25" wrapText="true" text="AUTO&#10;HORN" />
+        <Button userData="2,1" styleClass="key-btn" layoutX="168.75" layoutY="182.25" wrapText="true" text="TIME&#10;OF&#10;DAY" />
+        <Button userData="3,1" styleClass="key-btn" layoutX="230.25" layoutY="182.25" wrapText="true" text="TIME&#10;OUT&#10;TIMER" />
+
+        <Button userData="0,2" styleClass="key-btn" layoutX="45.75"  layoutY="255.75" wrapText="true" text="SET&#10;GUEST&#10;SCORE" />
+        <Button userData="1,2" styleClass="key-btn" layoutX="107.25" layoutY="255.75" wrapText="true" text="SET&#10;HOME&#10;SCORE" />
+        <Button userData="2,2" styleClass="key-btn" layoutX="168.75" layoutY="255.75" wrapText="true" text="KEY 2,2" />
+        <Button userData="3,2" styleClass="key-btn" layoutX="230.25" layoutY="255.75" wrapText="true" text="KEY 3,2" />
+
+        <Button userData="0,3" styleClass="key-btn" layoutX="45.75"  layoutY="329.25" wrapText="true" text="KEY 0,3" />
+        <Button userData="1,3" styleClass="key-btn" layoutX="107.25" layoutY="329.25" wrapText="true" text="KEY 1,3" />
+        <Button userData="2,3" styleClass="key-btn" layoutX="168.75" layoutY="329.25" wrapText="true" text="KEY 2,3" />
+        <Button userData="3,3" styleClass="key-btn" layoutX="230.25" layoutY="329.25" wrapText="true" text="KEY 3,3" />
+
+        <!-- Right Column (7): Y=144.75, 206.25, 267.75, 329.25 -->
+        <Button userData="7,0" styleClass="key-btn" layoutX="591.75" layoutY="144.75" wrapText="true" text="KEY 7,0" />
+        <Button userData="7,1" styleClass="key-btn" layoutX="591.75" layoutY="206.25">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl, lbl-tight" text="NEW&#10;GAME" />
+                    <Label styleClass="key-options-pill" text="OPTIONS" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="7,2" styleClass="key-btn" layoutX="591.75" layoutY="267.75" wrapText="true" text="KEY 7,2" />
+        <Button userData="7,3" styleClass="key-btn" layoutX="591.75" layoutY="329.25" wrapText="true" text="KEY 7,3" />
+
+        <!-- Bottom Row (4) -->
+        <Button userData="0,4" styleClass="key-btn" layoutX="45.75"  layoutY="402.75" wrapText="true" text="GUEST&#10;SCORE&#10;+1" />
+        <Button userData="2,4" styleClass="key-btn" layoutX="182.25" layoutY="402.75" wrapText="true" text="HOME&#10;SCORE&#10;+1" />
+        <Button userData="4,4" styleClass="key-btn" layoutX="318.75" layoutY="402.75">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl" text="POSS" />
+                    <fx:include source="/com/emech/mp1802emulator/ui/components/Poss_Arrow_Icons.fxml" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="6,4" styleClass="key-btn"              layoutX="455.25" layoutY="402.75" wrapText="true" text="HORN" />
+        <Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="591.75" layoutY="402.75" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" />
+
+        <!-- Configuration Drawer Controls (keep fx:id="btnConfig"/"lblProfileName" in this file) -->
+        <Button fx:id="btnConfig" styleClass="button-config" layoutX="484.0" layoutY="500.0" text="Config" />
+        <Label fx:id="lblProfileName" prefWidth="320.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
+               styleClass="keypad-text-description" layoutX="160.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
+
+    </children>
+</Pane>

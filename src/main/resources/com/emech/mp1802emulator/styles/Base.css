@@ -21,6 +21,32 @@
 #red-led-on    { -fx-fill: radial-gradient(center 50% 50%, radius 50%, salmon, firebrick); }
 #green-led-off { -fx-fill: radial-gradient(center 50% 50%, radius 50%, darkgreen, black); }
 #green-led-on  { -fx-fill: radial-gradient(center 50% 50%, radius 50%, greenyellow, forestgreen); }
+#amber-led-off { -fx-fill: radial-gradient(center 50% 50%, radius 50%, #664200, black); }
+#amber-led-on  { -fx-fill: radial-gradient(center 50% 50%, radius 50%, #ffe680, #ff9900); }
+
+/* Shared Split-Key Graphic Containers */
+.key-split {
+    -fx-alignment: center;
+    -fx-spacing: 1.5;
+}
+.key-split-tight {
+    -fx-alignment: center;
+    -fx-spacing: 0.5;
+}
+.key-divider {
+    -fx-pref-width: 45;
+    -fx-max-width: 45;
+    -fx-pref-height: 1.5;
+    -fx-min-height: 1.5;
+    -fx-max-height: 1.5;
+}
+.key-divider-short {
+    -fx-pref-width: 34;
+    -fx-max-width: 34;
+    -fx-pref-height: 1.5;
+    -fx-min-height: 1.5;
+    -fx-max-height: 1.5;
+}
 
 #green-power-light-off {
     -fx-fill: radial-gradient(center 50% 50%, radius 50%, darkgreen, black);

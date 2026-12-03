@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable pure-graphic housing for 1990s Timemark 170x270 wired handhelds -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Rectangle width="152.0" height="254.0" arcHeight="7.0" arcWidth="6.0" layoutX="9.0" layoutY="7.0" fill="#e6e7e8" />
+        <Label prefWidth="150.0" prefHeight="9.0" alignment="CENTER" wrapText="true"
+               styleClass="hh-text-blue-smaller" layoutX="10.0" layoutY="250.0" text="ELECTRO-MECH SCOREBOARD CO." />
+        <Circle layoutX="85.0" layoutY="26.0" radius="9.5" fill="#bcbec0" />
+    </children>
+</Group>

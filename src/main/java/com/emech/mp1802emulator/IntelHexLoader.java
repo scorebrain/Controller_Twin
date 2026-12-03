@@ -25,7 +25,7 @@ public class IntelHexLoader {
     public static void load(String filename, int[] memory) throws Exception {
         
         // 1. Request the file from the Java Classpath, relative to this class's package
-        java.io.InputStream is = IntelHexLoader.class.getResourceAsStream("firmware/" + filename);
+        java.io.InputStream is = openFirmwareStream(filename);
         if (is == null) {
             throw new java.io.FileNotFoundException("Could not find HEX file in classpath: " + filename);
         }
@@ -56,5 +56,39 @@ public class IntelHexLoader {
                 }
             }
         }
+    }
+
+    /**
+     * Opens a firmware resource from the classpath, falling back across common
+     * filename case variants so case-sensitive filesystems handle mixed casing.
+     */
+    private static java.io.InputStream openFirmwareStream(String filename) {
+        if (filename == null || filename.isBlank()) {
+            return null;
+        }
+
+        for (String candidate : buildCaseCandidates(filename.trim())) {
+            java.io.InputStream is = IntelHexLoader.class.getResourceAsStream("firmware/" + candidate);
+            if (is != null) {
+                return is;
+            }
+        }
+        return null;
+    }
+
+    private static String[] buildCaseCandidates(String filename) {
+        java.util.LinkedHashSet<String> candidates = new java.util.LinkedHashSet<>();
+        candidates.add(filename);
+        candidates.add(filename.toUpperCase(java.util.Locale.ROOT));
+        candidates.add(filename.toLowerCase(java.util.Locale.ROOT));
+
+        int dotIndex = filename.lastIndexOf('.');
+        if (dotIndex > 0) {
+            String stem = filename.substring(0, dotIndex);
+            String ext = filename.substring(dotIndex);
+            candidates.add(stem.toUpperCase(java.util.Locale.ROOT) + ext.toLowerCase(java.util.Locale.ROOT));
+            candidates.add(stem.toLowerCase(java.util.Locale.ROOT) + ext.toUpperCase(java.util.Locale.ROOT));
+        }
+        return candidates.toArray(new String[0]);
     }
 }

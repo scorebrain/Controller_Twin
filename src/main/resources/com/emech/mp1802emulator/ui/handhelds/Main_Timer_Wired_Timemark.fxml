@@ -4,34 +4,28 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.shape.Polygon?>
-<?import javafx.scene.shape.SVGPath?>
 
-<Pane styleClass="handheld-basic-gray" 
-      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
-	  stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
+<Pane styleClass="handheld-basic-gray"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
       prefWidth="170"
-      prefHeight="270"	  >
+      prefHeight="270">
     <children>
-	
-		<!-- Background Graphics -->
-		<Rectangle width="152.0" height="254.0" arcHeight="7.0" arcWidth="6.0" layoutX="9.0" layoutY="7.0" fill="#e6e7e8" />
-		<Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
-			styleClass="hh-text-blue" layoutX="10.0" layoutY="186.0" text="GAME CLOCK" />
-		<Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
-			styleClass="hh-text-blue" layoutX="10.0" layoutY="198.0" text="WIRED CONTROLLER" />
-		<Label prefWidth="150.0" prefHeight="9.0" alignment="CENTER" wrapText="true"
-			styleClass="hh-text-blue-smaller" layoutX="10.0" layoutY="250.0" text="ELECTRO-MECH SCOREBOARD CO." />
-		
-		<!-- RUNNING LED -->
-		<Circle layoutX="85.0" layoutY="26.0" radius="9.5" fill="bcbec0" />
-		<Circle id="red-led-on" fx:id="runningLight" layoutX="85.0" layoutY="26.0" radius="7.55" />
-		
-		<!-- Middle Button = START / STOP -->
-		<Circle layoutX="85.0" layoutY="142.0" radius="15.5" fill="54565a" />
-		<Circle layoutX="85.0" layoutY="142.0" radius="13.5" fill="414042" />
-		<Button userData="7,4" styleClass="button-hh-round, button-hh-black" layoutX="72.0" layoutY="129.0" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-	</children>
+
+        <!-- Shared 1990s Handheld Housing -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Chrome_1990s.fxml" />
+
+        <!-- Labels & RUNNING LED -->
+        <Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="hh-text-blue" layoutX="10.0" layoutY="186.0" text="GAME CLOCK" />
+        <Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="hh-text-blue" layoutX="10.0" layoutY="198.0" text="WIRED CONTROLLER" />
+        <Circle id="red-led-on" fx:id="runningLight" layoutX="85.0" layoutY="26.0" radius="7.55" mouseTransparent="true" />
+
+        <!-- Middle Button = START / STOP -->
+        <Circle layoutX="85.0" layoutY="142.0" radius="15.5" fill="#54565a" mouseTransparent="true" />
+        <Circle layoutX="85.0" layoutY="142.0" radius="13.5" fill="#414042" mouseTransparent="true" />
+        <Button userData="7,4" styleClass="button-hh-round, button-hh-black" layoutX="72.0" layoutY="129.0" />
+
+    </children>
 </Pane>

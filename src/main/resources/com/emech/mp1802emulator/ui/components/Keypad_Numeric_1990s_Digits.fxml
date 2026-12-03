@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+
+<!-- Standard 1990s MP 10 Digit Keys (7-9, 4-6, 1-3, 0); auto-wired by userData -->
+<Group xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Button userData="4,0" styleClass="key-btn, key-btn-number" layoutX="360.0" layoutY="148.0" text="7" />
+        <Button userData="5,0" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="148.0" text="8" />
+        <Button userData="6,0" styleClass="key-btn, key-btn-number" layoutX="476.0" layoutY="148.0" text="9" />
+
+        <Button userData="4,1" styleClass="key-btn, key-btn-number" layoutX="360.0" layoutY="206.0" text="4" />
+        <Button userData="5,1" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="206.0" text="5" />
+        <Button userData="6,1" styleClass="key-btn, key-btn-number" layoutX="476.0" layoutY="206.0" text="6" />
+
+        <Button userData="4,2" styleClass="key-btn, key-btn-number" layoutX="360.0" layoutY="264.0" text="1" />
+        <Button userData="5,2" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="264.0" text="2" />
+        <Button userData="6,2" styleClass="key-btn, key-btn-number" layoutX="476.0" layoutY="264.0" text="3" />
+
+        <Button userData="5,3" styleClass="key-btn, key-btn-number" layoutX="418.0" layoutY="322.0" text="0" />
+    </children>
+</Group>

@@ -1,214 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.shape.Polygon?>
-<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<Pane styleClass="keypad-basic-gray" 
-      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+<Pane styleClass="keypad-basic-gray"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
       prefWidth="696"
-      prefHeight="526"	  >
+      prefHeight="526">
     <children>
-	
-		<fx:include source="/com/emech/mp1802emulator/ui/components/Emech_Logo_2017.fxml"
-            layoutX="167.2504" layoutY="57.0019" />
-			
-		<!-- Main Outline -->
-		<SVGPath content="M667.5026,77.9993h-114.0003v1.4993h114.0003c5.7891,0,10.5022,4.7096,10.5022,10.4987v390c0,5.7891-4.7096,10.4987-10.5022,10.4987H28.501c-5.7891,0-10.5022-4.7096-10.5022-10.4987V30.0003c0-5.7891,4.7096-10.4987,10.5022-10.4987h279.0018c5.7891,0,10.5022,4.7096,10.5022,10.4987v30.0003c0,10.7527,8.7489,19.5016,19.4981,19.5016h6.0008v-1.4993h-6.0008c-9.9413,0-17.9988-8.0575-17.9988-17.9988v-30.0003c0-6.6005-5.401-12.0015-12.0015-12.0015H28.501c-6.6005,0-12.0015,5.401-12.0015,12.0015v450.0006c0,6.6005,5.401,12.0015,12.0015,12.0015h639.0016c6.6005,0,12.0015-5.401,12.0015-12.0015V90.0008c0-6.6005-5.401-12.0015-12.0015-12.0015Z" fill="#222222"/>
-		
-		<!-- Title Outline -->
-		<SVGPath content="M667.5026,17.9988h-329.9995c-6.6005,0-12.0015,5.401-12.0015,12.0015v30.0003c0,6.6005,5.401,12.0015,12.0015,12.0015h4.5015v-1.4993h-4.5015c-5.7891,0-10.4987-4.7096-10.4987-10.4987v-30.0003c0-5.7891,4.7096-10.4987,10.4987-10.4987h329.9995c5.7891,0,10.5022,4.7096,10.5022,10.4987v30.0003c0,5.7891-4.7096,10.4987-10.5022,10.4987h-112.501v1.4993h112.501c6.6005,0,12.0015-5.401,12.0015-12.0015v-30.0003c0-6.6005-5.401-12.0015-12.0015-12.0015Z" fill="#222222"/>
-		
-		<!-- LCD Outline -->
-		<SVGPath content="M541.5007,37.5003h-185.9989c-7.4436,0-13.5008,6.0572-13.5008,13.5008v47.999c0,7.4436,6.0572,13.5008,13.5008,13.5008h185.9989c7.4436,0,13.5008-6.0572,13.5008-13.5008v-47.999c0-7.4436-6.0572-13.5008-13.5008-13.5008ZM553.5022,99.0002c0,6.6181-5.3834,12.0015-12.0015,12.0015h-185.9989c-6.6181,0-11.998-5.3834-11.998-12.0015v-47.999c0-6.6181,5.3834-12.0015,11.998-12.0015h185.9989c6.6181,0,12.0015,5.3834,12.0015,12.0015v47.999Z" fill="#222222"/>
-		
-		<!-- LCD Area -->
-		<Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.5" layoutY="48.0"  />
-		<Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="52.0" text="LINE 1 123456789" />
-		<Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="71.0" text="LINE 2 987654321" />
-		
-		<!-- 0,0 through 3,0 [SET CLOCK], etc. -->
-		<Button userData="0,0" styleClass="key-btn" layoutX="45.75" layoutY="120.75" wrapText="true" text="SET&#10;CLOCK" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="1,0" styleClass="key-btn" layoutX="107.25" layoutY="120.75" wrapText="true" text="SET&#10;CLOCK&#10;.1 SEC" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="2,0" styleClass="key-btn" layoutX="168.75" layoutY="120.75" wrapText="true" text=".1 SEC&#10;ON /&#10;OFF" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="3,0" styleClass="key-btn" layoutX="230.25" layoutY="120.75" wrapText="true" text="CLOCK&#10;UP /&#10;DOWN" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- 0,1 through 3,1 [SHOT CLOCKS], etc. -->
-		<Button userData="0,1" styleClass="key-btn" layoutX="45.75" layoutY="182.25" wrapText="true" text="SHOT&#10;CLOCKS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="1,1" styleClass="key-btn" layoutX="107.25" layoutY="182.25" wrapText="true" text="AUTO&#10;HORN" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="2,1" styleClass="key-btn" layoutX="168.75" layoutY="182.25" wrapText="true" text="TIME&#10;OF&#10;DAY" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="3,1" styleClass="key-btn" layoutX="230.25" layoutY="182.25" wrapText="true" text="TIME&#10;OUT&#10;TIMER" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- 0,2 through 3,2 [SET GUEST SCORE], etc. -->
-		<Button userData="0,2" styleClass="key-btn" layoutX="45.75" layoutY="255.75" wrapText="true" text="SET&#10;GUEST&#10;SCORE" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="1,2" styleClass="key-btn" layoutX="107.25" layoutY="255.75" wrapText="true" text="SET&#10;HOME&#10;SCORE" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<Button userData="2,2" styleClass="key-btn" layoutX="168.75" layoutY="255.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text" layoutX="171.0" layoutY="262.5" text="PLAYER" />
-		<Rectangle width="45" height="1.5" arcHeight="1.5" arcWidth="1.5" layoutX="175.75" layoutY="279.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-gray-smaller" layoutX="171.0" layoutY="281.0" text="MATCH" />
-		<Rectangle width="35" height="1.5" arcHeight="0.75" arcWidth="0.75" layoutX="180.75" layoutY="295.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-gray-smaller" layoutX="171.0" layoutY="296.0" text="GAME" />
-		
-		<Button userData="3,2" styleClass="key-btn" layoutX="230.25" layoutY="255.75" wrapText="true" text="PLAYER&#10;FOUL" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- 0,3 through 3,3 [TEAM FOULS], etc. -->
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-even-smaller" layoutX="48.0" layoutY="316.5" text="GUEST" />
-		<Button userData="0,3" styleClass="key-btn" layoutX="45.75" layoutY="329.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-even-smaller" layoutX="48.0" layoutY="332.5" text="TEAM" />
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-even-smaller" layoutX="48.0" layoutY="343.5" text="FOULS" />
-		<Rectangle width="45" height="1.5" arcHeight="1.5" arcWidth="1.5" layoutX="52.75" layoutY="358.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-gray-even-smaller" layoutX="48.0" layoutY="360.5" text="POINTS" />
-		<Rectangle width="32" height="1.5" arcHeight="0.75" arcWidth="0.75" layoutX="59.25" layoutY="372.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-gray-even-smaller" layoutX="48.0" layoutY="372.5" text="WON" />
-		
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-even-smaller" layoutX="109.5" layoutY="316.5" text="HOME" />
-		<Button userData="1,3" styleClass="key-btn" layoutX="107.25" layoutY="329.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-even-smaller" layoutX="109.5" layoutY="332.5" text="TEAM" />
-		<Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-even-smaller" layoutX="109.5" layoutY="343.5" text="FOULS" />
-		<Rectangle width="45" height="1.5" arcHeight="1.5" arcWidth="1.5" layoutX="114.25" layoutY="358.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-gray-even-smaller" layoutX="109.5" layoutY="360.5" text="POINTS" />
-		<Rectangle width="32" height="1.5" arcHeight="0.75" arcWidth="0.75" layoutX="120.75" layoutY="372.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-gray-even-smaller" layoutX="109.5" layoutY="372.5" text="WON" />
-		
-		<Button userData="2,3" styleClass="key-btn" layoutX="168.75" layoutY="329.25" wrapText="true" text="GUEST&#10;BONUS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="3,3" styleClass="key-btn" layoutX="230.25" layoutY="329.25" wrapText="true" text="HOME&#10;BONUS" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- 4,0 through 6,0 == [7] [8] [9] -->
-		<Button userData="4,0" styleClass="key-btn" layoutX="357.75" layoutY="144.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="360.0" layoutY="148.0" text="7" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="360.0" layoutY="178.0" text="A B C" />
-		
-		<Button userData="5,0" styleClass="key-btn" layoutX="419.25" layoutY="144.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="421.5" layoutY="148.0" text="8" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="421.5" layoutY="178.0" text="D E F" />
-		
-		<Button userData="6,0" styleClass="key-btn" layoutX="480.75" layoutY="144.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="483.0" layoutY="148.0" text="9" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="483.0" layoutY="178.0" text="G H I" />
-		
-		<!-- 4,1 through 6,1 == [4] [5] [6] -->
-		<Button userData="4,1" styleClass="key-btn" layoutX="357.75" layoutY="206.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="360.0" layoutY="209.5" text="4" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="360.0" layoutY="239.5" text="J K L" />
-		
-		<Button userData="5,1" styleClass="key-btn" layoutX="419.25" layoutY="206.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="421.5" layoutY="209.5" text="5" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="421.5" layoutY="239.5" text="M N O" />
-		
-		<Button userData="6,1" styleClass="key-btn" layoutX="480.75" layoutY="206.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="483.0" layoutY="209.5" text="6" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="483.0" layoutY="239.5" text="P Q R" />
-		
-		<!-- 4,2 through 6,2 == [1] [2] [3] -->
-		<Button userData="4,2" styleClass="key-btn" layoutX="357.75" layoutY="267.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="360.0" layoutY="271.0" text="1" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="360.0" layoutY="301.0" text="S T U" />
-		
-		<Button userData="5,2" styleClass="key-btn" layoutX="419.25" layoutY="267.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="421.5" layoutY="271.0" text="2" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="421.5" layoutY="301.0" text="V W X" />
-		
-		<Button userData="6,2" styleClass="key-btn" layoutX="480.75" layoutY="267.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="483.0" layoutY="271.0" text="3" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="483.0" layoutY="301.0" text="Y Z" />
-		
-		<!-- 4,3 through 6,3 == [CLEAR] [0] [ENTER] -->
-		<Button userData="4,3" styleClass="key-btn" layoutX="357.75" layoutY="329.25" wrapText="true" text="CLEAR" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<Button userData="5,3" styleClass="key-btn" layoutX="419.25" layoutY="329.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.10"
-			styleClass="button-text-number" layoutX="421.5" layoutY="332.5" text="0" />
-		<Label prefWidth="54.0" prefHeight="15.0" alignment="CENTER" wrapText="true" mouseTransparent="true" scaleX="1.15"
-			styleClass="button-text-ETN-character" layoutX="421.5" layoutY="362.5" text="&#38; - . !" />
-		
-		<Button userData="6,3" styleClass="key-btn" layoutX="480.75" layoutY="329.25" wrapText="true" text="ENTER" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- 7,0 through 7,3 == Right Column -->
-		<Button userData="7,0" styleClass="key-btn" layoutX="591.75" layoutY="144.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true" lineSpacing="-2.0"
-			styleClass="button-text-smaller" layoutX="594.0" layoutY="147.0" text="SET&#10;GUEST&#10;TIME&#10;OUTS" />
-		
-		<Button userData="7,1" styleClass="key-btn" layoutX="591.75" layoutY="206.25" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text" layoutX="594.0" layoutY="208.5" text="NEW&#10;GAME" />
-		<Rectangle width="46.0" height="15.25" arcHeight="6.0" arcWidth="6.0" layoutX="598.0" layoutY="243.0" fill="#011e41" mouseTransparent="true" />
-		<Label prefWidth="54.0" prefHeight="36.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text-white" layoutX="594.0" layoutY="232.5" text="OPTIONS" />
-		
-		<Button userData="7,2" styleClass="key-btn" layoutX="591.75" layoutY="267.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="54.0" alignment="CENTER" wrapText="true" mouseTransparent="true" lineSpacing="-2.0"
-			styleClass="button-text-smaller" layoutX="594.0" layoutY="270.0" text="SET&#10;HOME&#10;TIME&#10;OUTS" />
-		
-		<Button userData="7,3" styleClass="key-btn" layoutX="591.75" layoutY="329.25" wrapText="true" text="QTR /&#10;PERIOD&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<!-- 0,4 through 7,4 [SCORE +1], etc. -->
-		<Button userData="0,4" styleClass="key-btn" layoutX="45.75" layoutY="402.75" wrapText="true" text="GUEST&#10;SCORE&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="2,4" styleClass="key-btn" layoutX="182.25" layoutY="402.75" wrapText="true" text="HOME&#10;SCORE&#10;+1" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="4,4" styleClass="key-btn" layoutX="318.75" layoutY="402.75" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Label prefWidth="54.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="button-text" layoutX="321.0" layoutY="412.0" text="POSS" />
-		<fx:include source="/com/emech/mp1802emulator/ui/components/Poss_Arrow_Icons.fxml"
-            layoutX="328.9517" layoutY="431.0952" />
-		<Button userData="6,4" styleClass="key-btn" layoutX="455.25" layoutY="402.75" wrapText="true" text="HORN" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		<Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="591.75" layoutY="402.75" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" onMousePressed="#handleMatrixPress" onMouseReleased="#handleMatrixRelease" />
-		
-		<Label prefWidth="100.0" prefHeight="60.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-id" layoutX="540.0" layoutY="15.0" text="SCOREBOARD&#10;CONTROL&#10;CONSOLE" />
-		<Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-sport" layoutX="300.0" layoutY="113.0" text="B A S K E T B A L L" />
-		<Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-sport-smaller" layoutX="300.0" layoutY="127.5" text="VOLLEYBALL  •  WRESTLING" />
-		<Label prefWidth="244.5" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-contact" layoutX="44.25" layoutY="78.0" text="72 Industrial Blvd.  •  Wrightsville, GA  31096" />
-		<Label prefWidth="296.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-			styleClass="keypad-text-contact" layoutX="200.0" layoutY="470.0" text="www.electro-mech.com  •  800-445-7846" />
-			
-		<!-- Configuration Drawer Button -->
-		<Rectangle width="60.0" height="1.5" layoutX="86.0" layoutY="507.0" fill="#222222" />
-		<Rectangle width="40.0" height="1.5" layoutX="106.0" layoutY="512.0" fill="#222222" />
-		<Rectangle width="60.0" height="1.5" layoutX="550.0" layoutY="507.0" fill="#222222" />
-		<Rectangle width="40.0" height="1.5" layoutX="550.0" layoutY="512.0" fill="#222222" />
-		<Button fx:id="btnConfig" styleClass="button-config" layoutX="484.0" layoutY="500.0" text="Config"/>
-		<Label fx:id="lblProfileName" prefWidth="320.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
-			styleClass="keypad-text-description" layoutX="160.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
-		
-	</children>
+
+        <!-- Shared 2000s CX4/CX5 MP Chrome & ETN Numeric Keypad -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_2000s.fxml" />
+
+        <!-- Sport Titles & LCD Text -->
+        <Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-text-sport" layoutX="300.0" layoutY="113.0" text="B A S K E T B A L L" />
+        <Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-text-sport-smaller" layoutX="300.0" layoutY="127.5" text="VOLLEYBALL  •  WRESTLING" />
+        <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="52.0" text="LINE 1 123456789" />
+        <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="71.0" text="LINE 2 987654321" />
+
+        <!-- Left Columns (0 - 3), Row 0: Main Timer -->
+        <Button userData="0,0" styleClass="key-btn" layoutX="45.75"  layoutY="120.75" wrapText="true" text="SET&#10;CLOCK" />
+        <Button userData="1,0" styleClass="key-btn" layoutX="107.25" layoutY="120.75" wrapText="true" text="SET&#10;CLOCK&#10;.1 SEC" />
+        <Button userData="2,0" styleClass="key-btn" layoutX="168.75" layoutY="120.75" wrapText="true" text=".1 SEC&#10;ON /&#10;OFF" />
+        <Button userData="3,0" styleClass="key-btn" layoutX="230.25" layoutY="120.75" wrapText="true" text="CLOCK&#10;UP /&#10;DOWN" />
+
+        <!-- Left Columns (0 - 3), Row 1: Secondary Timer -->
+        <Button userData="0,1" styleClass="key-btn" layoutX="45.75"  layoutY="182.25" wrapText="true" text="SHOT&#10;CLOCKS" />
+        <Button userData="1,1" styleClass="key-btn" layoutX="107.25" layoutY="182.25" wrapText="true" text="AUTO&#10;HORN" />
+        <Button userData="2,1" styleClass="key-btn" layoutX="168.75" layoutY="182.25" wrapText="true" text="TIME&#10;OF&#10;DAY" />
+        <Button userData="3,1" styleClass="key-btn" layoutX="230.25" layoutY="182.25" wrapText="true" text="TIME&#10;OUT&#10;TIMER" />
+
+        <!-- Left Columns (0 - 3), Row 2: Scores + Player Match/Game + Player Foul -->
+        <Button userData="0,2" styleClass="key-btn" layoutX="45.75"  layoutY="255.75" wrapText="true" text="SET&#10;GUEST&#10;SCORE" />
+        <Button userData="1,2" styleClass="key-btn" layoutX="107.25" layoutY="255.75" wrapText="true" text="SET&#10;HOME&#10;SCORE" />
+        <Button userData="2,2" styleClass="key-btn" layoutX="168.75" layoutY="255.75">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl" text="PLAYER" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl, lbl-gray, lbl-xs, lbl-tight" text="MATCH" />
+                    <Region styleClass="key-divider-short" />
+                    <Label styleClass="key-lbl, lbl-gray, lbl-xs, lbl-tight" text="GAME" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="3,2" styleClass="key-btn" layoutX="230.25" layoutY="255.75" wrapText="true" text="PLAYER&#10;FOUL" />
+
+        <!-- Left Columns (0 - 3), Row 3: Team Fouls / Points Won + Bonus -->
+        <Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="key-lbl, lbl-xs" layoutX="48.0" layoutY="316.5" text="GUEST" />
+        <Button userData="0,3" styleClass="key-btn" layoutX="45.75" layoutY="329.25">
+            <graphic>
+                <VBox styleClass="key-split-tight">
+                    <Label styleClass="key-lbl, lbl-xs, lbl-tight" text="TEAM&#10;FOULS" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl, lbl-gray, lbl-2xs, lbl-tight" text="POINTS" />
+                    <Region styleClass="key-divider-short" />
+                    <Label styleClass="key-lbl, lbl-gray, lbl-2xs, lbl-tight" text="WON" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Label prefWidth="54.0" prefHeight="12.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="key-lbl, lbl-xs" layoutX="109.5" layoutY="316.5" text="HOME" />
+        <Button userData="1,3" styleClass="key-btn" layoutX="107.25" layoutY="329.25">
+            <graphic>
+                <VBox styleClass="key-split-tight">
+                    <Label styleClass="key-lbl, lbl-xs, lbl-tight" text="TEAM&#10;FOULS" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl, lbl-gray, lbl-2xs, lbl-tight" text="POINTS" />
+                    <Region styleClass="key-divider-short" />
+                    <Label styleClass="key-lbl, lbl-gray, lbl-2xs, lbl-tight" text="WON" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="2,3" styleClass="key-btn" layoutX="168.75" layoutY="329.25" wrapText="true" text="GUEST&#10;BONUS" />
+        <Button userData="3,3" styleClass="key-btn" layoutX="230.25" layoutY="329.25" wrapText="true" text="HOME&#10;BONUS" />
+
+        <!-- Right Column (7) -->
+        <Button userData="7,0" styleClass="key-btn, lbl-sm, lbl-tight" layoutX="591.75" layoutY="144.75" wrapText="true" text="SET&#10;GUEST&#10;TIME&#10;OUTS" />
+        <Button userData="7,1" styleClass="key-btn" layoutX="591.75" layoutY="206.25">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl, lbl-tight" text="NEW&#10;GAME" />
+                    <Label styleClass="key-options-pill" text="OPTIONS" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="7,2" styleClass="key-btn, lbl-sm, lbl-tight" layoutX="591.75" layoutY="267.75" wrapText="true" text="SET&#10;HOME&#10;TIME&#10;OUTS" />
+        <Button userData="7,3" styleClass="key-btn" layoutX="591.75" layoutY="329.25" wrapText="true" text="QTR /&#10;PERIOD&#10;+1" />
+
+        <!-- Bottom Row (4) -->
+        <Button userData="0,4" styleClass="key-btn" layoutX="45.75"  layoutY="402.75" wrapText="true" text="GUEST&#10;SCORE&#10;+1" />
+        <Button userData="2,4" styleClass="key-btn" layoutX="182.25" layoutY="402.75" wrapText="true" text="HOME&#10;SCORE&#10;+1" />
+        <Button userData="4,4" styleClass="key-btn" layoutX="318.75" layoutY="402.75">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl" text="POSS" />
+                    <fx:include source="/com/emech/mp1802emulator/ui/components/Poss_Arrow_Icons.fxml" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="6,4" styleClass="key-btn"              layoutX="455.25" layoutY="402.75" wrapText="true" text="HORN" />
+        <Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="591.75" layoutY="402.75" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" />
+
+        <!-- Configuration Drawer Controls -->
+        <Button fx:id="btnConfig" styleClass="button-config" layoutX="484.0" layoutY="500.0" text="Config" />
+        <Label fx:id="lblProfileName" prefWidth="320.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
+               styleClass="keypad-text-description" layoutX="160.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
+
+    </children>
 </Pane>

@@ -53,6 +53,61 @@
     -fx-max-width: 26px;
     -fx-max-height: 26px;
 }
+/* Composable Key Graphic Labels & Dividers (Preferred for new FXMLs) */
+.key-divider, .key-divider-short {
+    -fx-background-color: #011e41;
+    -fx-background-radius: 1;
+}
+.key-lbl {
+    -fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #011e41;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}
+.lbl-red   { -fx-text-fill: #a32035; }
+.lbl-green { -fx-text-fill: #4a8b2c; }
+.lbl-gray  { -fx-text-fill: #54565a; }
+.lbl-white { -fx-text-fill: #ffffff; }
+.lbl-sm    { -fx-font-size: 11px; }
+.lbl-xs    { -fx-font-size: 10px; }
+.lbl-2xs   { -fx-font-size: 9px; }
+.lbl-tight { -fx-line-spacing: -2; -fx-padding: 0; }
+
+.key-options-pill {
+    -fx-pref-width: 46;
+    -fx-pref-height: 15;
+    -fx-background-color: #011e41;
+    -fx-background-radius: 6;
+    -fx-font-family: "Barlow";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: #ffffff;
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+.key-etn-digit {
+    -fx-font-family: "Libre Franklin";
+    -fx-font-weight: bold;
+    -fx-font-size: 21px;
+    -fx-text-fill: #011e41;
+    -fx-alignment: center;
+    -fx-padding: 0;
+    -fx-line-spacing: -2;
+    -fx-scale-x: 1.10;
+}
+.key-etn-chars {
+    -fx-font-family: "Libre Franklin";
+    -fx-font-weight: bold;
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #011e41;
+    -fx-alignment: center;
+    -fx-padding: 0;
+    -fx-scale-x: 1.15;
+}
+
+/* Legacy Button Text Classes (retained for existing FXML compatibility) */
 .button-text {
 	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
 	-fx-font-weight: bold;
@@ -119,14 +174,6 @@
     -fx-text-fill: #4a8b2c;
     -fx-text-alignment: center;
     -fx-padding: 0;
-}
-.button-text-red {
-	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */
-	-fx-font-weight: bold;
-    -fx-font-size: 12px;
-    -fx-text-fill: #a32035;
-    -fx-text-alignment: center;
-    -fx-padding: 1;
 }
 .button-text-red-half {
 	-fx-font-family: "Barlow"; /* Originally Franklin Gothic Demi */

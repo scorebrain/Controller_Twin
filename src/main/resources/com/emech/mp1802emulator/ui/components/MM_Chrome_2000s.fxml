@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable pure-graphic chrome for 2000s CX4/CX5 MM 408x360 consoles -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Emech_Logo_2017.fxml"
+                    layoutX="95.9853" layoutY="25.4987" scaleX="0.71481" scaleY="0.71481" />
+
+        <!-- Sport Badge Frame & Static Contact Text -->
+        <Rectangle width="138.0" height="54.0" arcHeight="15.0" arcWidth="15.0" layoutX="249.0" layoutY="15.0" fill="#222222" />
+        <Rectangle width="135.0" height="51.0" arcHeight="12.0" arcWidth="12.0" layoutX="250.5" layoutY="16.5" fill="#898a8d" />
+        <Label prefWidth="132.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-id-mm" layoutX="252.0" layoutY="53.5" text="Scoreboard Control Console" />
+        <Label prefWidth="132.0" prefHeight="10.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-contact-mm" layoutX="252.0" layoutY="70.0" text="800-445-7846" />
+        <Label prefWidth="120.0" prefHeight="8.0" alignment="CENTER" wrapText="true"
+               styleClass="keypad-text-contact-mm" layoutX="143.0" layoutY="308.0" text="www.electro-mech.com" />
+
+        <!-- Console Power LED Label & Bezel -->
+        <Label prefWidth="90.0" prefHeight="12.0" alignment="CENTER" wrapText="true"
+               styleClass="key-lbl" layoutX="51.0" layoutY="44.5" text="Console Power" />
+        <Rectangle width="11.0" height="1.5" arcHeight="1.5" arcWidth="1.5" layoutX="138.25" layoutY="51.75" fill="#011e41" />
+        <Circle layoutX="156.0" layoutY="52.5" radius="7.5" fill="#011e41" />
+
+        <!-- Footer Accent Bars -->
+        <Rectangle width="40.0" height="1.5" layoutX="12.0" layoutY="336.0" fill="#222222" />
+        <Rectangle width="24.0" height="1.5" layoutX="28.0" layoutY="341.0" fill="#222222" />
+        <Rectangle width="40.0" height="1.5" layoutX="356.0" layoutY="336.0" fill="#222222" />
+        <Rectangle width="24.0" height="1.5" layoutX="356.0" layoutY="341.0" fill="#222222" />
+    </children>
+</Group>
