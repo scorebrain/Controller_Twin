@@ -24,9 +24,13 @@ public class EmulatorProfile {
     public int selectSwitchJ6Pins = 0;
     public boolean selectSwitchClosed = false; // true = UP/ON, false = DOWN/OFF
     public String[] jumperText = new String[8];
+    public String customDisplayName = null;
 
     @Override
     public String toString() {
-        return name + " (" + hexFile + ")";
+        if (customDisplayName != null) {
+            return customDisplayName;
+        }
+        return name + " [" + hexFile + "]";
     }
 }

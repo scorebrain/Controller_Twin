@@ -150,6 +150,7 @@ public class ConsoleController {
     
     private boolean[] currentJumperStates = new boolean[8];
     private boolean currentSwitchState = false;
+    private int stagedSwitchJ6Pin = 0;
     
     private javafx.scene.Group[] jumperHitboxes;
     private javafx.scene.Group[] jumperCovers;
@@ -546,8 +547,11 @@ public class ConsoleController {
                 final int pin = i;
                 if (jumperHitboxes[pin] != null) {
                     jumperHitboxes[pin].setOnMouseClicked(e -> {
-                        currentJumperStates[pin] = !currentJumperStates[pin];
-                        if (jumperCovers[pin] != null) jumperCovers[pin].setVisible(currentJumperStates[pin]);
+                        boolean newState = !currentJumperStates[pin];
+                        setStagedJumperState(pin, newState);
+                        if (stagedSwitchJ6Pin == pin + 1) {
+                            setStagedSwitchState(newState);
+                        }
                     });
                     jumperHitboxes[pin].setCursor(javafx.scene.Cursor.HAND);
                 }
@@ -556,9 +560,11 @@ public class ConsoleController {
             // Bind click events for the MM-136 toggle switch
             if (grpSwitchContainer != null) {
                 grpSwitchContainer.setOnMouseClicked(e -> {
-                    currentSwitchState = !currentSwitchState;
-                    if (grpSwitchOn != null) grpSwitchOn.setVisible(currentSwitchState);
-                    if (grpSwitchOff != null) grpSwitchOff.setVisible(!currentSwitchState);
+                    boolean newState = !currentSwitchState;
+                    setStagedSwitchState(newState);
+                    if (stagedSwitchJ6Pin >= 1 && stagedSwitchJ6Pin <= 8) {
+                        setStagedJumperState(stagedSwitchJ6Pin - 1, newState);
+                    }
                 });
                 grpSwitchContainer.setCursor(javafx.scene.Cursor.HAND);
             }
@@ -605,10 +611,21 @@ public class ConsoleController {
         }
     }
     
+    private void setStagedJumperState(int pin, boolean closed) {
+        currentJumperStates[pin] = closed;
+        if (jumperCovers[pin] != null) {
+            jumperCovers[pin].setVisible(closed);
+        }
+    }
+
+    private void setStagedSwitchState(boolean closed) {
+        currentSwitchState = closed;
+        if (grpSwitchOn != null) grpSwitchOn.setVisible(closed);
+        if (grpSwitchOff != null) grpSwitchOff.setVisible(!closed);
+    }
+
     private void toggleSwitchGraphic() {
-        currentSwitchState = !currentSwitchState;
-        if (grpSwitchOn != null) grpSwitchOn.setVisible(currentSwitchState);
-        if (grpSwitchOff != null) grpSwitchOff.setVisible(!currentSwitchState);
+        setStagedSwitchState(!currentSwitchState);
     }
 
     private void loadProfileVisualsToDrawer(EmulatorProfile p) {
@@ -617,22 +634,21 @@ public class ConsoleController {
         // 1. Stage the Jumpers
         for (int i = 0; i < 8; i++) {
             int bitPosition = 7 - i; // Inverts so J6-1 is Bit 7, J6-8 is Bit 0
-            currentJumperStates[i] = (p.optionJumpers & (1 << bitPosition)) != 0;
-            
-            if (jumperCovers[i] != null) jumperCovers[i].setVisible(currentJumperStates[i]);
+            setStagedJumperState(i, (p.optionJumpers & (1 << bitPosition)) != 0);
             if (jumperLabels[i] != null) {
                 jumperLabels[i].setText(p.jumperText[i] != null ? p.jumperText[i] : "J6-" + (i+1) + " Unused");
             }
         }
         
         // 2. Stage the Switch
-        currentSwitchState = p.selectSwitchClosed;
+        stagedSwitchJ6Pin = p.selectSwitchJ6Pins;
         boolean hasSwitch = (p.selectSwitchJ6Pins > 0);
         
         if (grpSwitchContainer != null) grpSwitchContainer.setVisible(hasSwitch);
         if (hasSwitch) {
-            if (grpSwitchOn != null) grpSwitchOn.setVisible(currentSwitchState);
-            if (grpSwitchOff != null) grpSwitchOff.setVisible(!currentSwitchState);
+            setStagedSwitchState(p.selectSwitchClosed);
+        } else {
+            currentSwitchState = p.selectSwitchClosed;
         }
     }
     
@@ -782,20 +798,21 @@ public class ConsoleController {
         } else {
             // Open Drawer: Force drawer visuals to match the COMMITTED OS state
             if (activeProfile != null) {
-                
-                // Find the pristine template to select in the combobox
-                EmulatorProfile template = null;
-                for (EmulatorProfile prof : availableProfiles) {
-                    if (prof.sectionId.equals(activeProfile.sectionId)) {
-                        template = prof;
-                        break;
+                if (cboSoftwareProfile != null) {
+                    cboSoftwareProfile.getItems().setAll(availableProfiles);
+                    if (isProfileModified(activeProfile)) {
+                        EmulatorProfile customEntry = cloneProfile(activeProfile);
+                        customEntry.customDisplayName = formatModifiedFirmwareLabel(activeProfile.hexFile);
+                        cboSoftwareProfile.getItems().add(0, customEntry);
+                        cboSoftwareProfile.getSelectionModel().select(customEntry);
+                    } else {
+                        EmulatorProfile template = findTemplateBySectionId(activeProfile.sectionId);
+                        if (template != null) {
+                            cboSoftwareProfile.getSelectionModel().select(template);
+                        }
                     }
                 }
-                
-                if (cboSoftwareProfile != null && template != null) {
-                    cboSoftwareProfile.getSelectionModel().select(template);
-                }
-                
+
                 // Stage the graphics to match the ACTIVE (mutated) state, NOT the template!
                 loadProfileVisualsToDrawer(activeProfile);
                 
@@ -816,6 +833,38 @@ public class ConsoleController {
         }
     }
  
+    private EmulatorProfile findTemplateBySectionId(String sectionId) {
+        if (sectionId == null) return null;
+        for (EmulatorProfile prof : availableProfiles) {
+            if (sectionId.equals(prof.sectionId)) {
+                return prof;
+            }
+        }
+        return null;
+    }
+
+    private boolean isProfileModified(EmulatorProfile profile) {
+        if (profile == null) return false;
+        EmulatorProfile template = findTemplateBySectionId(profile.sectionId);
+        if (template == null) return false;
+        if (profile.optionJumpers != template.optionJumpers) return true;
+        return profile.selectSwitchJ6Pins > 0 && profile.selectSwitchClosed != template.selectSwitchClosed;
+    }
+
+    private static String formatModifiedFirmwareLabel(String hexFile) {
+        String baseName = (hexFile != null && !hexFile.isBlank())
+                ? hexFile.replaceFirst("(?i)\\.hex$", "")
+                : "Unknown";
+        return "** Firmware: [" + baseName + "] **";
+    }
+
+    private String getActiveProfileDisplayLabel() {
+        if (activeProfile == null) return "";
+        return isProfileModified(activeProfile)
+                ? formatModifiedFirmwareLabel(activeProfile.hexFile)
+                : activeProfile.name;
+    }
+
     // --- PROTOCOL DICTIONARY LOADER ---
     private void loadProtocolDictionary(String resourcePath, String profile) {
         gbwDictionary.clear();
@@ -1076,7 +1125,7 @@ public class ConsoleController {
             }
 
             if (lblProfileName != null && activeProfile != null) {
-                lblProfileName.setText(activeProfile.name);
+                lblProfileName.setText(getActiveProfileDisplayLabel());
             }
             if (btnConfig != null) {
                 btnConfig.setOnAction(e -> toggleDrawer());
