@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable pure-graphic chrome for 2007 Strategy MM 408x360 consoles -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <!-- Outer Border -->
+        <Rectangle width="392.0" height="308.0" layoutX="8.0" layoutY="8.0" fill="#023f88" />
+        <Rectangle width="388.0" height="304.0" layoutX="10.0" layoutY="10.0" fill="#d2d9d9" />
+
+        <!-- 2007 Electro-Mech Logo (flush with GUEST +10 / GUEST +1 pair x=22.5..140.5) -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Emech_Logo_2007.fxml"
+                    layoutX="81.5" layoutY="45.0" scaleX="0.63145" scaleY="0.63145" />
+
+        <!-- Website URL centered between Row 1 and Row 2 -->
+        <Label prefWidth="200.0" prefHeight="16.0" alignment="CENTER"
+               styleClass="keypad-mm-text-12b" layoutX="104.0" layoutY="225.5" text="www.electro-mech.com" />
+
+        <!-- Power LED Bezel -->
+        <Circle layoutX="204.0" layoutY="25.0" radius="7.0" fill="#023f88" />
+
+        <!-- Footer Accent Bars -->
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="12.0" layoutY="335.0" fill="#023f88" />
+        <Rectangle width="24.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="28.0" layoutY="342.0" fill="#023f88" />
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="356.0" layoutY="335.0" fill="#023f88" />
+        <Rectangle width="24.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="356.0" layoutY="342.0" fill="#023f88" />
+    </children>
+</Group>

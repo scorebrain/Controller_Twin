@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable pure-graphic chrome for 2007 Strategy MP 696x526 consoles -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <!-- 2007 Electro-Mech Logo (centered over left 4 button columns x=46..280) -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Emech_Logo_2007.fxml"
+                    layoutX="163.0" layoutY="55.0" />
+
+        <!-- LCD Bezel & Background -->
+        <Rectangle width="212.0" height="66.0" layoutX="342.0" layoutY="43.0" fill="#023f88" />
+        <Rectangle width="208.0" height="62.0" layoutX="344.0" layoutY="45.0" fill="#d2d9d9" />
+        <Rectangle id="lcd-rectangle" width="200.0" height="54.0" layoutX="348.0" layoutY="49.0" />
+
+        <!-- Bottom Boilerplate Box (flush with outer button columns x=46..652) -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Boilerplate_2007.fxml"
+                    layoutX="46.0" layoutY="475.0" />
+
+        <!-- Footer Accent Bars -->
+        <Rectangle width="60.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="86.0" layoutY="506.0" fill="#023f88" />
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="106.0" layoutY="513.0" fill="#023f88" />
+        <Rectangle width="60.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="550.0" layoutY="506.0" fill="#023f88" />
+        <Rectangle width="40.0" height="2.0" arcHeight="1.0" arcWidth="1.0" layoutX="550.0" layoutY="513.0" fill="#023f88" />
+    </children>
+</Group>

@@ -105,3 +105,13 @@
     -fx-font-size: 12px;
     -fx-background-color: #000000;
 }
+
+/* 2007 Strategy MP Keypad Footer Boilerplate */
+.keypad-boilerplate-2007 {
+    -fx-font-family: "Libre Franklin";
+    -fx-font-size: 9.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #010101;
+    -fx-text-alignment: center;
+    -fx-padding: 0;
+}

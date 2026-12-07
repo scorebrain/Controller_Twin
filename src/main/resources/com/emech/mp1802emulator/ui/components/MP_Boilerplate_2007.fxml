@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Rectangle?>
+
+<!-- Reusable 2007 Strategy MP keypad boilerplate footer (606 x 16, flush with outer button columns) -->
+<Group mouseTransparent="true"
+       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Rectangle width="606.0" height="16.0" fill="TRANSPARENT" stroke="#010101" strokeWidth="1.0" />
+        <Label prefWidth="606.0" prefHeight="16.0" alignment="CENTER"
+               styleClass="keypad-boilerplate-2007"
+               text="Electro-Mech Scoreboard Co.   •   72 Industrial Blvd.   •   Wrightsville, GA  31096   •   www.electro-mech.com   •   800-445-7846" />
+    </children>
+</Group>
