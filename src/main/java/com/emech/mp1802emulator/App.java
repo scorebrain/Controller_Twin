@@ -21,6 +21,7 @@ public class App extends Application {
         stage.setTitle("Electro-Mech MP/MM Scoreboard Control Console Emulator");
         stage.setScene(scene);
         stage.setOnCloseRequest(event -> {
+            controller.shutdown();
             javafx.application.Platform.exit();
             System.exit(0);
         });

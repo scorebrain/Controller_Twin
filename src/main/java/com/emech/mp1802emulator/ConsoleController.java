@@ -203,22 +203,12 @@ public class ConsoleController {
             } else {
                 System.err.println("PHYSICAL HARDWARE: Failed to open COM3. Ensure no other apps are using it.");
             }
-
-            // Add a shutdown hook to release the port when the app closes
-            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-                if (comPort != null && comPort.isOpen()) {
-                    comPort.closePort();
-                    System.out.println("COM3 port released.");
-                }
-                if (cpu != null && activeProfile != null) {
-                    ensureNvramDir();
-                    cpu.saveNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
-                    System.out.println("Hardware NVRAM state preserved.");
-                }
-            }));
         } else {
             System.out.println("PHYSICAL HARDWARE: RS-232 output is disabled.");
         }
+
+        // Always preserve NVRAM (and release any open COM port) on JVM shutdown
+        Runtime.getRuntime().addShutdownHook(new Thread(this::shutdown));
         // -------------------------------------------
         
         Arrays.fill(addressState, -1);
@@ -424,6 +414,7 @@ public class ConsoleController {
                         case "HardwarePlatform": currentProfile.hardwarePlatform = val; break;
                         case "HexFile": currentProfile.hexFile = val; break;
                         case "ReleaseDate": currentProfile.releaseDate = val; break;
+                        case "RetireDate":
                         case "RetireData": currentProfile.retireDate = val; break;
                         case "SportType": currentProfile.sportType = val; break;
                         case "KeypadLayout": currentProfile.keypadLayout = val; break;
@@ -659,10 +650,7 @@ public class ConsoleController {
         isCpuPaused = true; 
 
         // 2. Save NVRAM of the outgoing profile
-        if (activeProfile != null && cpu != null) {
-            ensureNvramDir();
-            cpu.saveNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
-        }
+        saveActiveNvram();
         //activeProfile = p;
         
         // 3. Template vs. Instance Routing
@@ -1241,6 +1229,30 @@ public class ConsoleController {
         updateHandheldLEDs(isGameClockOn, isShotClockOn);
     }
     
+    private boolean shutdownCompleted = false;
+
+    public synchronized void shutdown() {
+        if (shutdownCompleted) return;
+        shutdownCompleted = true;
+        isCpuPaused = true;
+        if (comPort != null && comPort.isOpen()) {
+            comPort.closePort();
+            System.out.println("COM port released.");
+        }
+        if (saveActiveNvram()) {
+            System.out.println("Hardware NVRAM state preserved.");
+        }
+    }
+
+    private boolean saveActiveNvram() {
+        if (cpu == null || activeProfile == null || activeProfile.protocolProfile == null) {
+            return false;
+        }
+        ensureNvramDir();
+        cpu.saveNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
+        return true;
+    }
+
     private void ensureNvramDir() {
         java.io.File dir = new java.io.File("nvram");
         if (!dir.exists()) {

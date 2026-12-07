@@ -9,13 +9,13 @@
 
 <Pane styleClass="keypad-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
+      stylesheets="/com/emech/mp1802emulator/styles/CX5.css"
       prefWidth="408"
       prefHeight="360">
     <children>
 
         <!-- Shared 2000s CX4/CX5 MM Chrome -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/MM_Chrome_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MM_Background_CX5.fxml" />
 
         <!-- Sport Badge Title -->
         <Label prefWidth="132.0" prefHeight="40.0" alignment="CENTER" wrapText="true" mouseTransparent="true" lineSpacing="-2.0"

@@ -8,44 +8,44 @@
 
 <Pane styleClass="handheld-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
+      stylesheets="/com/emech/mp1802emulator/styles/Time_Mark.css"
       prefWidth="170"
       prefHeight="270">
     <children>
 
         <!-- Shared 1990s Handheld Housing -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Chrome_1990s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Background_Time_Mark.fxml" />
 
         <!-- Labels & RUNNING LED -->
         <Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-               styleClass="hh-text-blue" layoutX="10.0" layoutY="224.0" text="SHOT TIMER" />
+               styleClass="hh-text-blue" layoutX="10.0" layoutY="224.0" text="DELAY OF GAME" />
         <Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
                styleClass="hh-text-blue" layoutX="10.0" layoutY="235.5" text="WIRED CONTROLLER" />
         <Circle id="red-led-on" fx:id="runningLight" layoutX="85.0" layoutY="26.0" radius="7.55" mouseTransparent="true" />
 
-        <!-- Top Button = RESET -->
+        <!-- Top Button = RESET 1 -->
         <Rectangle width="134.0" height="52.0" layoutX="18.0" layoutY="52.0" fill="#2e3192" mouseTransparent="true" />
         <Rectangle width="130.0" height="48.0" layoutX="20.0" layoutY="54.0" fill="#e6e7e8" mouseTransparent="true" />
         <Label prefWidth="130.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-               styleClass="hh-text-blue" layoutX="20.0" layoutY="54.0" text="RESET" />
+               styleClass="hh-text-blue" layoutX="20.0" layoutY="54.0" text="RESET 1" />
         <Circle layoutX="85.0" layoutY="84.0" radius="15.5" fill="#54565a" mouseTransparent="true" />
         <Circle layoutX="85.0" layoutY="84.0" radius="13.5" fill="#414042" mouseTransparent="true" />
         <Button userData="1,4" styleClass="button-hh-round, button-hh-black" layoutX="72.0" layoutY="71.0" />
 
-        <!-- Middle Button = RESET-OB / BLANK -->
+        <!-- Middle Button = RESET 2 -->
         <Rectangle width="134.0" height="52.0" layoutX="18.0" layoutY="110.0" fill="#2e3192" mouseTransparent="true" />
         <Rectangle width="130.0" height="48.0" layoutX="20.0" layoutY="112.0" fill="#e6e7e8" mouseTransparent="true" />
         <Label prefWidth="130.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-               styleClass="hh-text-blue" layoutX="20.0" layoutY="112.0" text="RESET-OB / BLANK" />
+               styleClass="hh-text-blue" layoutX="20.0" layoutY="112.0" text="RESET 2" />
         <Circle layoutX="85.0" layoutY="142.0" radius="15.5" fill="#54565a" mouseTransparent="true" />
         <Circle layoutX="85.0" layoutY="142.0" radius="13.5" fill="#414042" mouseTransparent="true" />
         <Button userData="3,4" styleClass="button-hh-round, button-hh-black" layoutX="72.0" layoutY="129.0" />
 
-        <!-- Bottom Button = PAUSE -->
+        <!-- Bottom Button = BLANK / UNBLANK -->
         <Rectangle width="134.0" height="52.0" layoutX="18.0" layoutY="168.0" fill="#ed1c24" mouseTransparent="true" />
         <Rectangle width="130.0" height="48.0" layoutX="20.0" layoutY="170.0" fill="#e6e7e8" mouseTransparent="true" />
         <Label prefWidth="130.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-               styleClass="hh-text-red" layoutX="20.0" layoutY="170.0" text="PAUSE" />
+               styleClass="hh-text-red" layoutX="20.0" layoutY="170.0" text="BLANK / UNBLANK" />
         <Circle layoutX="85.0" layoutY="200.0" radius="15.5" fill="#54565a" mouseTransparent="true" />
         <Circle layoutX="85.0" layoutY="200.0" radius="13.5" fill="#414042" mouseTransparent="true" />
         <Button userData="5,4" styleClass="button-hh-round, button-hh-black" layoutX="72.0" layoutY="187.0" />

@@ -10,13 +10,13 @@
 
 <Pane styleClass="keypad-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
+      stylesheets="/com/emech/mp1802emulator/styles/Time_Mark.css"
       prefWidth="408"
       prefHeight="360">
     <children>
 
         <!-- Shared 1990s MM Chrome -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/MM_Chrome_1990s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MM_Background_Time_Mark.fxml" />
 
         <!-- Dual-Sport Header -->
         <Label prefWidth="120.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"

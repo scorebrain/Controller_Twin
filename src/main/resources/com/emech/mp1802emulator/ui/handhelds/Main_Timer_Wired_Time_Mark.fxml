@@ -7,13 +7,13 @@
 
 <Pane styleClass="handheld-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
+      stylesheets="/com/emech/mp1802emulator/styles/Time_Mark.css"
       prefWidth="170"
       prefHeight="270">
     <children>
 
         <!-- Shared 1990s Handheld Housing -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Chrome_1990s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Background_Time_Mark.fxml" />
 
         <!-- Labels & RUNNING LED -->
         <Label prefWidth="150.0" prefHeight="10.0" alignment="CENTER" wrapText="true" mouseTransparent="true"

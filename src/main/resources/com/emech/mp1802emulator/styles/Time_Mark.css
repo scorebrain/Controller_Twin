@@ -48,6 +48,9 @@
     -fx-font-family: "Libre Franklin Black";
     -fx-font-weight: bold;
 }
+.key-btn-tight {
+    -fx-padding: 4 2 4 2;
+}
 
 .keypad-text-header {
 	-fx-font-family: "Libre Franklin";

@@ -6,7 +6,7 @@
 <!-- Standard 2000s CX4/CX5 MP 3x4 ETN Numeric Keypad (cols 4-6, rows 0-3); auto-wired by userData -->
 <Group xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
     <children>
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_Digits_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_Digits_CX5.fxml" />
         <Button userData="4,3" styleClass="key-btn" layoutX="357.75" layoutY="329.25" wrapText="true" text="CLEAR" />
         <Button userData="6,3" styleClass="key-btn" layoutX="480.75" layoutY="329.25" wrapText="true" text="ENTER" />
     </children>

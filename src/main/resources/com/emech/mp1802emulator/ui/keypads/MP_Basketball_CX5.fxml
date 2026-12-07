@@ -8,14 +8,14 @@
 
 <Pane styleClass="keypad-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
+      stylesheets="/com/emech/mp1802emulator/styles/CX5.css"
       prefWidth="696"
       prefHeight="526">
     <children>
 
         <!-- Shared 2000s CX4/CX5 MP Chrome & ETN Numeric Keypad -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_2000s.fxml" />
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Background_CX5.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_CX5.fxml" />
 
         <!-- Sport Titles & LCD Text -->
         <Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"

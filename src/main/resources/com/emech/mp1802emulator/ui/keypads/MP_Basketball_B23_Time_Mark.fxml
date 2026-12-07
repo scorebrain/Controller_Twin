@@ -7,14 +7,14 @@
 
 <Pane styleClass="keypad-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
+      stylesheets="/com/emech/mp1802emulator/styles/Time_Mark.css"
       prefWidth="696"
       prefHeight="526">
     <children>
 
         <!-- Shared 1990s MP Chrome & Numeric Keypad -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_1990s.fxml" />
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_1990s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Background_Time_Mark.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_Time_Mark.fxml" />
 
         <!-- Sport Title & LCD Text -->
         <Label prefWidth="316.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
@@ -69,7 +69,7 @@
         <Button userData="0,4" styleClass="key-btn"              layoutX="46.0"  layoutY="406.0" wrapText="true" text="GUEST&#10;SCORE&#10;+1" />
         <Button userData="2,4" styleClass="key-btn"              layoutX="162.0" layoutY="406.0" wrapText="true" text="HOME&#10;SCORE&#10;+1" />
         <Button userData="4,4" styleClass="key-btn"              layoutX="319.0" layoutY="406.0" wrapText="true" text="NEXT&#10;POSS" />
-        <Button userData="6,4" styleClass="key-btn"              layoutX="476.0" layoutY="406.0" wrapText="true" text="HORN&#10;ON /&#10;OFF" />
+        <Button userData="6,4" styleClass="key-btn"              layoutX="476.0" layoutY="406.0" wrapText="true" text="HORN" />
         <Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="592.0" layoutY="406.0" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" />
 
         <!-- Configuration Drawer Controls -->

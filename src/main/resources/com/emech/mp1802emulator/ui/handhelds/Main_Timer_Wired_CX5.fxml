@@ -8,13 +8,13 @@
 
 <Pane styleClass="handheld-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
+      stylesheets="/com/emech/mp1802emulator/styles/CX5.css"
       prefWidth="170"
       prefHeight="270">
     <children>
 
         <!-- Shared 2000s CX5 Handheld Housing -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Chrome_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Handheld_Background_CX5.fxml" />
 
         <!-- Title & RUNNING LED -->
         <Label prefWidth="85.5" prefHeight="16.0" alignment="CENTER" wrapText="true" lineSpacing="-2.0" mouseTransparent="true"

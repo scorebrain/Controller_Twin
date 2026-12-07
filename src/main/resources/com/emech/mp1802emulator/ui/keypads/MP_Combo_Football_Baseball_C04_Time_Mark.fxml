@@ -8,18 +8,18 @@
 
 <Pane styleClass="keypad-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/Nineties.css"
+      stylesheets="/com/emech/mp1802emulator/styles/Time_Mark.css"
       prefWidth="696"
       prefHeight="526">
     <children>
 
         <!-- Shared 1990s MP Chrome & Numeric Digit Keys -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_1990s.fxml" />
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_1990s_Digits.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Background_Time_Mark.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_Time_Mark_Digits.fxml" />
 
         <!-- Sport Title & LCD Text -->
         <Label prefWidth="316.0" prefHeight="18.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
-               styleClass="keypad-text-header" layoutX="290.0" layoutY="118.0" text="BASEBALL • SOFTBALL" />
+               styleClass="keypad-text-header" layoutX="290.0" layoutY="118.0" text="FOOTBALL  •  BASEBALL" />
         <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="52.5" text="LINE 1 123456789" />
         <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.0" layoutY="72.0" text="LINE 2 987654321" />
 
@@ -30,22 +30,22 @@
         <Button userData="3,0" styleClass="key-btn" layoutX="220.0" layoutY="96.0" wrapText="true" text="CLOCK&#10;UP /&#10;DOWN" />
 
         <!-- Left Columns (0 - 3), Row 1: Secondary Timer -->
-        <Button userData="0,1" styleClass="key-btn" layoutX="46.0"  layoutY="154.0" />
+        <Button userData="0,1" styleClass="key-btn" layoutX="46.0"  layoutY="154.0" wrapText="true" text="SET&#10;SC /&#10;DGT" />
         <Button userData="1,1" styleClass="key-btn" layoutX="104.0" layoutY="154.0" wrapText="true" text="AUTO&#10;HORN" />
         <Button userData="2,1" styleClass="key-btn" layoutX="162.0" layoutY="154.0" wrapText="true" text="TIME&#10;OF&#10;DAY" />
         <Button userData="3,1" styleClass="key-btn" layoutX="220.0" layoutY="154.0" wrapText="true" text="TIME&#10;OUT&#10;TIMER" />
 
-        <!-- Left Columns (0 - 3), Row 2: Set Batter, Runs, Hits, Errors -->
-        <Button userData="0,2" styleClass="key-btn" layoutX="46.0"  layoutY="238.0" wrapText="true" text="SET&#10;BATTER" />
-        <Button userData="1,2" styleClass="key-btn" layoutX="104.0" layoutY="238.0" wrapText="true" text="SET&#10;TOTAL&#10;RUNS" />
-        <Button userData="2,2" styleClass="key-btn" layoutX="162.0" layoutY="238.0" wrapText="true" text="SET&#10;TOTAL&#10;HITS" />
-        <Button userData="3,2" styleClass="key-btn" layoutX="220.0" layoutY="238.0" wrapText="true" text="SET&#10;TOTAL&#10;ERRORS" />
+        <!-- Left Columns (0 - 3), Row 2: Scores + To Go, Inning -->
+        <Button userData="0,2" styleClass="key-btn" layoutX="46.0"  layoutY="238.0" wrapText="true" text="SET&#10;GUEST&#10;SCORE" />
+        <Button userData="1,2" styleClass="key-btn" layoutX="104.0" layoutY="238.0" wrapText="true" text="SET&#10;HOME&#10;SCORE" />
+        <Button userData="2,2" styleClass="key-btn" layoutX="162.0" layoutY="238.0" wrapText="true" text="SET&#10;YARDS&#10;TO GO" />
+        <Button userData="3,2" styleClass="key-btn" layoutX="220.0" layoutY="238.0" wrapText="true" text="SET&#10;INN" />
 
-        <!-- Left Columns (0 - 3), Row 3: Increment Inning, Runs, Hits, Errors -->
-        <Button userData="0,3" styleClass="key-btn, lbl-tight" layoutX="46.0"  layoutY="322.0" wrapText="true" text="INC.&#10;INNING&#10;TOP/BOT" />
-        <Button userData="1,3" styleClass="key-btn"            layoutX="104.0" layoutY="322.0" wrapText="true" text="RUNS&#10;+1" />
-        <Button userData="2,3" styleClass="key-btn"            layoutX="162.0" layoutY="322.0" wrapText="true" text="HITS&#10;+1" />
-        <Button userData="3,3" styleClass="key-btn"            layoutX="220.0" layoutY="322.0" wrapText="true" text="ERRORS&#10;+1" />
+        <!-- Left Columns (0 - 3), Row 3: Ball, Strike, Out, Down -->
+        <Button userData="0,3" styleClass="key-btn" layoutX="46.0"  layoutY="322.0" wrapText="true" text="BALL&#10;+1" />
+        <Button userData="1,3" styleClass="key-btn" layoutX="104.0" layoutY="322.0" wrapText="true" text="STRIKE&#10;+1" />
+        <Button userData="2,3" styleClass="key-btn" layoutX="162.0" layoutY="322.0" wrapText="true" text="OUT&#10;+1" />
+        <Button userData="3,3" styleClass="key-btn" layoutX="220.0" layoutY="322.0" wrapText="true" text="DOWN" />
 
         <!-- Custom Split Keys on Numeric Bottom Corners -->
         <Button userData="4,3" styleClass="key-btn" layoutX="360.0" layoutY="322.0">
@@ -53,7 +53,7 @@
                 <VBox styleClass="key-split-tight">
                     <Label styleClass="key-lbl, lbl-tight" text="CLEAR" />
                     <Region styleClass="key-divider" />
-                    <Label styleClass="key-lbl, lbl-tight" text="FLASH&#10;HIT" />
+                    <Label styleClass="key-lbl, lbl-tight" text="FLASH&#10;ERRS" />
                 </VBox>
             </graphic>
         </Button>
@@ -62,21 +62,29 @@
                 <VBox styleClass="key-split-tight">
                     <Label styleClass="key-lbl, lbl-tight" text="ENTER" />
                     <Region styleClass="key-divider" />
-                    <Label styleClass="key-lbl, lbl-tight" text="FLASH&#10;ERROR" />
+                    <Label styleClass="key-lbl, lbl-tight" text="FLASH&#10;HITS" />
                 </VBox>
             </graphic>
         </Button>
 
         <!-- Right Column (7) -->
-        <Button userData="7,0" styleClass="key-btn"            layoutX="592.0" layoutY="148.0" wrapText="true" text="DIMMER" />
-        <Button userData="7,1" styleClass="key-btn"            layoutX="592.0" layoutY="206.0" wrapText="true" text="NEW&#10;GAME" />
-        <Button userData="7,2" styleClass="key-btn"            layoutX="592.0" layoutY="264.0" wrapText="true" text="SET&#10;RUNS /&#10;INNING" />
-        <Button userData="7,3" styleClass="key-btn, lbl-tight" layoutX="592.0" layoutY="322.0" wrapText="true" text="SET&#10;INNING&#10;TOP/BOT" />
+        <Button userData="7,0" styleClass="key-btn" layoutX="592.0" layoutY="148.0" wrapText="true" text="DIMMER" />
+        <Button userData="7,1" styleClass="key-btn" layoutX="592.0" layoutY="206.0" wrapText="true" text="NEW&#10;GAME" />
+        <Button userData="7,2" styleClass="key-btn" layoutX="592.0" layoutY="264.0" wrapText="true" text="GAME&#10;SELECT" />
+        <Button userData="7,3" styleClass="key-btn" layoutX="592.0" layoutY="322.0">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl" text="QTR" />
+                    <Region styleClass="key-divider" />
+                    <Label styleClass="key-lbl" text="INN" />
+                </VBox>
+            </graphic>
+        </Button>
 
         <!-- Bottom Row (4) -->
-        <Button userData="0,4" styleClass="key-btn"              layoutX="46.0"  layoutY="406.0" wrapText="true" text="BALL&#10;+1" />
-        <Button userData="2,4" styleClass="key-btn"              layoutX="162.0" layoutY="406.0" wrapText="true" text="STRIKE&#10;+1" />
-        <Button userData="4,4" styleClass="key-btn"              layoutX="319.0" layoutY="406.0" wrapText="true" text="OUT&#10;+1" />
+        <Button userData="0,4" styleClass="key-btn"              layoutX="46.0"  layoutY="406.0" wrapText="true" text="GUEST&#10;SCORE&#10;+1" />
+        <Button userData="2,4" styleClass="key-btn"              layoutX="162.0" layoutY="406.0" wrapText="true" text="HOME&#10;SCORE&#10;+1" />
+        <Button userData="4,4" styleClass="key-btn"              layoutX="319.0" layoutY="406.0" wrapText="true" text="NEXT&#10;POSS" />
         <Button userData="6,4" styleClass="key-btn"              layoutX="476.0" layoutY="406.0" wrapText="true" text="HORN&#10;ON /&#10;OFF" />
         <Button userData="7,4" styleClass="key-btn, key-btn-red" layoutX="592.0" layoutY="406.0" wrapText="true" text="CLOCK&#10;ON /&#10;OFF" />
 

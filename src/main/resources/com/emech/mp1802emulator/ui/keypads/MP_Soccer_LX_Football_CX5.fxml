@@ -8,14 +8,14 @@
 
 <Pane styleClass="keypad-basic-gray"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      stylesheets="/com/emech/mp1802emulator/styles/TwoThousands.css"
+      stylesheets="/com/emech/mp1802emulator/styles/CX5.css"
       prefWidth="696"
       prefHeight="526">
     <children>
 
         <!-- Shared 2000s CX4/CX5 MP Chrome & ETN Digit Keys -->
-        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Chrome_2000s.fxml" />
-        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_Digits_2000s.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Background_CX5.fxml" />
+        <fx:include source="/com/emech/mp1802emulator/ui/components/Keypad_Numeric_ETN_Digits_CX5.fxml" />
 
         <!-- Dual-Sport Title & LCD Text -->
         <Label prefWidth="100.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
@@ -91,7 +91,7 @@
         <Button userData="2,3" styleClass="key-btn" layoutX="168.75" layoutY="329.25">
             <graphic>
                 <VBox styleClass="key-split">
-                    <Label styleClass="key-lbl, lbl-green, lbl-xs, lbl-tight" text="HOME&#10;SHOTS +1" />
+                    <Label styleClass="key-lbl, lbl-green, lbl-xs, lbl-tight" text="HOME&#10;SAVES +1" />
                     <Region styleClass="key-divider" />
                     <Label styleClass="key-lbl, lbl-red, lbl-xs, lbl-tight" text="HOME&#10;TOL -1" />
                 </VBox>
