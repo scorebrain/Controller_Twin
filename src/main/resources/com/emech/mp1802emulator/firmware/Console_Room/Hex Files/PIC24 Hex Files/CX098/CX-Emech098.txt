@@ -1,0 +1,2 @@
+It refuses to start the clock (the clock can be set).
+This works with SLv98 which only allows a GM clone receive into a empty GM, or with an empty GM.

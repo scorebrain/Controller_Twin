@@ -45,7 +45,7 @@ public class ConsoleController {
     // --- THREAD SYNCHRONIZATION ---
     private volatile boolean isCpuPaused = true;
     
-    private Cosmac1802 cpu;
+    private volatile ScoreboardCpu cpu;
     private HashMap<String, String> gbwDictionary = new HashMap<>();
     private SerialPort comPort; // Add the hardware port variable
     private boolean enableHardwareCom = false; // Set to true when USB adapter is attached
@@ -189,7 +189,7 @@ public class ConsoleController {
         loadBundledFonts(); // Register custom fonts before any FXML/CSS loads
         
         cpu = new Cosmac1802();
-        cpu.controller = this;
+        cpu.setController(this);
         cpu.reset();
         
         // --- INITIALIZE PHYSICAL RS-232 HARDWARE ---
@@ -306,28 +306,37 @@ public class ConsoleController {
         // Start the CPU in a background daemon thread
         Thread cpuThread = new Thread(() -> {
             long startTime = System.nanoTime();
-            final double NS_PER_CYCLE = 4469.84;
-            long lastThrottleCheck = 0;
+            ScoreboardCpu activeCpu = cpu;
+            long startCycle = (activeCpu != null) ? activeCpu.getTotalCycles() : 0;
+            long lastThrottleCheck = startCycle;
             
             try {
                 while (true) {
-                    if (isCpuPaused) {
+                    ScoreboardCpu currentCpu = cpu;
+                    if (isCpuPaused || currentCpu == null) {
                         Thread.sleep(10); // Hold CPU in RESET state
                         // Reset the throttle clock so we don't hyper-speed when unpaused
-                        startTime = System.nanoTime(); 
-                        lastThrottleCheck = cpu.totalCycles;
+                        activeCpu = cpu;
+                        startTime = System.nanoTime();
+                        startCycle = (activeCpu != null) ? activeCpu.getTotalCycles() : 0;
+                        lastThrottleCheck = startCycle;
                         continue;
                     }
+
+                    if (currentCpu != activeCpu) {
+                        activeCpu = currentCpu;
+                        startTime = System.nanoTime();
+                        startCycle = activeCpu.getTotalCycles();
+                        lastThrottleCheck = startCycle;
+                    }
                     
-                    cpu.step();
+                    currentCpu.step();
                     
-                    // EF2 Hardware Oscillator: Toggle state every 2048 machine cycles
-                    cpu.ef2State = ((cpu.totalCycles / 2048) % 2 == 0) ? 1 : 0;
-                    
-                    // Self-correcting real-time throttle
-                    if (cpu.totalCycles - lastThrottleCheck >= 10000) {
-                        lastThrottleCheck = cpu.totalCycles;
-                        long expectedElapsedNs = (long) (cpu.totalCycles * NS_PER_CYCLE);
+                    // Self-correcting real-time throttle using the active CPU's clock rate
+                    long currentCycles = currentCpu.getTotalCycles();
+                    if (currentCycles - lastThrottleCheck >= currentCpu.getThrottleIntervalCycles()) {
+                        lastThrottleCheck = currentCycles;
+                        long expectedElapsedNs = (long) ((currentCycles - startCycle) * currentCpu.getNanosPerCycle());
                         long actualElapsedNs = System.nanoTime() - startTime;
                         long differenceNs = expectedElapsedNs - actualElapsedNs;
                         
@@ -679,33 +688,40 @@ public class ConsoleController {
         }
         
         activeProfile.optionJumpers = customJumpers; // Save to clone
-        
-        if (cpu != null) cpu.jumperState = ~customJumpers & 0xFF;
-        // --------------------------------------------------------
+
+        // Select the appropriate CPU emulator for this profile's HardwarePlatform
+        ScoreboardCpu targetCpu = createCpuForPlatform(activeProfile.hardwarePlatform);
+        targetCpu.setController(this);
+        targetCpu.reset();
+        targetCpu.clearMemory();
+        targetCpu.setOptionJumpers(customJumpers);
+
+        // Reset serial trace filter cache and panel/handheld LED state for the fresh boot
+        Arrays.fill(addressState, -1);
+        Arrays.fill(bankActive, false);
+        isGameClockOn = false;
+        isShotClockOn = false;
 
         loadKeypadFxml(activeProfile.keypadLayout);
 
         loadProtocolDictionary("config/Protocol.ini", activeProfile.protocolProfile);
-        
-        if (cpu != null) {
-            cpu.reset();
-            java.util.Arrays.fill(cpu.memory, 0); 
-            
-            // Check if the user requested a destructive cold boot
-            if (cbxColdReboot != null && cbxColdReboot.isSelected()) {
-                System.out.println("Forcing Cold Boot (Bypassing NVRAM).");
-                cbxColdReboot.setSelected(false);
-            } else {
-                cpu.loadNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
-            }
-            
-            try {
-                IntelHexLoader.load(activeProfile.hexFile, cpu.memory);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+
+        // Check if the user requested a destructive cold boot
+        if (cbxColdReboot != null && cbxColdReboot.isSelected()) {
+            System.out.println("Forcing Cold Boot (Bypassing NVRAM).");
+            cbxColdReboot.setSelected(false);
+        } else {
+            targetCpu.loadNVRAM("nvram/" + activeProfile.protocolProfile + ".nvram");
         }
-        
+
+        try {
+            targetCpu.loadFirmware(activeProfile.hexFile);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        this.cpu = targetCpu;
+
         spawnHandheldWindows();
         
         // --- FIX: Sync the Keypad / Handheld UI dropdowns to match the newly booted layout ---
@@ -839,10 +855,21 @@ public class ConsoleController {
         return profile.selectSwitchJ6Pins > 0 && profile.selectSwitchClosed != template.selectSwitchClosed;
     }
 
+    static ScoreboardCpu createCpuForPlatform(String hardwarePlatform) {
+        if (hardwarePlatform != null
+                && hardwarePlatform.toUpperCase().contains("PIC16C622A")) {
+            return new Pic16C622A();
+        }
+        return new Cosmac1802();
+    }
+
     private static String formatModifiedFirmwareLabel(String hexFile) {
-        String baseName = (hexFile != null && !hexFile.isBlank())
-                ? hexFile.replaceFirst("(?i)\\.hex$", "")
-                : "Unknown";
+        String fileName = (hexFile != null && !hexFile.isBlank()) ? hexFile : "Unknown";
+        int lastSlash = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
+        if (lastSlash >= 0 && lastSlash < fileName.length() - 1) {
+            fileName = fileName.substring(lastSlash + 1);
+        }
+        String baseName = fileName.replaceFirst("(?i)\\.hex$", "");
         return "** Firmware: [" + baseName + "] **";
     }
 
@@ -912,10 +939,11 @@ public class ConsoleController {
             if (data != null && !data.equals("?,?")) {
                 String[] coords = data.split(",");
                 if (coords.length == 2) {
-                    cpu.targetColumn = Integer.parseInt(coords[0]);
-                    cpu.targetRow = Integer.parseInt(coords[1]);
+                    int col = Integer.parseInt(coords[0]);
+                    int row = Integer.parseInt(coords[1]);
+                    cpu.pressKey(col, row);
                     System.out.printf("UI Thread: Button [%s] Pressed. Col:%d Row:%d\n", 
-                            btn.getText().replace("\n", " "), cpu.targetColumn, cpu.targetRow);
+                            btn.getText().replace("\n", " "), col, row);
                 }
             } else {
                 System.out.printf("UI Thread: Button [%s] Pressed, but coordinates are unmapped.\n", 
@@ -928,16 +956,13 @@ public class ConsoleController {
     @FXML
     public void handleMatrixRelease(MouseEvent event) {
         if (cpu != null) {
-            cpu.targetColumn = 0xFF;
-            cpu.targetRow = 0xFF;
+            cpu.releaseKey();
         }
     }
 
     private void triggerMatrix(int colIndex, int rowIndex) {
         if (cpu != null) {
-            cpu.targetColumn = colIndex; 
-            cpu.targetRow = rowIndex;    
-            cpu.printHit = true; 
+            cpu.pressKey(colIndex, rowIndex);
             // System.out.printf("UI Thread: Button Pressed. Col:%d Row:%d\n", colIndex, rowIndex);
         }
     }
@@ -945,8 +970,7 @@ public class ConsoleController {
     @FXML
     public void releaseBtn(MouseEvent event) {
         if (cpu != null) {
-            cpu.targetColumn = 0xFF;
-            cpu.targetRow = 0xFF;
+            cpu.releaseKey();
             // System.out.println("UI Thread: Button Released.");
         }
     }

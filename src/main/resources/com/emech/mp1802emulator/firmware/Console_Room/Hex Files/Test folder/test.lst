@@ -1,0 +1,183 @@
+
+
+HI-TECH Software PICC-18 Macro Assembler LITE 
+                                                       Wed Nov 05 13:47:22 2008
+
+HI-TECH Software Omniscient Code Generator build 3261
+     1  000000                     opt subtitle "HI-TECH Software Omniscient Code G
+                                 enerator build 3261"
+     2                           
+     3                           	processor	18F452
+     4  000000                     porta	equ	0F80h
+     5  000000                     portb	equ	0F81h
+     6  000000                     portc	equ	0F82h
+     7  000000                     portd	equ	0F83h
+     8  000000                     porte	equ	0F84h
+     9  000000                     lata	equ	0F89h
+    10  000000                     latb	equ	0F8Ah
+    11  000000                     latc	equ	0F8Bh
+    12  000000                     latd	equ	0F8Ch
+    13  000000                     late	equ	0F8Dh
+    14  000000                     trisa	equ	0F92h
+    15  000000                     trisb	equ	0F93h
+    16  000000                     trisc	equ	0F94h
+    17  000000                     trisd	equ	0F95h
+    18  000000                     trise	equ	0F96h
+    19  000000                     pie1	equ	0F9Dh
+    20  000000                     pir1	equ	0F9Eh
+    21  000000                     ipr1	equ	0F9Fh
+    22  000000                     pie2	equ	0FA0h
+    23  000000                     pir2	equ	0FA1h
+    24  000000                     ipr2	equ	0FA2h
+    25  000000                     t3con	equ	0FB1h
+    26  000000                     tmr3l	equ	0FB2h
+    27  000000                     tmr3h	equ	0FB3h
+    28  000000                     ccp1con	equ	0FBDh
+    29  000000                     ccpr1l	equ	0FBEh
+    30  000000                     ccpr1h	equ	0FBFh
+    31  000000                     adcon1	equ	0FC1h
+    32  000000                     adcon0	equ	0FC2h
+    33  000000                     adresl	equ	0FC3h
+    34  000000                     adresh	equ	0FC4h
+    35  000000                     sspcon2	equ	0FC5h
+    36  000000                     sspcon1	equ	0FC6h
+    37  000000                     sspstat	equ	0FC7h
+    38  000000                     sspadd	equ	0FC8h
+    39  000000                     sspbuf	equ	0FC9h
+    40  000000                     t2con	equ	0FCAh
+    41  000000                     pr2	equ	0FCBh
+    42  000000                     tmr2	equ	0FCCh
+    43  000000                     t1con	equ	0FCDh
+    44  000000                     tmr1l	equ	0FCEh
+    45  000000                     tmr1h	equ	0FCFh
+    46  000000                     rcon	equ	0FD0h
+    47  000000                     wdtcon	equ	0FD1h
+    48  000000                     lvdcon	equ	0FD2h
+    49  000000                     osccon	equ	0FD3h
+    50  000000                     t0con	equ	0FD5h
+    51  000000                     tmr0l	equ	0FD6h
+    52  000000                     tmr0h	equ	0FD7h
+    53  000000                     status	equ	0FD8h
+    54  000000                     fsr2	equ	0FD9h
+    55  000000                     fsr2l	equ	0FD9h
+    56  000000                     fsr2h	equ	0FDAh
+    57  000000                     plusw2	equ	0FDBh
+    58  000000                     preinc2	equ	0FDCh
+    59  000000                     postdec2	equ	0FDDh
+    60  000000                     postinc2	equ	0FDEh
+    61  000000                     indf2	equ	0FDFh
+    62  000000                     bsr	equ	0FE0h
+    63  000000                     fsr1	equ	0FE1h
+    64  000000                     fsr1l	equ	0FE1h
+    65  000000                     fsr1h	equ	0FE2h
+    66  000000                     plusw1	equ	0FE3h
+    67  000000                     preinc1	equ	0FE4h
+    68  000000                     postdec1	equ	0FE5h
+    69  000000                     postinc1	equ	0FE6h
+    70  000000                     indf1	equ	0FE7h
+    71  000000                     wreg	equ	0FE8h
+    72  000000                     fsr0	equ	0FE9h
+    73  000000                     fsr0l	equ	0FE9h
+    74  000000                     fsr0h	equ	0FEAh
+    75  000000                     plusw0	equ	0FEBh
+    76  000000                     preinc0	equ	0FECh
+    77  000000                     postdec0	equ	0FEDh
+    78  000000                     postinc0	equ	0FEEh
+    79  000000                     indf0	equ	0FEFh
+    80  000000                     intcon3	equ	0FF0h
+    81  000000                     intcon2	equ	0FF1h
+    82  000000                     intcon	equ	0FF2h
+    83  000000                     prod	equ	0FF3h
+    84  000000                     prodl	equ	0FF3h
+    85  000000                     prodh	equ	0FF4h
+    86  000000                     tablat	equ	0FF5h
+    87  000000                     tblptr	equ	0FF6h
+    88  000000                     tblptrl	equ	0FF6h
+    89  000000                     tblptrh	equ	0FF7h
+    90  000000                     tblptru	equ	0FF8h
+    91  000000                     pcl	equ	0FF9h
+    92  000000                     pclat	equ	0FFAh
+    93  000000                     pclath	equ	0FFAh
+    94  000000                     pclatu	equ	0FFBh
+    95  000000                     stkptr	equ	0FFCh
+    96  000000                     tosl	equ	0FFDh
+    97  000000                     tosh	equ	0FFEh
+    98  000000                     tosu	equ	0FFFh
+    99                           	global	__ramtop
+   100                           	global	__accesstop
+   101                           	GLOBAL	__activetblptr
+   102  000000                     __activetblptr	EQU	0
+   103                           	GLOBAL	__smallconst,__Lsmallconst
+   104  000000                     __smallconst	EQU	__Lsmallconst
+   105                           	GLOBAL	__mediumconst,__Lmediumconst
+   106  000000                     __mediumconst	EQU	__Lmediumconst
+   107                           	GLOBAL	__Ldata
+   108  000000                     __Ldata	EQU	0
+   109                           ;Data sizes: Strings 0, constant 0, data 0, bss 
+                                 0, persistent 0 stack 0
+   110                           	global	_main
+   111                           	global	??_main
+   112                           	global	?_main
+   113                           
+   114                           ; *************** function _main ***************
+                                 **
+   115                           ; Defined at:
+   116                           ;		line 4 in file "Q:\Craig Public Folder\Hex Fi
+                                 les\Test folder\test_main.c"
+   117                           ; Parameters:
+   118                           ;		None
+   119                           ; Auto variables:
+   120                           ;		None
+   121                           ; Return value:
+   122                           ;		type: void 
+   123                           ;		size: 0
+   124                           ; Registers used:
+   125                           ;		None
+   126                           ; Tracked objects:
+   127                           ;		On entry : 0/0
+   128                           ;		On exit  : 0/0
+   129                           ;		Unchanged: 0/0
+   130                           ; Data sizes:
+   131                           ;		Autos:    0
+   132                           ;		Params:   0
+   133                           ;		Temp:     0
+   134                           ;		Total:    0
+   135                           ; This function calls:
+   136                           ;		Nothing
+   137                           ; This function is called by:
+   138                           ;		Startup code after reset
+   139                           ; This function uses a non-reentrant model
+   140                           ; 
+   141                                   psect   text0,class=CODE,space=0,reloc=2
+   142                           
+   143                           	opt lm
+   144                           	file	"Q:\Craig Public Folder\Hex Files\Test fol
+                                 der\test_main.c"
+   145                           	line	4
+   146  000000                     	__size_of_main	equ	__end_of_main-_main
+   147+                          ;test_main.c: 3: void main(void)
+   148+                          ;test_main.c: 4: {
+   149+                          	
+   150+ 003FFA                     _main:		; BSR set to: ?
+   151                           
+   152                           	opt stack 31
+   153  003FFA  FFFF               	dw	0FFFFh
+   154                           	line	5
+   155  003FFC                     l99:
+   156+                          			; BSR set to: ?
+   157+                          
+   158+                          	global	start
+   159+ 003FFC  EF00  F000         	goto	start
+   160                           	opt stack 0
+   161                           GLOBAL __end_of_main
+   162  004000                     	__end_of_main:
+
+
+HI-TECH Software PICC-18 Macro Assembler V9.63
+Symbol Table                                           Wed Nov 05 13:47:22 2008
+
+           l99 3FFC           _main 3FFA           start 0000  
+        ?_main 0008   __end_of_main 4000         ??_main 0008  
+__activetblptr 000000         __Ldata 000000   __mediumconst 0600  
+   __accesstop 0080        __ramtop 0600  __Lmediumconst 0600  
+  __smallconst 0600       __Lrparam 0008   __Lsmallconst 0600  

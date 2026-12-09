@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Polygon?>
+
+<Pane styleClass="keypad-basic-gray"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="/com/emech/mp1802emulator/styles/CX5.css"
+      prefWidth="696"
+      prefHeight="526">
+    <children>
+
+        <!-- Shared 2000s CX4/CX5 MP Chrome -->
+        <fx:include source="/com/emech/mp1802emulator/ui/components/MP_Background_CX5.fxml" />
+
+        <!-- Sport Title & LCD Text -->
+        <Label prefWidth="297.0" prefHeight="14.0" alignment="CENTER" wrapText="true" mouseTransparent="true"
+               styleClass="keypad-text-sport" layoutX="300.0" layoutY="120.0" text="MULTI-SPORT STATS" />
+        <Label styleClass="lcd-text" fx:id="line1LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="52.0" text="LINE 1 123456789" />
+        <Label styleClass="lcd-text" fx:id="line2LCD" alignment="CENTER" prefWidth="176.0" prefHeight="14.0" layoutX="360.5" layoutY="71.0" text="LINE 2 987654321" />
+
+        <!-- Left Columns (0 - 3), Row 0 -->
+        <Button userData="0,0" styleClass="key-btn" layoutX="45.75" layoutY="120.75">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl, lbl-tight" text="NEW&#10;GAME" />
+                    <Label styleClass="key-options-pill" text="OPTIONS" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="1,0" styleClass="key-btn" layoutX="107.25" layoutY="120.75" />
+        <Button userData="2,0" styleClass="key-btn" layoutX="168.75" layoutY="120.75" />
+        <Button userData="3,0" styleClass="key-btn" layoutX="230.25" layoutY="120.75" />
+
+        <!-- Left Columns (0 - 3), Row 1 -->
+        <Button userData="0,1" styleClass="key-btn"         layoutX="45.75"  layoutY="182.25" />
+        <Button userData="1,1" styleClass="key-btn"         layoutX="107.25" layoutY="182.25" />
+        <Button userData="2,1" styleClass="key-btn"         layoutX="168.75" layoutY="182.25" />
+        <Button userData="3,1" styleClass="key-btn, lbl-sm" layoutX="230.25" layoutY="182.25" wrapText="true" text="DISPLAY&#10;SIZE" />
+
+        <!-- Left Columns (0 - 3), Row 2: Player Navigation & Editing -->
+        <Button userData="0,2" styleClass="key-btn" layoutX="45.75" layoutY="255.75">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Polygon points="9.0,0.0, 18.0,8.5, 13.0,8.5, 13.0,11.5, 5.0,11.5, 5.0,8.5, 0.0,8.5" fill="#011e41" />
+                    <Label styleClass="key-lbl, lbl-sm, lbl-tight" text="PREV.&#10;PLAYER" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="1,2" styleClass="key-btn"         layoutX="107.25" layoutY="255.75" />
+        <Button userData="2,2" styleClass="key-btn, lbl-sm" layoutX="168.75" layoutY="255.75" wrapText="true" text="EDIT&#10;PLAYER" />
+        <Button userData="3,2" styleClass="key-btn, lbl-sm" layoutX="230.25" layoutY="255.75" wrapText="true" text="DELETE&#10;PLAYER" />
+
+        <!-- Left Columns (0 - 3), Row 3: Next, Sub, Add Player -->
+        <Button userData="0,3" styleClass="key-btn" layoutX="45.75" layoutY="329.25">
+            <graphic>
+                <VBox styleClass="key-split">
+                    <Label styleClass="key-lbl, lbl-sm, lbl-tight" text="NEXT&#10;PLAYER" />
+                    <Polygon points="5.0,0.0, 13.0,0.0, 13.0,3.0, 18.0,3.0, 9.0,11.5, 0.0,3.0, 5.0,3.0" fill="#011e41" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button userData="1,3" styleClass="key-btn"         layoutX="107.25" layoutY="329.25" />
+        <Button userData="2,3" styleClass="key-btn, lbl-sm" layoutX="168.75" layoutY="329.25" wrapText="true" text="SUB.&#10;PLAYER" />
+        <Button userData="3,3" styleClass="key-btn, lbl-sm" layoutX="230.25" layoutY="329.25" wrapText="true" text="ADD&#10;PLAYER" />
+
+        <!-- Plain Numeric Keypad (cols 4 - 6, rows 0 - 3; no ETN letters on CX803) -->
+        <Button userData="4,0" styleClass="key-btn, button-text-number" layoutX="357.75" layoutY="144.75" text="7" />
+        <Button userData="5,0" styleClass="key-btn, button-text-number" layoutX="419.25" layoutY="144.75" text="8" />
+        <Button userData="6,0" styleClass="key-btn, button-text-number" layoutX="480.75" layoutY="144.75" text="9" />
+        <Button userData="4,1" styleClass="key-btn, button-text-number" layoutX="357.75" layoutY="206.25" text="4" />
+        <Button userData="5,1" styleClass="key-btn, button-text-number" layoutX="419.25" layoutY="206.25" text="5" />
+        <Button userData="6,1" styleClass="key-btn, button-text-number" layoutX="480.75" layoutY="206.25" text="6" />
+        <Button userData="4,2" styleClass="key-btn, button-text-number" layoutX="357.75" layoutY="267.75" text="1" />
+        <Button userData="5,2" styleClass="key-btn, button-text-number" layoutX="419.25" layoutY="267.75" text="2" />
+        <Button userData="6,2" styleClass="key-btn, button-text-number" layoutX="480.75" layoutY="267.75" text="3" />
+        <Button userData="4,3" styleClass="key-btn"                     layoutX="357.75" layoutY="329.25" text="CLEAR" />
+        <Button userData="5,3" styleClass="key-btn, button-text-number" layoutX="419.25" layoutY="329.25" text="0" />
+        <Button userData="6,3" styleClass="key-btn"                     layoutX="480.75" layoutY="329.25" text="ENTER" />
+
+        <!-- Right Column (7): Fouls/Digs & Points/Kills -->
+        <Button userData="7,0" styleClass="key-btn, lbl-sm, lbl-tight" layoutX="591.75" layoutY="144.75" wrapText="true" text="FOULS&#10;/DIGS&#10;-1" />
+        <Button userData="7,1" styleClass="key-btn, lbl-sm, lbl-tight" layoutX="591.75" layoutY="206.25" wrapText="true" text="POINTS&#10;/KILLS&#10;-1" />
+        <Button userData="7,2" styleClass="key-btn, lbl-sm, lbl-tight" layoutX="591.75" layoutY="267.75" wrapText="true" text="FOULS&#10;/DIGS&#10;+1" />
+        <Button userData="7,3" styleClass="key-btn, lbl-sm, lbl-tight" layoutX="591.75" layoutY="329.25" wrapText="true" text="POINTS&#10;/KILLS&#10;+1" />
+
+        <!-- Bottom Row (4) -->
+        <Button userData="0,4" styleClass="key-btn"                       layoutX="45.75"  layoutY="402.75" />
+        <Button userData="2,4" styleClass="key-btn"                       layoutX="182.25" layoutY="402.75" />
+        <Button userData="4,4" styleClass="key-btn"                       layoutX="318.75" layoutY="402.75" />
+        <Button userData="6,4" styleClass="key-btn"                       layoutX="455.25" layoutY="402.75" />
+        <Button userData="7,4" styleClass="key-btn, key-btn-red, lbl-sm"  layoutX="591.75" layoutY="402.75" wrapText="true" text="GUEST/&#10;HOME&#10;SWITCH" />
+
+        <!-- Configuration Drawer Controls -->
+        <Button fx:id="btnConfig" styleClass="button-config" layoutX="484.0" layoutY="500.0" text="Config" />
+        <Label fx:id="lblProfileName" prefWidth="320.0" prefHeight="22.0" alignment="CENTER_LEFT" wrapText="true"
+               styleClass="keypad-text-description" layoutX="160.0" layoutY="499.0" text="[Name] field from the Profile in Manifest.ini" />
+
+    </children>
+</Pane>

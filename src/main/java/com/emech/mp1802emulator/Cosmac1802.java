@@ -8,7 +8,9 @@ package com.emech.mp1802emulator;
  *
  * @author CMcMichael
  */
-public class Cosmac1802 {
+public class Cosmac1802 implements ScoreboardCpu {
+
+    public static final double NS_PER_CYCLE = 4469.84;
     
     // 16 general-purpose 16-bit registers
     public int[] R = new int[16];
@@ -165,6 +167,54 @@ public class Cosmac1802 {
     public int getEF3() { return 1; }
     public int getEF4() { return 1; }
     
+    @Override
+    public void setController(ConsoleController controller) {
+        this.controller = controller;
+    }
+
+    @Override
+    public void clearMemory() {
+        java.util.Arrays.fill(memory, 0);
+    }
+
+    private static final String FIRMWARE_SUBFOLDER = "Cosmac1802/";
+
+    @Override
+    public void loadFirmware(String hexFile) throws Exception {
+        String resolvedPath = (hexFile != null && !hexFile.contains("/") && !hexFile.contains("\\"))
+                ? FIRMWARE_SUBFOLDER + hexFile
+                : hexFile;
+        IntelHexLoader.load(resolvedPath, memory);
+    }
+
+    @Override
+    public long getTotalCycles() {
+        return totalCycles;
+    }
+
+    @Override
+    public double getNanosPerCycle() {
+        return NS_PER_CYCLE;
+    }
+
+    @Override
+    public void setOptionJumpers(int activeHighMask) {
+        this.jumperState = (~activeHighMask) & 0xFF;
+    }
+
+    @Override
+    public void pressKey(int col, int row) {
+        this.targetColumn = col;
+        this.targetRow = row;
+    }
+
+    @Override
+    public void releaseKey() {
+        this.targetColumn = 0xFF;
+        this.targetRow = 0xFF;
+    }
+
+    @Override
     public void reset() {
         P = 0;
         X = 0;
@@ -499,6 +549,9 @@ public class Cosmac1802 {
             }
         }
         lastQ = Q;
+
+        // EF2 Hardware Oscillator: Toggle state every 2048 machine cycles
+        ef2State = ((totalCycles / 2048) % 2 == 0) ? 1 : 0;
     }
 
     // --- SCOREBOARD FRAME ASSEMBLER ---
